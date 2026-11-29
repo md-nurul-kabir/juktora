@@ -2,92 +2,68 @@
 
 namespace App\Http\Controllers\Api\Admin;
 
-use App\Actions\Posts\CreatePost;
 use App\Actions\Posts\DeletePost;
 use App\Actions\Posts\PublishPost;
-use App\Actions\Posts\UnpublishPost;
-use App\Actions\Posts\UpdatePost;
-use App\Data\PostData;
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Post\StorePostRequest;
-use App\Http\Requests\Post\UpdatePostRequest;
-use App\Http\Resources\PostResource;
+use App\Actions\Posts\SavePost;
+use App\Http\Requests\Admin\PostRequest;
+use App\Http\Resources\Admin\AdminPostResource;
 use App\Models\Post;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Services\MediaService;
 
-class PostController extends Controller
+class PostController extends AdminController
 {
     public function index(Request $request): JsonResponse
     {
-        $this->authorize("viewAny", Post::class);
+        $this->authorize('viewAny', Post::class);
+        $query = $this->filtered(Post::query()->with('author'), $request, ['title', 'excerpt'])
+            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
+            ->latest('id');
 
-        $posts = Post::with(["author", "clients", "categories"])
-            ->when($request->filled("status"), fn ($q) => $q->where("status", $request->string("status")))
-            ->when($request->filled("search"), fn ($q) => $q->where("title", "like", "%{$request->string("search")}%"))
-            ->latest()
-            ->paginate($request->integer("per_page", 15));
-
-        return ApiResponse::paginated(PostResource::collection($posts), "Posts retrieved successfully.");
+        return ApiResponse::paginated(AdminPostResource::collection($query->paginate($this->perPage($request))), 'Posts retrieved successfully.');
     }
 
-    public function store(StorePostRequest $request): JsonResponse
+    public function store(PostRequest $request, SavePost $action): JsonResponse
     {
-        $coverImagePath = $request->file("cover_image") ? app(MediaService::class)->store($request->file('cover_image'), 'posts') : null;
+        $post = $action->handle(new Post, $request->toData(), $request->file('cover_image'), false, $request->user()->id);
 
-        $post = (new CreatePost())->handle(
-            PostData::from(collect($request->validated())->except('cover_image')->all()),
-            $request->user(),
-            $coverImagePath
-        );
-
-        return ApiResponse::success(new PostResource($post), "Post created successfully.", 201);
+        return ApiResponse::success(new AdminPostResource($post->load('author')), 'Post created successfully.', 201);
     }
 
     public function show(Post $post): JsonResponse
     {
-        $this->authorize("update", $post);
+        $this->authorize('update', $post);
 
-        return ApiResponse::success(
-            new PostResource($post->load(["author", "clients", "categories"])),
-            "Post retrieved successfully."
-        );
+        return ApiResponse::success(new AdminPostResource($post->load('author')), 'Post retrieved successfully.');
     }
 
-    public function update(UpdatePostRequest $request, Post $post): JsonResponse
+    public function update(PostRequest $request, Post $post, SavePost $action): JsonResponse
     {
-        $coverImagePath = $request->file('cover_image') ? app(MediaService::class)->replace($post->cover_image, $request->file('cover_image'), 'posts') : null;
-        $post = (new UpdatePost())->handle($post, PostData::from(collect($request->validated())->except('cover_image')->all()), $coverImagePath);
+        $post = $action->handle($post, $request->toData(), $request->file('cover_image'), $request->boolean('remove_cover_image'));
 
-        return ApiResponse::success(new PostResource($post->load(['author', 'clients', 'categories'])), "Post updated successfully.");
+        return ApiResponse::success(new AdminPostResource($post->refresh()->load('author')), 'Post updated successfully.');
     }
 
-    public function destroy(Post $post): JsonResponse
+    public function destroy(Post $post, DeletePost $action): JsonResponse
     {
-        $this->authorize("delete", $post);
+        $this->authorize('delete', $post);
+        $action->handle($post);
 
-        (new DeletePost())->handle($post);
-
-        return ApiResponse::success(message: "Post deleted successfully.");
+        return ApiResponse::success(message: 'Post deleted successfully.');
     }
 
-    public function publish(Post $post): JsonResponse
+    public function publish(Post $post, PublishPost $action): JsonResponse
     {
-        $this->authorize("publish", $post);
+        $this->authorize('publish', $post);
 
-        $post = (new PublishPost())->handle($post);
-
-        return ApiResponse::success(new PostResource($post), "Post published successfully.");
+        return ApiResponse::success(new AdminPostResource($action->handle($post)->load('author')), 'Post published.');
     }
 
-    public function unpublish(Post $post): JsonResponse
+    public function unpublish(Post $post, PublishPost $action): JsonResponse
     {
-        $this->authorize("publish", $post);
+        $this->authorize('publish', $post);
 
-        $post = (new UnpublishPost())->handle($post);
-
-        return ApiResponse::success(new PostResource($post), "Post moved back to draft.");
+        return ApiResponse::success(new AdminPostResource($action->handle($post, false)->load('author')), 'Post moved to drafts.');
     }
 }

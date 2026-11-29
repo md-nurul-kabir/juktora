@@ -6,6 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void { Schema::table('contact_messages', fn (Blueprint $table) => $table->string('subject')->nullable()->after('phone')); }
-    public function down(): void { Schema::table('contact_messages', fn (Blueprint $table) => $table->dropColumn('subject')); }
+    public function up(): void
+    {
+        Schema::table('contact_messages', fn (Blueprint $table) => $table->string('subject')->nullable()->after('phone'));
+    }
+
+    public function down(): void
+    {
+        Schema::table('contact_messages', fn (Blueprint $table) => $table->dropColumn('subject'));
+    }
 };

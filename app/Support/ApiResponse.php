@@ -42,7 +42,7 @@ class ApiResponse
      * unless we rebuild it explicitly here.
      */
     public static function paginated(
-        \Illuminate\Http\Resources\Json\ResourceCollection $collection,
+        ResourceCollection $collection,
         string $message = 'Retrieved successfully.'
     ): JsonResponse {
         $paginator = $collection->resource;
@@ -61,7 +61,6 @@ class ApiResponse
         ]);
     }
 
-
     /**
      * Standard error response shape: { message, errors }
      */
@@ -72,6 +71,6 @@ class ApiResponse
         DB::rollBack();
         Log::error($e->getMessage(), ['exception' => $e]);
 
-        return response()->json(['message' => 'something went wrong.', ], 500);
+        return response()->json(['message' => 'something went wrong.'], 500);
     }
 }

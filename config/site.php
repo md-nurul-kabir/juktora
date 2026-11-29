@@ -1,54 +1,159 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Juktora site registry — single source of truth
+|--------------------------------------------------------------------------
+| The public settings API, admin settings schema, validation rules, image
+| upload allow-list and the setting seeder all derive from this file.
+| Entry shape: key, group, type, label, help, default, public, translatable
+| (+ optional max / options). Translatable defaults are ['en' => .., 'bn' => ..].
+*/
+
+$description = [
+    'en' => 'Juktora Technologies is a software development and technology solutions company helping businesses digitize, automate, and grow through intelligent, AI-powered solutions. We specialize in web and mobile applications, custom business software, ERP systems, SaaS platforms and complex business challenges.',
+    'bn' => 'যুক্তরা টেকনোলজিস একটি সফটওয়্যার ডেভেলপমেন্ট ও প্রযুক্তি সমাধানদাতা প্রতিষ্ঠান, যা বুদ্ধিদীপ্ত ও এআই-চালিত সমাধানের মাধ্যমে ব্যবসাকে ডিজিটাল, স্বয়ংক্রিয় ও আরও সমৃদ্ধ হতে সাহায্য করে। আমরা ওয়েব ও মোবাইল অ্যাপ্লিকেশন, কাস্টম বিজনেস সফটওয়্যার, ইআরপি সিস্টেম, স্যাস প্ল্যাটফর্ম এবং জটিল ব্যবসায়িক সমস্যার সমাধানে বিশেষজ্ঞ।',
+];
+
+$lead = [
+    'en' => 'Juktora Technologies is a software development and technology solutions company helping businesses digitize, automate, and grow through intelligent, AI-powered solutions.',
+    'bn' => 'যুক্তরা টেকনোলজিস একটি সফটওয়্যার ডেভেলপমেন্ট ও প্রযুক্তি সমাধানদাতা প্রতিষ্ঠান, যা বুদ্ধিদীপ্ত ও এআই-চালিত সমাধানের মাধ্যমে ব্যবসাকে ডিজিটাল, স্বয়ংক্রিয় ও আরও সমৃদ্ধ হতে সাহায্য করে।',
+];
+
+$s = fn (string $key, string $group, string $type, string $label, mixed $default = null, array $extra = []) => array_merge([
+    'key' => $key, 'group' => $group, 'type' => $type, 'label' => $label, 'help' => '',
+    'default' => $default, 'public' => true, 'translatable' => false,
+], $extra);
+
 return [
-    'icons' => ['Baby', 'BadgeCheck', 'ClipboardCheck', 'Factory', 'Globe2', 'HeartHandshake', 'Layers', 'Mail', 'MapPin', 'PackageCheck', 'Phone', 'Shirt', 'Sparkles', 'Trophy', 'Truck'],
-    'themes' => [
-        'classic' => ['name' => 'Classic Green', 'primary' => '#16a34a', 'background' => '#fbfaf6', 'surface' => '#ffffff', 'text' => '#111827', 'footer' => '#0b1f14'],
-        'ocean' => ['name' => 'Ocean Blue', 'primary' => '#087e8b', 'background' => '#f1f8f7', 'surface' => '#ffffff', 'text' => '#163139', 'footer' => '#102d33'],
-        'royal' => ['name' => 'Royal Indigo', 'primary' => '#4f46e5', 'background' => '#f5f5ff', 'surface' => '#ffffff', 'text' => '#1f2342', 'footer' => '#151330'],
-        'terracotta' => ['name' => 'Warm Terracotta', 'primary' => '#c75b39', 'background' => '#fff7f0', 'surface' => '#ffffff', 'text' => '#38251e', 'footer' => '#311a12'],
-        'midnight' => ['name' => 'Midnight Gold', 'primary' => '#c39332', 'background' => '#f4f5f7', 'surface' => '#ffffff', 'text' => '#202731', 'footer' => '#111827'],
-        'plum' => ['name' => 'Plum', 'primary' => '#9b4dca', 'background' => '#faf5ff', 'surface' => '#ffffff', 'text' => '#30223d', 'footer' => '#21142d'],
-        'custom' => ['name' => 'Custom colors', 'custom' => true],
+    'locales' => ['en' => 'English', 'bn' => 'বাংলা'],
+    'default_locale' => 'en',
+
+    'brand' => [
+        'description' => $description,
     ],
+
+    // Lucide icon allow-list for services, industries, steps (mirrored by tests/fixtures/icons.json).
+    'icons' => [
+        'BarChart3', 'Bot', 'Boxes', 'Briefcase', 'Building2', 'Cloud', 'Code2', 'Compass', 'Cpu', 'Database',
+        'Gauge', 'Globe', 'GraduationCap', 'Handshake', 'Layers', 'LayoutDashboard', 'LayoutTemplate', 'LifeBuoy',
+        'Lightbulb', 'MessageSquare', 'Monitor', 'MonitorSmartphone', 'Package', 'Palette', 'PenTool', 'Rocket',
+        'Search', 'Server', 'ShieldCheck', 'Shirt', 'ShoppingCart', 'Smartphone', 'Sparkles', 'Store', 'Target',
+        'Truck', 'Users', 'UtensilsCrossed', 'Workflow', 'Wrench', 'Zap',
+    ],
+
+    'theme' => [
+        'default_preset' => 'teal',
+        'presets' => [
+            'teal' => ['name' => 'Teal', 'primary' => '#0D9488'],
+            'emerald' => ['name' => 'Emerald', 'primary' => '#059669'],
+            'blue' => ['name' => 'Blue', 'primary' => '#2563EB'],
+            'indigo' => ['name' => 'Indigo', 'primary' => '#4F46E5'],
+            'violet' => ['name' => 'Violet', 'primary' => '#7C3AED'],
+            'rose' => ['name' => 'Rose', 'primary' => '#E11D48'],
+            'orange' => ['name' => 'Orange', 'primary' => '#EA580C'],
+            'slate' => ['name' => 'Slate', 'primary' => '#475569'],
+        ],
+    ],
+
+    // Stable option keys for the brief form; labels live in lang/{en,bn}/inquiry.php.
+    'inquiry' => [
+        'budgets' => ['not_sure', 'under_50k', '50k_150k', '150k_500k', 'above_500k'],
+        'timelines' => ['asap', 'within_1_month', '1_3_months', 'flexible'],
+        'statuses' => ['new', 'contacted', 'closed'],
+    ],
+
+    'team_link_types' => ['website', 'linkedin', 'github', 'x', 'facebook', 'email'],
+
+    // CMS pages and the repeatable sections each page supports.
+    'pages' => [
+        'home' => ['process_steps' => 6, 'industries' => 8],
+        'about' => ['values' => 3, 'principles' => 6],
+        'services' => [],
+        'work' => [],
+        'pricing' => [],
+        'team' => [],
+        'contact' => [],
+    ],
+
+    // Upload limits (kilobytes) and processing settings.
+    'media' => [
+        'max_kb' => 5120,
+        'branding_max_kb' => 2048,
+        'svg_max_kb' => 200,
+        'max_project_images' => 12,
+        'max_dimension' => 8000,
+        'max_edge' => 2000,
+        'thumb_width' => 800,
+    ],
+
     'settings' => [
-        ['key' => 'site_name', 'group' => 'general', 'type' => 'text', 'label' => 'Site name', 'help' => '', 'default' => 'BD Knitwears', 'public' => true],
-        ['key' => 'site_tagline', 'group' => 'general', 'type' => 'text', 'label' => 'Tagline', 'help' => '', 'default' => 'Garment sourcing and development', 'public' => true],
-        ['key' => 'topbar_text', 'group' => 'general', 'type' => 'text', 'label' => 'Top bar left text', 'help' => 'Text shown on the left side of the green top banner. Leave blank to use the site name.', 'default' => '', 'public' => true],
-        ['key' => 'topbar_left_text_size', 'group' => 'general', 'type' => 'number', 'label' => 'Top bar left text size (px)', 'help' => 'Optional size for the left text only. Leave blank to use the full banner text size.', 'min' => 10, 'max' => 32, 'default' => null, 'public' => true],
-        ['key' => 'topbar_font_size', 'group' => 'general', 'type' => 'number', 'label' => 'Top banner text size (px)', 'help' => 'Sets the size of all text in the green banner.', 'min' => 10, 'max' => 24, 'default' => 12, 'public' => true],
-        ['key' => 'header_cta_label', 'group' => 'general', 'type' => 'text', 'label' => 'Header call to action', 'help' => '', 'default' => 'Get a quote', 'public' => true],
-        ['key' => 'header_cta_link', 'group' => 'general', 'type' => 'url', 'label' => 'Header call to action link', 'help' => 'Use a local path or HTTPS URL.', 'default' => '/contact', 'public' => true],
-        ['key' => 'site_theme', 'group' => 'appearance', 'type' => 'theme', 'label' => 'Site theme', 'help' => 'Changes the public site colors only. Page layout stays the same.', 'default' => 'classic', 'public' => true],
-        ['key' => 'theme_primary', 'group' => 'appearance', 'type' => 'color', 'label' => 'Primary color', 'help' => '', 'default' => '#16a34a', 'public' => true],
-        ['key' => 'theme_background', 'group' => 'appearance', 'type' => 'color', 'label' => 'Page background', 'help' => '', 'default' => '#fbfaf6', 'public' => true],
-        ['key' => 'theme_surface', 'group' => 'appearance', 'type' => 'color', 'label' => 'Card and surface color', 'help' => '', 'default' => '#ffffff', 'public' => true],
-        ['key' => 'theme_text', 'group' => 'appearance', 'type' => 'color', 'label' => 'Text color', 'help' => '', 'default' => '#111827', 'public' => true],
-        ['key' => 'theme_footer', 'group' => 'appearance', 'type' => 'color', 'label' => 'Footer color', 'help' => '', 'default' => '#0b1f14', 'public' => true],
-        ['key' => 'site_logo', 'group' => 'branding', 'type' => 'image', 'label' => 'Logo', 'help' => '', 'default' => null, 'public' => true],
-        ['key' => 'header_logo_width', 'group' => 'branding', 'type' => 'number', 'label' => 'Header logo width (px)', 'help' => 'Optional custom width. Leave blank to use the responsive default.', 'min' => 80, 'max' => 360, 'default' => null, 'public' => true],
-        ['key' => 'header_logo_height', 'group' => 'branding', 'type' => 'number', 'label' => 'Header logo height (px)', 'help' => 'Optional custom height. Leave blank to use the current default.', 'min' => 24, 'max' => 120, 'default' => null, 'public' => true],
-        ['key' => 'favicon', 'group' => 'branding', 'type' => 'image', 'label' => 'Favicon', 'help' => '', 'default' => null, 'public' => true],
-        ['key' => 'og_image', 'group' => 'branding', 'type' => 'image', 'label' => 'Social preview image', 'help' => '', 'default' => null, 'public' => true],
-        ['key' => 'address', 'group' => 'contact', 'type' => 'textarea', 'label' => 'Address', 'help' => '', 'default' => '1/11, Ahmed Nagar, Mirror, Dhaka-1216, Bangladesh', 'public' => true],
-        ['key' => 'phone', 'group' => 'contact', 'type' => 'text', 'label' => 'Phone', 'help' => '', 'default' => '01782007467', 'public' => true],
-        ['key' => 'whatsapp', 'group' => 'contact', 'type' => 'text', 'label' => 'WhatsApp', 'help' => '', 'default' => '01782007467', 'public' => true],
-        ['key' => 'email', 'group' => 'contact', 'type' => 'email', 'label' => 'Email', 'help' => '', 'default' => 'info@bdknitwears.com', 'public' => true],
-        ['key' => 'secondary_email', 'group' => 'contact', 'type' => 'email', 'label' => 'Secondary email', 'help' => '', 'default' => 'alamin@bdknitwears.com', 'public' => true],
-        ['key' => 'business_hours', 'group' => 'contact', 'type' => 'text', 'label' => 'Business hours', 'help' => '', 'default' => null, 'public' => true],
-        ...array_map(fn ($name) => ['key' => $name.'_url', 'group' => 'social', 'type' => 'url', 'label' => ucfirst($name), 'help' => '', 'default' => null, 'public' => true], ['facebook', 'instagram', 'linkedin', 'youtube', 'x']),
-        ['key' => 'about_profile_image', 'group' => 'about_contact', 'type' => 'image', 'label' => 'Owner profile image', 'help' => 'Shown beside the owner details on the About page.', 'default' => null, 'public' => true],
-        ['key' => 'md_name', 'group' => 'about_contact', 'type' => 'text', 'label' => 'Owner name', 'help' => 'Shown beside the profile image on the About page.', 'default' => null, 'public' => true],
-        ['key' => 'md_title', 'group' => 'about_contact', 'type' => 'text', 'label' => 'Owner title / position', 'help' => 'The owner’s position in the company.', 'default' => null, 'public' => true],
-        ['key' => 'md_email', 'group' => 'about_contact', 'type' => 'email', 'label' => 'Contact email', 'help' => '', 'default' => null, 'public' => true],
-        ['key' => 'md_phone', 'group' => 'about_contact', 'type' => 'text', 'label' => 'Contact phone', 'help' => '', 'default' => null, 'public' => true],
-        ['key' => 'md_bio', 'group' => 'about_contact', 'type' => 'textarea', 'label' => 'Owner description', 'help' => 'A short description shown beside the profile image.', 'default' => null, 'public' => true],
-        ['key' => 'footer_about_text', 'group' => 'footer', 'type' => 'textarea', 'label' => 'Footer introduction', 'help' => '', 'default' => 'Sourcing and quality coordination for garment collections.', 'public' => true],
-        ['key' => 'footer_col2_title', 'group' => 'footer', 'type' => 'text', 'label' => 'Product column title', 'help' => '', 'default' => 'Garments & Clothing', 'public' => true],
-        ['key' => 'footer_col2_category', 'group' => 'footer', 'type' => 'select', 'label' => 'Product category', 'help' => '', 'default' => 'garments', 'public' => true],
-        ['key' => 'footer_col3_title', 'group' => 'footer', 'type' => 'text', 'label' => 'Trending column title', 'help' => '', 'default' => 'Trending', 'public' => true],
-        ['key' => 'footer_copyright', 'group' => 'footer', 'type' => 'text', 'label' => 'Copyright text', 'help' => '', 'default' => null, 'public' => true],
-        ['key' => 'seo_default_title', 'group' => 'seo', 'type' => 'text', 'label' => 'Default page title', 'help' => '', 'default' => 'BD Knitwears', 'public' => true],
-        ['key' => 'seo_default_description', 'group' => 'seo', 'type' => 'textarea', 'label' => 'Default description', 'help' => '', 'default' => 'Garment sourcing, product development, quality coordination, and shipment support.', 'public' => true],
+        // general
+        $s('site_name', 'general', 'text', 'Site name', 'Juktora Technologies'),
+        $s('brand_short', 'general', 'text', 'Short brand', 'Juktora'),
+        $s('site_tagline', 'general', 'text', 'Tagline', ['en' => 'Built on Logic. Driven by Progress', 'bn' => 'যুক্তিতে গড়া, অগ্রগতিতে চালিত।'], ['translatable' => true]),
+        $s('header_cta_label', 'general', 'text', 'Header call-to-action label', ['en' => 'Start a project', 'bn' => 'প্রজেক্ট শুরু করুন'], ['translatable' => true]),
+        $s('header_cta_link', 'general', 'url', 'Header call-to-action link', '/contact', ['help' => 'A local path such as /contact or an https:// URL.']),
+
+        // branding
+        $s('site_logo', 'branding', 'image', 'Logo', null, ['help' => 'SVG, PNG, JPG or WebP up to 2 MB. Leave empty to show the text wordmark.', 'svg' => true]),
+        $s('site_logo_dark', 'branding', 'image', 'Logo for dark backgrounds', null, ['help' => 'Used in the dark footer. Falls back to the main logo.', 'svg' => true]),
+        $s('favicon', 'branding', 'image', 'Favicon', null, ['help' => 'Square SVG, PNG or ICO.', 'svg' => true, 'ico' => true]),
+        $s('og_image', 'branding', 'image', 'Social preview image', null, ['help' => '1200×630 JPG or PNG recommended.']),
+
+        // appearance
+        $s('theme_mode', 'appearance', 'select', 'Theme mode', 'preset', ['options' => ['preset', 'custom']]),
+        $s('theme_preset', 'appearance', 'select', 'Theme preset', 'teal', ['options' => 'theme_presets']),
+        $s('theme_custom_color', 'appearance', 'color', 'Custom primary colour', null),
+
+        // hero
+        $s('hero_eyebrow', 'hero', 'text', 'Hero eyebrow', ['en' => 'Software & AI solutions from Bangladesh', 'bn' => 'বাংলাদেশ থেকে সফটওয়্যার ও এআই সমাধান'], ['translatable' => true]),
+        $s('hero_title', 'hero', 'text', 'Hero title', ['en' => 'Built on Logic. Driven by Progress.', 'bn' => 'যুক্তিতে গড়া, অগ্রগতিতে চালিত।'], ['translatable' => true]),
+        $s('hero_highlight', 'hero', 'text', 'Highlighted word(s) in the title', ['en' => 'Progress', 'bn' => 'অগ্রগতিতে'], ['translatable' => true, 'help' => 'Must appear in the title exactly as typed.']),
+        $s('hero_lead', 'hero', 'textarea', 'Hero lead paragraph', $lead, ['translatable' => true]),
+        $s('hero_points', 'hero', 'textarea', 'Hero trust points', [
+            'en' => "Web & mobile apps\nERP & business software\nAI-powered automation\nBangladesh-focused, globally minded",
+            'bn' => "ওয়েব ও মোবাইল অ্যাপ\nইআরপি ও বিজনেস সফটওয়্যার\nএআই-চালিত অটোমেশন\nবাংলাদেশ-কেন্দ্রিক, বিশ্বমানের ভাবনা",
+        ], ['translatable' => true, 'help' => 'One point per line, up to four.']),
+
+        // contact
+        $s('email', 'contact', 'email', 'Email', 'rana.nurul.kabir66@gmail.com'),
+        $s('phone', 'contact', 'text', 'Phone', '+880 1408512395'),
+        $s('whatsapp', 'contact', 'text', 'WhatsApp number', '01933190565', ['help' => 'Bangladeshi or international number; the wa.me link is generated automatically.']),
+        $s('address', 'contact', 'textarea', 'Address', ['en' => 'Monoara Housing, Pallabi, Dhaka, Bangladesh', 'bn' => 'মনোয়ারা হাউজিং, পল্লবী, ঢাকা, বাংলাদেশ'], ['translatable' => true]),
+        $s('business_hours', 'contact', 'text', 'Business hours', ['en' => '', 'bn' => ''], ['translatable' => true, 'help' => 'Optional, e.g. "Sat–Thu, 10:00–19:00".']),
+        $s('notification_email', 'contact', 'email', 'Inquiry notification email', 'rana.nurul.kabir66@gmail.com', ['public' => false, 'help' => 'New inquiries are emailed here.']),
+
+        // social
+        $s('linkedin_url', 'social', 'url', 'LinkedIn'),
+        $s('github_url', 'social', 'url', 'GitHub'),
+        $s('facebook_url', 'social', 'url', 'Facebook'),
+        $s('x_url', 'social', 'url', 'X (Twitter)'),
+        $s('youtube_url', 'social', 'url', 'YouTube'),
+
+        // email
+        $s('mail_from_name', 'email', 'text', 'Sender name', 'Juktora Technologies', ['public' => false]),
+        $s('autoreply_enabled', 'email', 'boolean', 'Send automatic thank-you email to visitors', true, ['public' => false]),
+        $s('autoreply_subject', 'email', 'text', 'Thank-you email subject', ['en' => 'Thank you for contacting Juktora Technologies', 'bn' => 'যুক্তরা টেকনোলজিস-এর সাথে যোগাযোগ করার জন্য ধন্যবাদ'], ['translatable' => true, 'public' => false]),
+        $s('autoreply_body', 'email', 'textarea', 'Thank-you email message', [
+            'en' => "Hi {name}, thank you for contacting us. We've received your message (reference {reference}) and we'll get back to you as soon as possible.",
+            'bn' => 'প্রিয় {name}, আমাদের সাথে যোগাযোগ করার জন্য ধন্যবাদ। আপনার বার্তাটি (রেফারেন্স {reference}) আমরা পেয়েছি এবং যত দ্রুত সম্ভব আপনার সাথে যোগাযোগ করব।',
+        ], ['translatable' => true, 'public' => false, 'help' => 'Placeholders: {name}, {reference}.']),
+        $s('admin_notify_enabled', 'email', 'boolean', 'Email new inquiries to the notification address', true, ['public' => false]),
+
+        // footer
+        $s('footer_about_text', 'footer', 'textarea', 'Footer introduction', [
+            'en' => 'Software development and technology solutions that help businesses digitize, automate and grow.',
+            'bn' => 'সফটওয়্যার ডেভেলপমেন্ট ও প্রযুক্তি সমাধান, যা ব্যবসাকে ডিজিটাল, স্বয়ংক্রিয় ও সমৃদ্ধ হতে সাহায্য করে।',
+        ], ['translatable' => true]),
+        $s('footer_copyright', 'footer', 'text', 'Copyright text', ['en' => 'Juktora Technologies. All rights reserved.', 'bn' => 'যুক্তরা টেকনোলজিস। সর্বস্বত্ব সংরক্ষিত।'], ['translatable' => true]),
+
+        // seo
+        $s('seo_default_title', 'seo', 'text', 'Default page title', ['en' => 'Juktora Technologies — Built on Logic. Driven by Progress', 'bn' => 'যুক্তরা টেকনোলজিস — যুক্তিতে গড়া, অগ্রগতিতে চালিত'], ['translatable' => true]),
+        $s('seo_default_description', 'seo', 'textarea', 'Default description', $description, ['translatable' => true]),
+
+        // features
+        $s('show_insights', 'features', 'boolean', 'Show the Insights (blog) section', false),
+        $s('show_whatsapp_button', 'features', 'boolean', 'Show the floating WhatsApp button', true),
     ],
 ];

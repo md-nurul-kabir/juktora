@@ -2,26 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Sortable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Client extends Model
 {
-    use HasFactory;
+    use HasFactory, Sortable;
 
-    protected $fillable = [
-        "name",
-        "slug",
-        "logo",
-        "website",
-        "country",
-        "description",
-        "sort_order",
-    ];
+    protected $fillable = ['name', 'logo', 'website', 'sort_order', 'is_active'];
 
-    public function posts(): BelongsToMany
+    protected function casts(): array
     {
-        return $this->belongsToMany(Post::class, "post_client");
+        return ['is_active' => 'boolean', 'sort_order' => 'integer'];
     }
 }

@@ -1,4 +1,8 @@
 <?php
+
 namespace App\Policies;
-use App\Models\User;
-class StatPolicy { public function manage(User $user): bool { return $user->can('stats.manage'); } }
+
+class StatPolicy extends PermissionPolicy
+{
+    protected string $permission = 'pages.manage';
+}

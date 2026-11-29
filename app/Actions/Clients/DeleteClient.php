@@ -7,10 +7,12 @@ use App\Services\MediaService;
 
 class DeleteClient
 {
+    public function __construct(private readonly MediaService $media) {}
+
     public function handle(Client $client): void
     {
-        $client->posts()->detach();
-        app(MediaService::class)->delete($client->logo);
+        $logo = $client->logo;
         $client->delete();
+        $this->media->delete($logo);
     }
 }

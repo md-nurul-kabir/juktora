@@ -11,11 +11,11 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolePermissionSeeder::class,
             UserSeeder::class,
-            ProductCategorySeeder::class,
-            PostCategorySeeder::class,
+            ServiceSeeder::class,
+            ProjectCategorySeeder::class,
+            PricingPlanSeeder::class,
             SitePageSeeder::class,
-            HomeSectionSeeder::class,
-            StatSeeder::class,
+            FaqSeeder::class,
             SettingSeeder::class,
         ]);
 

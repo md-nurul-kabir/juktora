@@ -2,35 +2,12 @@
 
 namespace App\Providers;
 
-use App\Models\Client;
-use App\Models\ContactMessage;
-use App\Models\Faq;
-use App\Models\Post;
-use App\Models\Product;
-use App\Models\ProductCategory;
-use App\Models\PostCategory;
-use App\Models\Setting;
-use App\Models\User;
-use App\Models\CarouselSlide;
-use App\Models\Banner;
-use App\Models\Stat;
-use App\Models\SitePage;
-use App\Models\HomeSection;
-use App\Policies\ClientPolicy;
-use App\Policies\ContactMessagePolicy;
-use App\Policies\FaqPolicy;
-use App\Policies\PostPolicy;
-use App\Policies\ProductPolicy;
-use App\Policies\ProductCategoryPolicy;
-use App\Policies\PostCategoryPolicy;
-use App\Policies\SettingPolicy;
-use App\Policies\UserPolicy;
-use App\Policies\CarouselSlidePolicy;
-use App\Policies\BannerPolicy;
-use App\Policies\StatPolicy;
-use App\Policies\SitePagePolicy;
-use App\Policies\HomeSectionPolicy;
+use App\Models;
+use App\Policies;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -39,24 +16,33 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Gate::policy(Post::class, PostPolicy::class);
-        Gate::policy(Client::class, ClientPolicy::class);
-        Gate::policy(ContactMessage::class, ContactMessagePolicy::class);
-        Gate::policy(Product::class, ProductPolicy::class);
-        Gate::policy(ProductCategory::class, ProductCategoryPolicy::class);
-        Gate::policy(PostCategory::class, PostCategoryPolicy::class);
-        Gate::policy(Faq::class, FaqPolicy::class);
-        Gate::policy(Setting::class, SettingPolicy::class);
-        Gate::policy(User::class, UserPolicy::class);
-        Gate::policy(CarouselSlide::class, CarouselSlidePolicy::class);
-        Gate::policy(Banner::class, BannerPolicy::class);
-        Gate::policy(Stat::class, StatPolicy::class);
-        Gate::policy(SitePage::class, SitePagePolicy::class);
-        Gate::policy(HomeSection::class, HomeSectionPolicy::class);
+        foreach ([
+            Models\Service::class => Policies\ServicePolicy::class,
+            Models\ProjectCategory::class => Policies\ProjectCategoryPolicy::class,
+            Models\Project::class => Policies\ProjectPolicy::class,
+            Models\TeamMember::class => Policies\TeamMemberPolicy::class,
+            Models\PricingPlan::class => Policies\PricingPlanPolicy::class,
+            Models\Inquiry::class => Policies\InquiryPolicy::class,
+            Models\Client::class => Policies\ClientPolicy::class,
+            Models\Faq::class => Policies\FaqPolicy::class,
+            Models\SitePage::class => Policies\SitePagePolicy::class,
+            Models\Stat::class => Policies\StatPolicy::class,
+            Models\Post::class => Policies\PostPolicy::class,
+            Models\Setting::class => Policies\SettingPolicy::class,
+            Models\User::class => Policies\UserPolicy::class,
+        ] as $model => $policy) {
+            Gate::policy($model, $policy);
+        }
 
-        // Super-admin bypass: users with the "admin" role can do everything.
-        Gate::before(function (User $user) {
-            return $user->hasRole("admin") ? true : null;
-        });
+        // Role "admin" can do everything.
+        Gate::before(fn (Models\User $user) => $user->hasRole('admin') ? true : null);
+
+        RateLimiter::for('inquiries', fn (Request $request) => [
+            Limit::perMinute(5)->by('inq-m:'.$request->ip()),
+            Limit::perDay(30)->by('inq-d:'.$request->ip()),
+        ]);
+        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(6)->by('login:'.$request->ip().'|'.strtolower((string) $request->input('email'))));
+        RateLimiter::for('test-email', fn (Request $request) => Limit::perMinute(3)->by('test-email:'.$request->user()?->id));
+        RateLimiter::for('search', fn (Request $request) => Limit::perMinute(60)->by('search:'.$request->ip()));
     }
 }

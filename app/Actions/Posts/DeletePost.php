@@ -7,11 +7,12 @@ use App\Services\MediaService;
 
 class DeletePost
 {
+    public function __construct(private readonly MediaService $media) {}
+
     public function handle(Post $post): void
     {
-        $post->clients()->detach();
-        $post->categories()->detach();
-        app(MediaService::class)->delete($post->cover_image);
+        $cover = $post->cover_image;
         $post->delete();
+        $this->media->delete($cover);
     }
 }

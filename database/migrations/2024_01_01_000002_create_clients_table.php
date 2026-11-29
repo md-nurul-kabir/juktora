@@ -8,20 +8,20 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create("clients", function (Blueprint $table) {
+        Schema::create('clients', function (Blueprint $table) {
             $table->id();
-            $table->string("name");
-            $table->string("slug")->unique();
-            $table->string("logo")->nullable();
-            $table->string("website")->nullable();
-            $table->string("country")->nullable();
-            $table->text("description")->nullable();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->string('logo')->nullable();
+            $table->string('website')->nullable();
+            $table->string('country')->nullable();
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists("clients");
+        Schema::dropIfExists('clients');
     }
 };

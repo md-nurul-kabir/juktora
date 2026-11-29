@@ -3,30 +3,23 @@
 namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
-use App\Services\MediaService;
 
-class PostResource extends JsonResource
+class PostResource extends LocalizedResource
 {
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->id,
-            "title" => $this->title,
-            "slug" => $this->slug,
-            "excerpt" => $this->excerpt,
-            "body" => $this->body,
-            "cover_image" => app(MediaService::class)->url($this->cover_image),
-            "status" => $this->status,
-            "is_featured" => $this->is_featured,
-            "view_count" => $this->view_count,
-            "published_at" => $this->published_at?->toIso8601String(),
-            "author" => $this->author ? ['id' => $this->author->id, 'name' => $this->author->name] : null,
-            "categories" => PostCategoryResource::collection($this->categories),
-            "clients" => ClientResource::collection($this->clients),
-            "meta_title" => $this->meta_title,
-            "meta_description" => $this->meta_description,
-            "created_at" => $this->created_at->toIso8601String(),
+            'id' => $this->id,
+            'title' => $this->t('title'),
+            'slug' => $this->slug,
+            'excerpt' => $this->t('excerpt'),
+            'body' => $this->t('body'),
+            'cover_image' => $this->url($this->cover_image),
+            'published_at' => $this->published_at?->toIso8601String(),
+            'is_featured' => (bool) $this->is_featured,
+            'author' => $this->author ? ['name' => $this->author->name] : null,
+            'meta_title' => $this->t('meta_title'),
+            'meta_description' => $this->t('meta_description'),
         ];
     }
 }

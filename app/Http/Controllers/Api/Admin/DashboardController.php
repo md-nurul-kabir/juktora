@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Banner;
-use App\Models\Client;
-use App\Models\ContactMessage;
-use App\Models\CarouselSlide;
-use App\Models\Post;
-use App\Models\Product;
-use App\Models\ProductCategory;
+use App\Http\Resources\InquiryResource;
+use App\Models\Faq;
+use App\Models\Inquiry;
+use App\Models\PricingPlan;
+use App\Models\Project;
+use App\Models\Service;
+use App\Models\SitePage;
+use App\Models\TeamMember;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -19,15 +20,25 @@ class DashboardController extends Controller
     public function __invoke(Request $request): JsonResponse
     {
         $user = $request->user();
-        $count = fn ($permission, $model, $query = null) => $user->can($permission) ? ($query ? $query() : $model::count()) : null;
+        $canInquiries = $user->can('inquiries.manage');
+
         return ApiResponse::success([
-            'products' => $count('products.manage', Product::class),
-            'categories' => $count('product-categories.manage', ProductCategory::class),
-            'posts' => $user->can('posts.create') ? Post::count() : null,
-            'clients' => $count('clients.manage', Client::class),
-            'active_slides' => $count('carousel.manage', CarouselSlide::class, fn () => CarouselSlide::where('is_active', true)->count()),
-            'unread_messages' => $count('messages.manage', ContactMessage::class, fn () => ContactMessage::where('is_read', false)->count()),
-            'recent_messages' => $user->can('messages.manage') ? ContactMessage::latest()->limit(5)->get(['id', 'name', 'subject', 'is_read', 'created_at']) : [],
+            'counts' => [
+                'projects' => Project::count(),
+                'services' => Service::count(),
+                'team' => TeamMember::count(),
+                'pricing_plans' => PricingPlan::count(),
+                'new_inquiries' => $canInquiries ? Inquiry::where('status', 'new')->count() : null,
+            ],
+            'missing_bn' => [
+                'services' => Service::missingBn()->count(),
+                'projects' => Project::missingBn()->count(),
+                'team' => TeamMember::missingBn()->count(),
+                'pricing_plans' => PricingPlan::missingBn()->count(),
+                'faqs' => Faq::missingBn()->count(),
+                'pages' => SitePage::missingBn()->count(),
+            ],
+            'latest_inquiries' => $canInquiries ? InquiryResource::collection(Inquiry::latest('id')->limit(5)->get())->resolve($request) : [],
         ], 'Dashboard retrieved successfully.');
     }
 }

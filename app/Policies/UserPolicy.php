@@ -2,12 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\User;
-
-class UserPolicy
+class UserPolicy extends PermissionPolicy
 {
-    public function manage(User $user): bool
-    {
-        return $user->can("users.manage");
-    }
+    protected string $permission = 'users.manage';
 }

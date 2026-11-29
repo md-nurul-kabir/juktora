@@ -4,20 +4,14 @@ namespace App\Actions\Clients;
 
 use App\Data\ClientData;
 use App\Models\Client;
-use App\Services\UniqueSlug;
+use Illuminate\Http\UploadedFile;
 
 class CreateClient
 {
-    public function handle(ClientData $data, ?string $logoPath = null): Client
+    public function __construct(private readonly SaveClient $save) {}
+
+    public function handle(ClientData $data, ?UploadedFile $logo = null): Client
     {
-        return Client::create([
-            "name" => $data->name,
-            "slug" => app(UniqueSlug::class)->make($data->name, Client::class),
-            "website" => $data->website,
-            "country" => $data->country,
-            "description" => $data->description,
-            "logo" => $logoPath,
-            "sort_order" => $data->sort_order ?? 0,
-        ]);
+        return $this->save->handle(new Client, $data, $logo);
     }
 }

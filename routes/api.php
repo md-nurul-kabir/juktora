@@ -1,123 +1,97 @@
 <?php
 
-use App\Http\Controllers\Api\Admin\ClientController as AdminClientController;
-use App\Http\Controllers\Api\Admin\ContactMessageController;
-use App\Http\Controllers\Api\Admin\FaqController as AdminFaqController;
-use App\Http\Controllers\Api\Admin\PostController as AdminPostController;
-use App\Http\Controllers\Api\Admin\ProductController as AdminProductController;
-use App\Http\Controllers\Api\Admin\SettingController;
-use App\Http\Controllers\Api\Admin\UserController;
-use App\Http\Controllers\Api\Admin\DashboardController;
-use App\Http\Controllers\Api\Admin\ProductCategoryController as AdminProductCategoryController;
-use App\Http\Controllers\Api\Admin\PostCategoryController as AdminPostCategoryController;
-use App\Http\Controllers\Api\Admin\UploadController;
-use App\Http\Controllers\Api\Admin\ContentManagementController;
+use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\Auth\CurrentUserController;
-
-use App\Http\Controllers\Api\Auth\LogoutController;
 use App\Http\Controllers\Api\Auth\LoginController;
-use App\Http\Controllers\Api\Public\ClientController;
-use App\Http\Controllers\Api\Public\ContactController;
-use App\Http\Controllers\Api\Public\FaqController;
-use App\Http\Controllers\Api\Public\PostController;
-use App\Http\Controllers\Api\Public\ProductController;
-use App\Http\Controllers\Api\Public\SettingController as PublicSettingController;
-use App\Http\Controllers\Api\Public\HomeController;
-use App\Http\Controllers\Api\Public\LayoutController;
-use App\Http\Controllers\Api\Public\ProductCategoryController;
-use App\Http\Controllers\Api\Public\PostCategoryController;
-use App\Http\Controllers\Api\Public\BannerController;
-use App\Http\Controllers\Api\Public\PopularPostController;
-use App\Http\Controllers\Api\Public\SearchController;
-use App\Http\Controllers\Api\Public\SitePageController;
+use App\Http\Controllers\Api\Auth\LogoutController;
+use App\Http\Controllers\Api\Public;
 use Illuminate\Support\Facades\Route;
 
 /*
-|--------------------------------------------------------------------------
-| Auth (Sanctum SPA - cookie based)
-|--------------------------------------------------------------------------
+| Auth (Sanctum SPA cookie auth)
 */
-Route::post("/login", LoginController::class);
-
-Route::middleware("auth:sanctum")->group(function () {
-    Route::post("/logout", LogoutController::class);
-    Route::get("/user", [CurrentUserController::class, "user"]);
-    Route::get("/me", [CurrentUserController::class, "me"]);
+Route::post('/login', LoginController::class)->middleware('throttle:login');
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', LogoutController::class);
+    Route::get('/me', CurrentUserController::class);
 });
 
 /*
-|--------------------------------------------------------------------------
-| Public API (v1) — no auth required
-|--------------------------------------------------------------------------
+| Public API (v1). Locale via ?lang= or X-Locale.
 */
-Route::prefix("v1")->group(function () {
-    Route::get('/layout', LayoutController::class);
-    Route::get('/home', HomeController::class);
-    Route::get('/product-categories', [ProductCategoryController::class, 'index']);
-    Route::get('/post-categories', [PostCategoryController::class, 'index']);
-    Route::get('/banners', [BannerController::class, 'index']);
-    Route::get('/popular-posts', PopularPostController::class);
-    Route::get('/search', SearchController::class)->middleware('throttle:30,1');
-    Route::get('/pages/{slug}', [SitePageController::class, 'show']);
-    Route::get("/products", [ProductController::class, "index"]);
-    Route::get("/products/{slug}", [ProductController::class, "show"]);
+Route::prefix('v1')->group(function () {
+    Route::get('/layout', [Public\SiteController::class, 'layout']);
+    Route::get('/home', [Public\SiteController::class, 'home']);
+    Route::get('/settings', [Public\SiteController::class, 'settings']);
+    Route::get('/pages/{slug}', [Public\SiteController::class, 'page']);
 
+    Route::get('/services', [Public\CatalogController::class, 'services'])->middleware('throttle:search');
+    Route::get('/services/{slug}', [Public\CatalogController::class, 'service']);
+    Route::get('/project-categories', [Public\CatalogController::class, 'projectCategories']);
+    Route::get('/projects', [Public\CatalogController::class, 'projects'])->middleware('throttle:search');
+    Route::get('/projects/{slug}', [Public\CatalogController::class, 'project']);
+    Route::get('/pricing-plans', [Public\CatalogController::class, 'pricing']);
+    Route::get('/team', [Public\CatalogController::class, 'team']);
+    Route::get('/faqs', [Public\CatalogController::class, 'faqs']);
+    Route::get('/clients', [Public\CatalogController::class, 'clients']);
+    Route::get('/stats', [Public\CatalogController::class, 'stats']);
 
-    Route::get("/clients", [ClientController::class, "index"]);
+    Route::get('/posts', [Public\PostController::class, 'index'])->middleware('throttle:search');
+    Route::get('/posts/{slug}', [Public\PostController::class, 'show']);
 
-    Route::get("/posts", [PostController::class, "index"]);
-    Route::get("/posts/{slug}", [PostController::class, "show"]);
-
-    Route::get("/faqs", [FaqController::class, "index"]);
-
-    Route::get("/settings", [PublicSettingController::class, "index"]);
-
-    Route::post("/contact", [ContactController::class, "store"])
-        ->middleware("throttle:5,1");
+    Route::post('/inquiries', [Public\InquiryController::class, 'store'])->middleware('throttle:inquiries');
 });
 
 /*
-|--------------------------------------------------------------------------
-| Admin API (v1) — requires Sanctum session + permission-based policies
-|--------------------------------------------------------------------------
+| Admin API (v1) — Sanctum session + policies.
 */
-Route::prefix("v1/admin")->middleware(["auth:sanctum"])->group(function () {
-    Route::get('meta', fn () => \App\Support\ApiResponse::success(['icons' => config('site.icons')], 'Admin metadata retrieved successfully.'));
-    Route::get('home-sections', [ContentManagementController::class, 'sections']);
-    Route::put('home-sections/{key}', [ContentManagementController::class, 'updateSection']);
-    Route::get('pages/{slug}', [ContentManagementController::class, 'page']);
-    Route::put('pages/{slug}', [ContentManagementController::class, 'updatePage']);
-    foreach (['carousel-slides', 'banners', 'stats'] as $module) {
-        Route::get($module, [ContentManagementController::class, 'index'])->defaults('module', $module);
-        Route::post($module, [ContentManagementController::class, 'store'])->defaults('module', $module);
-        Route::post($module.'/reorder', [ContentManagementController::class, 'reorder'])->defaults('module', $module);
-        Route::get($module.'/{id}', [ContentManagementController::class, 'show'])->defaults('module', $module);
-        Route::put($module.'/{id}', [ContentManagementController::class, 'update'])->defaults('module', $module);
-        Route::delete($module.'/{id}', [ContentManagementController::class, 'destroy'])->defaults('module', $module);
+Route::prefix('v1/admin')->middleware('auth:sanctum')->group(function () {
+    Route::get('meta', Admin\MetaController::class);
+    Route::get('dashboard', Admin\DashboardController::class);
+    Route::post('uploads/image', [Admin\UploadController::class, 'image']);
+
+    foreach ([
+        'services' => Admin\ServiceController::class,
+        'project-categories' => Admin\ProjectCategoryController::class,
+        'projects' => Admin\ProjectController::class,
+        'team' => Admin\TeamMemberController::class,
+        'pricing-plans' => Admin\PricingPlanController::class,
+        'clients' => Admin\ClientController::class,
+        'faqs' => Admin\FaqController::class,
+        'stats' => Admin\StatController::class,
+    ] as $uri => $controller) {
+        Route::post("$uri/reorder", [$controller, 'reorder']);
+        Route::apiResource($uri, $controller);
     }
-    Route::get('dashboard', DashboardController::class);
-    Route::post('uploads/image', [UploadController::class, 'image']);
-    Route::apiResource("posts", AdminPostController::class);
-    Route::post("posts/{post}/publish", [AdminPostController::class, "publish"]);
-    Route::post("posts/{post}/unpublish", [AdminPostController::class, "unpublish"]);
 
-    Route::apiResource("clients", AdminClientController::class);
-    Route::apiResource("products", AdminProductController::class);
-    Route::post('product-categories/reorder', [AdminProductCategoryController::class, 'reorder']);
-    Route::apiResource('product-categories', AdminProductCategoryController::class);
-    Route::apiResource('post-categories', AdminPostCategoryController::class);
-    Route::post('post-categories/reorder', [AdminPostCategoryController::class, 'reorder']);
-    Route::apiResource("faqs", AdminFaqController::class)->except(["show"]);
-    Route::apiResource("users", UserController::class)->except(["show"]);
+    Route::post('projects/{project}/images', [Admin\ProjectImageController::class, 'store']);
+    Route::post('projects/{project}/images/reorder', [Admin\ProjectImageController::class, 'reorder']);
+    Route::put('projects/{project}/images/{image}', [Admin\ProjectImageController::class, 'update']);
+    Route::delete('projects/{project}/images/{image}', [Admin\ProjectImageController::class, 'destroy']);
+    Route::post('projects/{project}/images/{image}/cover', [Admin\ProjectImageController::class, 'cover']);
 
-    Route::get("settings", [SettingController::class, "index"]);
-    Route::put("settings", [SettingController::class, "upsert"]);
-    Route::post("settings/image", [SettingController::class, "uploadImage"]);
-    Route::post("update-password", [SettingController::class, "updatePassword"]);
-    Route::put("settings/{setting}", [SettingController::class, "updateCustom"]);
-    Route::delete("settings/{setting}", [SettingController::class, "destroy"]);
+    Route::get('pages', [Admin\SitePageController::class, 'index']);
+    Route::get('pages/{slug}', [Admin\SitePageController::class, 'show']);
+    Route::put('pages/{slug}', [Admin\SitePageController::class, 'update']);
+    Route::post('pages/{slug}/hero-image', [Admin\SitePageController::class, 'heroImage']);
+    Route::delete('pages/{slug}/hero-image', [Admin\SitePageController::class, 'deleteHeroImage']);
 
-    Route::get("contact-messages", [ContactMessageController::class, "index"]);
-    Route::post("contact-messages/{contactMessage}/read", [ContactMessageController::class, "markAsRead"]);
-    Route::delete("contact-messages/{contactMessage}", [ContactMessageController::class, "destroy"]);
+    Route::get('inquiries/export', [Admin\InquiryController::class, 'export']);
+    Route::apiResource('inquiries', Admin\InquiryController::class)->except('store');
+
+    Route::apiResource('posts', Admin\PostController::class);
+    Route::post('posts/{post}/publish', [Admin\PostController::class, 'publish']);
+    Route::post('posts/{post}/unpublish', [Admin\PostController::class, 'unpublish']);
+
+    Route::apiResource('users', Admin\UserController::class)->except('show');
+
+    Route::get('settings', [Admin\SettingController::class, 'index']);
+    Route::put('settings', [Admin\SettingController::class, 'update']);
+    Route::post('settings/image', [Admin\SettingController::class, 'uploadImage']);
+    Route::delete('settings/image/{key}', [Admin\SettingController::class, 'deleteImage']);
+    Route::post('settings/test-email', [Admin\SettingController::class, 'testEmail'])->middleware('throttle:test-email');
+    Route::post('settings/custom', [Admin\SettingController::class, 'storeCustom']);
+    Route::put('settings/custom/{setting}', [Admin\SettingController::class, 'updateCustom']);
+    Route::delete('settings/custom/{setting}', [Admin\SettingController::class, 'destroyCustom']);
+    Route::post('update-password', [Admin\SettingController::class, 'updatePassword']);
 });

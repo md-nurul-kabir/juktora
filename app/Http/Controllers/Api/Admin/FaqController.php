@@ -5,47 +5,52 @@ namespace App\Http\Controllers\Api\Admin;
 use App\Actions\Faqs\CreateFaq;
 use App\Actions\Faqs\DeleteFaq;
 use App\Actions\Faqs\UpdateFaq;
-use App\Data\FaqData;
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Faq\StoreFaqRequest;
-use App\Http\Requests\Faq\UpdateFaqRequest;
-use App\Http\Resources\FaqResource;
+use App\Actions\Shared\ReorderRecords;
+use App\Http\Requests\Admin\FaqRequest;
+use App\Http\Requests\Admin\ReorderRequest;
+use App\Http\Resources\Admin\AdminFaqResource;
 use App\Models\Faq;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
-class FaqController extends Controller
+class FaqController extends AdminController
 {
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        $this->authorize("manage", Faq::class);
+        $this->authorize('viewAny', Faq::class);
+        $query = $this->filtered(Faq::query(), $request, ['question', 'answer'])->ordered();
 
-        return ApiResponse::success(
-            FaqResource::collection(Faq::orderBy("sort_order")->get()),
-            "FAQs retrieved successfully."
-        );
+        return ApiResponse::paginated(AdminFaqResource::collection($query->paginate($this->perPage($request))), 'Records retrieved successfully.');
     }
 
-    public function store(StoreFaqRequest $request): JsonResponse
+    public function store(FaqRequest $request, CreateFaq $action): JsonResponse
     {
-        $faq = (new CreateFaq())->handle(FaqData::from($request->validated()));
-
-        return ApiResponse::success(new FaqResource($faq), "FAQ created successfully.", 201);
+        return ApiResponse::success(new AdminFaqResource($action->handle($request->toData())), 'Created successfully.', 201);
     }
 
-    public function update(UpdateFaqRequest $request, Faq $faq): JsonResponse
+    public function show(Faq $faq): JsonResponse
     {
-        $faq = (new UpdateFaq())->handle($faq, FaqData::from($request->validated()));
+        $this->authorize('view', $faq);
 
-        return ApiResponse::success(new FaqResource($faq), "FAQ updated successfully.");
+        return ApiResponse::success(new AdminFaqResource($faq), 'Record retrieved successfully.');
     }
 
-    public function destroy(Faq $faq): JsonResponse
+    public function update(FaqRequest $request, Faq $faq, UpdateFaq $action): JsonResponse
     {
-        $this->authorize("manage", Faq::class);
+        return ApiResponse::success(new AdminFaqResource($action->handle($faq, $request->toData())->refresh()), 'Updated successfully.');
+    }
 
-        (new DeleteFaq())->handle($faq);
+    public function destroy(Faq $faq, DeleteFaq $action): JsonResponse
+    {
+        $this->authorize('delete', $faq);
+        $action->handle($faq);
 
-        return ApiResponse::success(message: "FAQ deleted successfully.");
+        return ApiResponse::success(message: 'Deleted successfully.');
+    }
+
+    public function reorder(ReorderRequest $request, ReorderRecords $action): JsonResponse
+    {
+        return $this->reorderModel($request, $action, Faq::class);
     }
 }

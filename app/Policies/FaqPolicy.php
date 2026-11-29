@@ -2,12 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\User;
-
-class FaqPolicy
+class FaqPolicy extends PermissionPolicy
 {
-    public function manage(User $user): bool
-    {
-        return $user->can("faqs.manage");
-    }
+    protected string $permission = 'faqs.manage';
 }

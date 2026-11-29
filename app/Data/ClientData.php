@@ -2,18 +2,15 @@
 
 namespace App\Data;
 
-use Spatie\LaravelData\Attributes\Validation\Required;
 use Spatie\LaravelData\Data;
+use Spatie\LaravelData\Optional;
 
 class ClientData extends Data
 {
     public function __construct(
-        #[Required]
-        public string $name,
-
-        public ?string $website,
-        public ?string $country,
-        public ?string $description,
-        public ?int $sort_order = null,
+        public string|Optional $name,
+        public string|null|Optional $website,
+        public bool|Optional $is_active,
+        public int|Optional $sort_order,
     ) {}
 }

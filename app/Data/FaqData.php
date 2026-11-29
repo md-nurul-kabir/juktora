@@ -2,19 +2,15 @@
 
 namespace App\Data;
 
-use Spatie\LaravelData\Attributes\Validation\Required;
 use Spatie\LaravelData\Data;
+use Spatie\LaravelData\Optional;
 
 class FaqData extends Data
 {
     public function __construct(
-        #[Required]
-        public string $question,
-
-        #[Required]
-        public string $answer,
-
-        public int $sort_order = 0,
-        public bool $is_published = true,
+        public array|Optional $question,
+        public array|Optional $answer,
+        public bool|Optional $is_active,
+        public int|Optional $sort_order,
     ) {}
 }

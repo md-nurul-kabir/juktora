@@ -8,15 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create("post_client", function (Blueprint $table) {
-            $table->foreignId("post_id")->constrained()->cascadeOnDelete();
-            $table->foreignId("client_id")->constrained()->cascadeOnDelete();
-            $table->primary(["post_id", "client_id"]);
+        Schema::create('post_client', function (Blueprint $table) {
+            $table->foreignId('post_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('client_id')->constrained()->cascadeOnDelete();
+            $table->primary(['post_id', 'client_id']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists("post_client");
+        Schema::dropIfExists('post_client');
     }
 };

@@ -34,3 +34,6 @@ prod.env
 /test-results
 /playwright-report
 /coverage
+/public/*.zip
+/tests/fixtures/images/*
+!/tests/fixtures/images/make.php
