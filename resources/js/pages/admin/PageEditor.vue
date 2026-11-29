@@ -1,0 +1,14 @@
+<script setup>
+import {ref,onMounted} from 'vue'
+import api from '../../lib/api'
+import RichTextEditor from '../../components/admin/RichTextEditor.vue'
+import ImageUploader from '../../components/admin/ImageUploader.vue'
+import RepeaterField from '../../components/admin/RepeaterField.vue'
+import {toastSuccess,toastError,firstApiError} from '../../lib/alert'
+const props=defineProps({slug:{type:String,required:true}})
+const slug=props.slug, page=ref({title:'',subtitle:'',body:'',sections:{},meta_title:'',meta_description:''}), image=ref(null), iconNames=ref([]), loading=ref(true)
+const schema={about:[['highlights','Highlights'],['services','Services'],['values','Values']],quality:[['process_steps','Process steps'],['commitments','Commitments']],clients:[]}[slug]||[]
+onMounted(async()=>{try{const [p,m]=await Promise.all([api.get(`/api/v1/admin/pages/${slug}`),api.get('/api/v1/admin/meta')]);page.value={...page.value,...p.data.data,sections:{...Object.fromEntries(schema.map(([key])=>[key,[]])),...(p.data.data.sections||{})}};image.value=null;iconNames.value=m.data.data.icons||[]}catch(e){toastError(firstApiError(e))}finally{loading.value=false}})
+async function save(){const fd=new FormData();fd.append('_method','PUT');for(const [k,v] of Object.entries(page.value)){if(k==='hero_image'||k==='id'||k==='slug'||k==='created_at'||k==='updated_at')continue;fd.append(k,typeof v==='object'?JSON.stringify(v??{}):v??'')}if(image.value)fd.append('hero_image',image.value);try{const {data}=await api.post(`/api/v1/admin/pages/${slug}`,fd);page.value={...page.value,...data.data};toastSuccess('Page saved.')}catch(e){toastError(firstApiError(e))}}
+</script>
+<template><div><header class="mb-6"><h1 class="font-display text-2xl font-semibold capitalize">{{slug}} page</h1><p class="text-sm text-ink-500">Edit public page copy, image, SEO, and structured sections.</p></header><p v-if="loading">Loading page…</p><form v-else class="card grid gap-4 p-5" @submit.prevent="save"><label class="label">Title<input v-model="page.title" class="input mt-1" required></label><label class="label">Subtitle<input v-model="page.subtitle" class="input mt-1"></label><label class="label">Hero image<ImageUploader v-model="image" :current="page.hero_image" class="mt-2"/></label><label class="label">Page content<RichTextEditor v-model="page.body" class="mt-2"/></label><section v-for="[key,label] in schema" :key="key"><RepeaterField v-model="page.sections[key]" :label="label" :max="key==='values'?6:key==='process_steps'?10:8" :icons="iconNames"/></section><label class="label">SEO title<input v-model="page.meta_title" class="input mt-1"></label><label class="label">SEO description<textarea v-model="page.meta_description" class="input mt-1" maxlength="300"/></label><button class="btn-primary">Save page</button></form></div></template>

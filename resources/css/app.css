@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --cream-50: 251 250 246;
+    --cream-100: 245 243 236;
+    --cream-200: 236 233 223;
+    --footer: 11 31 20;
+    --brand-50: 240 253 244;
+    --brand-100: 220 252 231;
+    --brand-200: 187 247 208;
+    --brand-300: 134 239 172;
+    --brand-400: 74 222 128;
+    --brand-500: 34 197 94;
+    --brand-600: 22 163 74;
+    --brand-700: 21 128 61;
+    --brand-800: 22 101 52;
+    --brand-900: 20 83 45;
+    --brand-950: 5 46 22;
+    --ink-50: 249 250 251;
+    --ink-100: 243 244 246;
+    --ink-200: 229 231 235;
+    --ink-300: 209 213 219;
+    --ink-400: 156 163 175;
+    --ink-500: 107 114 128;
+    --ink-600: 75 85 99;
+    --ink-700: 55 65 81;
+    --ink-800: 31 41 55;
+    --ink-900: 17 24 39;
+    --theme-surface: #ffffff;
+    --theme-muted: #6b7280;
+}
+
+#site-root .bg-white {
+    background-color: var(--theme-surface);
+}
+
+#site-root > header {
+    background-color: color-mix(in srgb, var(--theme-surface), transparent 5%);
+}
+
+#site-root .text-gray-500,
+#site-root .text-gray-600 {
+    color: var(--theme-muted);
+}
+
+@layer base {
+    html {
+        font-family: "Inter", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+    }
+    h1, h2, h3, .font-display {
+        font-family: "Poppins", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+    }
+}
+
+@layer components {
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold
+               transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none
+               focus:outline-none focus:ring-2 focus:ring-offset-2;
+    }
+    .btn-primary {
+        @apply btn bg-brand-600 text-white shadow-sm shadow-brand-600/20 hover:bg-brand-700
+               hover:shadow-md hover:shadow-brand-600/30 focus:ring-brand-500 active:bg-brand-800;
+    }
+    .btn-secondary {
+        @apply btn bg-white text-ink-800 border border-gray-200 shadow-sm hover:bg-gray-50
+               hover:border-gray-300 focus:ring-gray-300;
+    }
+    .btn-danger {
+        @apply btn bg-red-600 text-white shadow-sm hover:bg-red-700 focus:ring-red-400;
+    }
+    .btn-ghost {
+        @apply btn bg-transparent text-ink-700 hover:bg-gray-100 focus:ring-gray-300 shadow-none;
+    }
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+    .icon-btn {
+        @apply inline-flex items-center justify-center w-9 h-9 rounded-lg text-ink-600
+               hover:bg-gray-100 hover:text-ink-900 transition-colors;
+    }
+
+    /* Surfaces */
+    .card {
+        @apply bg-white rounded-xl border border-gray-200/80 shadow-sm shadow-gray-900/[0.03];
+    }
+    .card-hover {
+        @apply card transition-all duration-200 hover:shadow-lg hover:shadow-gray-900/[0.06] hover:-translate-y-0.5;
+    }
+
+    /* Forms */
+        .input {
+            @apply block w-full rounded-lg border border-cream-200 bg-white shadow-sm text-sm text-ink-900 px-3.5 py-2.5 min-h-[42px] placeholder:text-gray-400 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 disabled:bg-gray-50 disabled:text-gray-400;
+        }
+    .label {
+        @apply block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1.5;
+    }
+    .field-error {
+        @apply text-xs text-red-600 mt-1;
+    }
+
+    /* Badges */
+    .badge {
+        @apply inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full;
+    }
+    .badge-green {
+        @apply badge bg-brand-100 text-brand-800;
+    }
+    .badge-gray {
+        @apply badge bg-gray-100 text-gray-600;
+    }
+
+    /* Section container used across public pages */
+    .section {
+        @apply max-w-6xl mx-auto px-4 sm:px-6;
+    }
+}
+
+@layer utilities {
+    .bg-grid {
+        background-image: radial-gradient(circle, rgba(63,145,66,0.12) 1px, transparent 1px);
+        background-size: 24px 24px;
+    }
+}
