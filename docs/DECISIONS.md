@@ -45,3 +45,23 @@ One line per decision: what was decided and why. Newest work is the Juktora conv
 
 ## Process
 - The repository had no git history; it was initialised with a baseline commit of the existing project, then one commit per phase.
+
+## Admin panel
+- **Admin routes use `import.meta.glob`** — Vite dynamic-import variables only match one folder level.
+- **Simple modules share one schema-driven `CrudPage`** (services, categories, pricing, FAQs, clients, stats, team) with a modal form, instead of seven hand-written list/form pairs; projects, pages, inquiries, posts, settings and appearance have dedicated screens.
+- **Reorder loads up to 100 rows and is disabled while a search/filter is active** — the endpoint renumbers the ids it receives, so reordering a partial list would corrupt the order.
+- **New projects are saved first, then the edit page opens for images**; the gallery uploads one file per request sequentially with per-file progress and retry.
+- **Insights appears in the sidebar** when the feature is on, and always for admins (permission `posts.create`).
+- **Appearance "Reset to default" only selects teal; it is applied on Save.** The Settings page never sends `theme_*` keys, so it cannot overwrite Appearance.
+- **Branding, page hero and editor images upload immediately**; other image fields are sent with their form.
+- **Wordmark label stays Latin ("TECHNOLOGIES") in Bengali** — letter-spaced uppercase styling breaks Bengali script.
+
+## Bugs found by end-to-end testing (fixed)
+- Appearance picker used `v-model` on a `const reactive()` object, so preset clicks were silently dropped (unit tests of the picker alone passed).
+- Mobile drawer dialog had zero size (content in a `fixed` child) → added a full-screen `sheet` mode to `Modal`.
+- Bengali hero points were split with a non-UTF-8 regex (`\R` without `/u`), corrupting the JSON response.
+- WhatsApp button rendered squashed (`h-13` without `w-13`) → `13` is now a spacing step.
+
+## Not run
+- **Lighthouse** — running it requires downloading the `lighthouse` package via `npx`, which the build environment's permission policy blocked. Run `npx lighthouse http://localhost:8000/ --form-factor=mobile` (and `/bn`) locally.
+- **Backend line coverage** — neither PCOV nor Xdebug is installed, so it is not measurable here.

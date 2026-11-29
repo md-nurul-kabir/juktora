@@ -11,6 +11,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Str;
 
 /** Shared branding/summary data for inquiry emails (colour computed at send time). */
 abstract class InquiryMail extends Mailable implements ShouldQueue
@@ -48,11 +49,13 @@ abstract class InquiryMail extends Mailable implements ShouldQueue
             : ($i->service_slug ? (Service::where('slug', $i->service_slug)->first()?->getTranslation('title', $locale) ?? $i->service_slug) : null);
         $plan = $i->plan_slug ? (PricingPlan::where('slug', $i->plan_slug)->first()?->getTranslation('name', $locale) ?? $i->plan_slug) : null;
 
+        $label = fn (string $field) => Str::ucfirst(__("inquiry.fields.$field", [], $locale));
+
         return array_filter([
-            __('inquiry.fields.service', [], $locale) => $service,
-            __('inquiry.fields.plan', [], $locale) => $plan,
-            __('inquiry.fields.budget', [], $locale) => $i->budget ? __("inquiry.budgets.{$i->budget}", [], $locale) : null,
-            __('inquiry.fields.timeline', [], $locale) => $i->timeline ? __("inquiry.timelines.{$i->timeline}", [], $locale) : null,
+            $label('service') => $service,
+            $label('plan') => $plan,
+            $label('budget') => $i->budget ? __("inquiry.budgets.{$i->budget}", [], $locale) : null,
+            $label('timeline') => $i->timeline ? __("inquiry.timelines.{$i->timeline}", [], $locale) : null,
         ]);
     }
 

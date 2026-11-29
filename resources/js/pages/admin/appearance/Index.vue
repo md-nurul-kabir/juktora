@@ -66,7 +66,7 @@ function reset() {
         <div v-if="loading" class="grid gap-6 lg:grid-cols-2"><Skeleton class="h-80" /><Skeleton class="h-80" /></div>
         <div v-else class="grid items-start gap-6 lg:grid-cols-2">
             <section class="card card-pad">
-                <ThemePicker v-model="theme" :presets="presets" @palette="palette = $event" />
+                <ThemePicker :model-value="theme" :presets="presets" @update:model-value="Object.assign(theme, $event)" @palette="palette = $event" />
                 <p v-if="dirty" class="mt-5 text-sm text-ink-500">Unsaved changes — the preview shows how it will look.</p>
             </section>
 

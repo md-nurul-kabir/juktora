@@ -43,7 +43,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
     <header class="sticky top-0 z-50 px-3 pt-3 sm:px-4">
         <div class="mx-auto flex h-16 max-w-site items-center justify-between gap-4 rounded-2xl border border-line bg-surface px-3 pl-4 transition-shadow duration-150 sm:px-4 sm:pl-5" :class="scrolled ? 'shadow-soft' : ''">
             <LocalizedLink to="/" class="inline-flex shrink-0 items-center rounded-lg" :aria-label="site.settings.site_name || 'Juktora Technologies'">
-                <BrandMark :label="t('footer.technologies')" />
+                <BrandMark />
             </LocalizedLink>
 
             <nav class="hidden items-center gap-1 lg:flex" :aria-label="t('nav.primary')">

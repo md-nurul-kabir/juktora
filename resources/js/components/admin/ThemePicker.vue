@@ -52,7 +52,7 @@ defineExpose({ palette })
     <div class="space-y-6">
         <fieldset>
             <legend class="label">Presets</legend>
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Theme presets">
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 2xl:grid-cols-4" role="radiogroup" aria-label="Theme presets">
                 <button
                     v-for="(preset, key) in presets"
                     :key="key"

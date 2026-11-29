@@ -18,10 +18,10 @@ watch(() => props.open, (open) => !open && (servicesOpen.value = false))
 </script>
 
 <template>
-    <Modal :open="open" dark :title="t('nav.primary')" :close-label="t('a11y.close_menu')" @close="emit('close')">
-        <div class="fixed inset-0 flex flex-col overflow-y-auto bg-surface" @click.self="emit('close')">
+    <Modal :open="open" size="sheet" :title="t('nav.primary')" :close-label="t('a11y.close_menu')" @close="emit('close')">
+        <div class="flex min-h-full flex-col">
             <div class="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
-                <LocalizedLink to="/" class="inline-flex" @click="emit('close')"><BrandMark :label="t('footer.technologies')" /></LocalizedLink>
+                <LocalizedLink to="/" class="inline-flex" @click="emit('close')"><BrandMark /></LocalizedLink>
                 <button type="button" class="icon-btn" :aria-label="t('a11y.close_menu')" @click="emit('close')"><X class="h-5 w-5" :stroke-width="1.75" /></button>
             </div>
             <nav class="flex-1 px-4 py-4" :aria-label="t('nav.primary')">

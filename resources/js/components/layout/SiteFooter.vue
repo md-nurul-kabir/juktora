@@ -28,7 +28,7 @@ const copyright = computed(() => site.settings.footer_copyright || site.settings
     <footer class="bg-ink-footer text-white/70">
         <div class="container-site grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-12">
             <div>
-                <LocalizedLink to="/" class="inline-flex"><BrandMark dark :label="t('footer.technologies')" /></LocalizedLink>
+                <LocalizedLink to="/" class="inline-flex"><BrandMark dark /></LocalizedLink>
                 <p v-if="site.settings.footer_about_text" class="mt-5 max-w-xs text-[15px] leading-relaxed">{{ site.settings.footer_about_text }}</p>
                 <ul v-if="site.social.length" class="mt-6 flex gap-2" :aria-label="t('footer.follow')">
                     <li v-for="item in site.social" :key="item.name">

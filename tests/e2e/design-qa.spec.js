@@ -59,6 +59,7 @@ test.describe('@screens design QA', () => {
                         await page.setViewportSize({ width, height: 900 })
                         await page.goto(locale === 'bn' ? (path === '/' ? '/bn' : `/bn${path}`) : path, { waitUntil: 'networkidle' })
                         await page.evaluate(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible')))
+                        await page.waitForTimeout(350) // let the 250 ms reveal transition finish
                         await page.screenshot({ path: `${dir}/${locale}-${name}-${width}.png`, fullPage: true })
                     }
                 }

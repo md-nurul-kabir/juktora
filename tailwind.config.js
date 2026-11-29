@@ -28,7 +28,7 @@ export default {
             borderRadius: { xl: '12px', '2xl': '16px' },
             boxShadow: { soft: '0 8px 24px rgba(20, 24, 31, 0.06)', pop: '0 16px 40px rgba(20, 24, 31, 0.10)' },
             transitionDuration: { 150: '150ms', 250: '250ms' },
-            height: { 11: '44px', 13: '52px' },
+            spacing: { 13: '52px' },
         },
     },
     plugins: [forms({ strategy: 'class' }), typography],

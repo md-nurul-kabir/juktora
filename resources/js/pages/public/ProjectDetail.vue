@@ -9,7 +9,6 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.vue'
 import AppButton from '../../components/ui/AppButton.vue'
 import LocalizedLink from '../../components/ui/LocalizedLink.vue'
 import Lightbox from '../../components/ui/Lightbox.vue'
-import ImagePlaceholder from '../../components/ui/ImagePlaceholder.vue'
 import Skeleton from '../../components/ui/Skeleton.vue'
 import CtaBand from '../../components/home/CtaBand.vue'
 import NotFound from './NotFound.vue'
@@ -60,11 +59,10 @@ const facts = computed(() => [
         <section class="section pt-12">
             <div class="container-site">
                 <!-- gallery -->
-                <div :aria-label="t('work.gallery')" role="region">
+                <div v-if="images.length" :aria-label="t('work.gallery')" role="region">
                     <button v-if="current" type="button" class="block w-full overflow-hidden rounded-2xl border border-line bg-surface-alt" :aria-label="t('a11y.open_image', { n: active + 1, total: images.length })" @click="open(active)">
                         <img :src="current.url" :alt="current.alt || project.title" :width="current.width || 1600" :height="current.height || 1000" class="aspect-[16/9] w-full object-cover" />
                     </button>
-                    <div v-else class="aspect-[16/9] overflow-hidden rounded-2xl border border-line"><ImagePlaceholder :label="project.title" /></div>
                     <p v-if="current?.caption" class="mt-3 text-sm text-ink-500">{{ current.caption }}</p>
                     <ul v-if="images.length > 1" class="mt-4 flex gap-3 overflow-x-auto pb-1">
                         <li v-for="(image, i) in images" :key="image.id" class="shrink-0">
@@ -75,7 +73,7 @@ const facts = computed(() => [
                     </ul>
                 </div>
 
-                <div class="mt-14 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+                <div class="grid gap-12 lg:grid-cols-[1.6fr_1fr]" :class="images.length ? 'mt-14' : ''">
                     <div>
                         <h2 class="h2">{{ t('work.overview') }}</h2>
                         <div v-if="project.description" class="rich mt-6" v-html="project.description" />

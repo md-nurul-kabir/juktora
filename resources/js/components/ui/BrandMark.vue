@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useSiteStore } from '../../stores/site'
 
 /** Logo image when uploaded, otherwise the JUKTORA wordmark with a small TECHNOLOGIES label. */
+// The wordmark stays Latin in both languages (letter-spaced Bengali would break the script).
 const props = defineProps({ dark: { type: Boolean, default: false }, label: { type: String, default: 'Technologies' } })
 const site = useSiteStore()
 const logo = computed(() => (props.dark ? site.settings.site_logo_dark || site.settings.site_logo : site.settings.site_logo))

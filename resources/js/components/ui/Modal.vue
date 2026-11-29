@@ -6,7 +6,7 @@ import { X } from 'lucide-vue-next'
 const props = defineProps({
     open: { type: Boolean, default: false },
     title: { type: String, default: '' },
-    size: { type: String, default: 'md' }, // md | lg | full
+    size: { type: String, default: 'md' }, // md | lg | full | sheet (full-screen drawer)
     dark: { type: Boolean, default: false },
     closeLabel: { type: String, default: 'Close' },
 })
@@ -74,7 +74,7 @@ defineExpose({ onKeydown })
 
 <template>
     <Teleport to="body">
-        <div v-if="open" class="fixed inset-0 z-[70] flex items-center justify-center p-4" :class="dark ? 'bg-ink-900/90' : 'bg-ink-900/40'" @mousedown.self="emit('close')">
+        <div v-if="open" class="fixed inset-0 z-[70] flex items-center justify-center" :class="[size === 'sheet' ? '' : 'p-4', dark ? 'bg-ink-900/90' : 'bg-ink-900/40']" @mousedown.self="emit('close')">
             <div
                 ref="panel"
                 role="dialog"
@@ -82,9 +82,9 @@ defineExpose({ onKeydown })
                 :aria-label="title || undefined"
                 tabindex="-1"
                 class="relative max-h-full w-full overflow-y-auto outline-none"
-                :class="[size === 'full' ? 'max-w-6xl' : size === 'lg' ? 'max-w-3xl' : 'max-w-lg', dark ? '' : 'card card-pad shadow-pop']"
+                :class="[size === 'sheet' ? 'fixed inset-0 max-h-none bg-surface' : size === 'full' ? 'max-w-6xl' : size === 'lg' ? 'max-w-3xl' : 'max-w-lg', dark || size === 'sheet' ? '' : 'card card-pad shadow-pop']"
             >
-                <div v-if="title && !dark" class="mb-4 flex items-start justify-between gap-4">
+                <div v-if="title && !dark && size !== 'sheet'" class="mb-4 flex items-start justify-between gap-4">
                     <h2 class="h3">{{ title }}</h2>
                     <button type="button" class="icon-btn -mr-2 -mt-2" :aria-label="closeLabel" @click="emit('close')"><X class="h-5 w-5" :stroke-width="1.75" /></button>
                 </div>

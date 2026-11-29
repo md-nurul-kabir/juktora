@@ -22,7 +22,7 @@ const pointIcons = [Code2, Boxes, Sparkles, Globe]
                     <p v-if="hero.eyebrow" class="chip mb-6 py-1.5 text-[13px]">
                         <span class="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true" />{{ hero.eyebrow }}
                     </p>
-                    <h1 class="h1 text-balance">
+                    <h1 class="h1">
                         <template v-for="(part, i) in parts" :key="i"><span v-if="part.highlight" class="text-brand-text">{{ part.text }}</span><template v-else>{{ part.text }}</template></template>
                     </h1>
                     <p v-if="hero.lead" class="lead mt-6">{{ hero.lead }}</p>
