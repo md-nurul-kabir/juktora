@@ -1,59 +1,57 @@
-import Swal from "sweetalert2";
+import Swal from 'sweetalert2'
 
-const brand = "#2f7332";
+const brand = () => {
+    const value = getComputedStyle(document.documentElement).getPropertyValue('--brand-600').trim()
+    return value ? `rgb(${value.split(' ').join(',')})` : '#0D9488'
+}
 
-const toastMixin = Swal.mixin({
+const toast = Swal.mixin({
     toast: true,
-    position: "top-end",
+    position: 'top-end',
     showConfirmButton: false,
     timer: 2800,
     timerProgressBar: true,
+    customClass: { popup: 'jt-toast' },
     didOpen: (el) => {
-        el.addEventListener("mouseenter", Swal.stopTimer);
-        el.addEventListener("mouseleave", Swal.resumeTimer);
+        el.addEventListener('mouseenter', Swal.stopTimer)
+        el.addEventListener('mouseleave', Swal.resumeTimer)
     },
-});
+})
 
-export function toastSuccess(message = "Saved successfully.") {
-    return toastMixin.fire({ icon: "success", title: message, iconColor: brand });
+export function toastSuccess(message = 'Saved successfully.') {
+    return toast.fire({ icon: 'success', title: message, iconColor: brand() })
 }
 
-export function toastError(message = "Something went wrong.") {
-    return toastMixin.fire({ icon: "error", title: message });
+export function toastError(message = 'Something went wrong.') {
+    return toast.fire({ icon: 'error', title: message })
 }
 
-/**
- * Resolves true if the user confirmed, false otherwise.
- * Use before any destructive action (delete, unpublish, etc).
- */
-export async function confirmDelete({
-    title = "Delete this item?",
-    text = "This action can't be undone.",
-    confirmButtonText = "Yes, delete it",
-} = {}) {
+/** Resolves true when the user confirms. Use before every destructive action. */
+export async function confirmDelete({ title = 'Delete this item?', text = "This action can't be undone.", confirmButtonText = 'Yes, delete it', cancelButtonText = 'Cancel' } = {}) {
     const result = await Swal.fire({
         title,
         text,
-        icon: "warning",
+        icon: 'warning',
         showCancelButton: true,
         confirmButtonText,
-        cancelButtonText: "Cancel",
-        confirmButtonColor: "#dc2626",
-        cancelButtonColor: "#6b7280",
+        cancelButtonText,
         reverseButtons: true,
         focusCancel: true,
-    });
-    return result.isConfirmed;
+        buttonsStyling: false,
+        customClass: { confirmButton: 'btn-danger mx-1', cancelButton: 'btn-secondary mx-1', popup: 'jt-dialog' },
+    })
+    return result.isConfirmed
 }
 
-/** Pulls the first validation message out of a Laravel 422 error bag, for a friendlier toast. */
-export function firstApiError(error, fallback = "Something went wrong.") {
-    const errors = error?.response?.data?.errors;
+/** First Laravel validation message (or the response message). */
+export function firstApiError(error, fallback = 'Something went wrong.') {
+    const errors = error?.response?.data?.errors
     if (errors) {
-        const firstKey = Object.keys(errors)[0];
-        if (firstKey) return errors[firstKey][0];
+        const key = Object.keys(errors)[0]
+        if (key) return Array.isArray(errors[key]) ? errors[key][0] : String(errors[key])
     }
-    return error?.response?.data?.message || fallback;
+    if (error?.response?.status === 413) return error?.response?.data?.message || 'The file is too large for the server.'
+    return error?.response?.data?.message || fallback
 }
 
-export default Swal;
+export default Swal

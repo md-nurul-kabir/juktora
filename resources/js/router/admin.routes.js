@@ -1,80 +1,35 @@
+// Admin routes (English UI). Every route requires a session; `permission` is checked by the guard.
+const pages = import.meta.glob('../pages/admin/**/*.vue')
+const page = (path) => pages[`../pages/admin/${path}.vue`]
+const admin = (path, name, component, permission = null, extra = {}) => ({
+    path: `/admin${path}`,
+    name,
+    component: page(component),
+    meta: { layout: 'admin', requiresAuth: true, permission, ...extra },
+    props: true,
+})
+
 export default [
-    ...[
-        ['carousel','Carousel','admin.carousel','carousel.manage'],['banners','Banners','admin.banners','banners.manage'],['stats','Stats','admin.stats','stats.manage']
-    ].map(([path,title,name,permission])=>({path:`/admin/${path}`,name,component:()=>import('../pages/admin/ContentEditor.vue'),props:{module:path==='carousel'?'carousel-slides':path,title},meta:{layout:'admin',requiresAuth:true,permission}})),
-    { path:'/admin/homepage', name:'admin.homepage', component:()=>import('../pages/admin/Homepage.vue'), meta:{layout:'admin',requiresAuth:true,permission:'homepage.manage'} },
-    { path:'/admin/messages', name:'admin.messages', component:()=>import('../pages/admin/Messages.vue'), meta:{layout:'admin',requiresAuth:true,permission:'messages.manage'} },
-    ...['about','quality','clients'].map(slug=>({path:`/admin/pages/${slug}`,name:`admin.pages.${slug}`,component:()=>import('../pages/admin/PageEditor.vue'),props:{slug},meta:{layout:'admin',requiresAuth:true,permission:'pages.manage'}})),
-    {
-        path: "/admin",
-        name: "admin.dashboard",
-        component: () => import("../pages/admin/dashboard.vue"),
-        meta: { layout: "admin", requiresAuth: true },
-    },
-    {
-        path: "/admin/posts",
-        name: "admin.posts.index",
-        component: () => import("../pages/admin/posts/Index.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "posts.create" },
-    },
-    {
-        path: "/admin/posts/create",
-        name: "admin.posts.create",
-        component: () => import("../pages/admin/posts/Form.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "posts.create" },
-    },
-    {
-        path: "/admin/posts/:id/edit",
-        name: "admin.posts.edit",
-        component: () => import("../pages/admin/posts/Form.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "posts.update" },
-    },
-    {
-        path: "/admin/products",
-        name: "admin.products.index",
-        component: () => import("../pages/admin/products/Index.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "products.manage" },
-    },
-    {
-        path: "/admin/product-categories",
-        name: "admin.product-categories.index",
-        component: () => import("../pages/admin/product-categories/Index.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "product-categories.manage" },
-    },
-    {
-        path: "/admin/post-categories",
-        name: "admin.post-categories.index",
-        component: () => import("../pages/admin/post-categories/Index.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "post-categories.manage" },
-    },
-    {
-        path: "/admin/clients",
-        name: "admin.clients.index",
-        component: () => import("../pages/admin/clients/Index.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "clients.manage" },
-    },
-    {
-        path: "/admin/faqs",
-        name: "admin.faqs.index",
-        component: () => import("../pages/admin/faqs/Index.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "faqs.manage" },
-    },
-    {
-        path: "/admin/settings",
-        name: "admin.settings.index",
-        component: () => import("../pages/admin/settings/Index.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "settings.manage" },
-    },
-    {
-        path: "/admin/users",
-        name: "admin.users.index",
-        component: () => import("../pages/admin/users/Index.vue"),
-        meta: { layout: "admin", requiresAuth: true, permission: "users.manage" },
-    },
-    {
-        path: "/admin/login",
-        name: "admin.login",
-        component: () => import("../pages/admin/auth/Login.vue"),
-        meta: { layout: "blank" },
-    },
-];
+    admin('', 'admin.dashboard', 'Dashboard', null, { title: 'Dashboard' }),
+    admin('/services', 'admin.services', 'services/Index', 'services.manage', { title: 'Services' }),
+    admin('/projects', 'admin.projects', 'projects/Index', 'projects.manage', { title: 'Projects' }),
+    admin('/projects/create', 'admin.projects.create', 'projects/Form', 'projects.manage', { title: 'New project' }),
+    admin('/projects/:id/edit', 'admin.projects.edit', 'projects/Form', 'projects.manage', { title: 'Edit project' }),
+    admin('/project-categories', 'admin.project-categories', 'project-categories/Index', 'project-categories.manage', { title: 'Project categories' }),
+    admin('/team', 'admin.team', 'team/Index', 'team.manage', { title: 'Team' }),
+    admin('/pricing', 'admin.pricing', 'pricing/Index', 'pricing.manage', { title: 'Pricing' }),
+    admin('/pages', 'admin.pages', 'pages/Index', 'pages.manage', { title: 'Pages' }),
+    admin('/pages/:slug', 'admin.pages.edit', 'pages/Edit', 'pages.manage', { title: 'Edit page' }),
+    admin('/stats', 'admin.stats', 'stats/Index', 'pages.manage', { title: 'Stats' }),
+    admin('/faqs', 'admin.faqs', 'faqs/Index', 'faqs.manage', { title: 'FAQs' }),
+    admin('/clients', 'admin.clients', 'clients/Index', 'clients.manage', { title: 'Clients' }),
+    admin('/inquiries', 'admin.inquiries', 'inquiries/Index', 'inquiries.manage', { title: 'Inquiries' }),
+    admin('/inquiries/:id', 'admin.inquiries.show', 'inquiries/Show', 'inquiries.manage', { title: 'Inquiry' }),
+    admin('/posts', 'admin.posts', 'posts/Index', 'posts.create', { title: 'Insights' }),
+    admin('/posts/create', 'admin.posts.create', 'posts/Form', 'posts.create', { title: 'New post' }),
+    admin('/posts/:id/edit', 'admin.posts.edit', 'posts/Form', 'posts.update', { title: 'Edit post' }),
+    admin('/appearance', 'admin.appearance', 'appearance/Index', 'settings.manage', { title: 'Appearance' }),
+    admin('/settings', 'admin.settings', 'settings/Index', 'settings.manage', { title: 'Settings' }),
+    admin('/users', 'admin.users', 'users/Index', 'users.manage', { title: 'Users' }),
+    { path: '/admin/:pathMatch(.*)*', redirect: { name: 'admin.dashboard' } },
+]

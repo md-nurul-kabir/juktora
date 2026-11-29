@@ -65,6 +65,13 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // MAIL_MAILER=log + MAIL_LOG_CHANNEL=mail writes rendered emails here (development / E2E).
+        'mail' => [
+            'driver' => 'single',
+            'path' => env('MAIL_LOG_PATH', storage_path('logs/mail.log')),
+            'level' => 'debug',
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

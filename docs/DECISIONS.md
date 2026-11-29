@@ -1,11 +1,47 @@
-# Implementation decisions
+# Decisions log
 
-- The requested product name, BD Knitwears, is the fresh-install site name and replaces only the untouched legacy default during upgrade. Existing administrator-edited site names are preserved.
-- Fresh installs use the contact values supplied in the prompt. The address is stored verbatim as `1/11, Ahmed Nagar, Mirror, Dhaka-1216, Bangladesh`; existing contact values in a populated database are retained. All contact fields remain editable in Settings.
-- The five required product categories are inserted before product migration backfill so legacy products keep a category foreign key. The category seeder is idempotent and can be run repeatedly.
-- A custom Vue carousel is used instead of Embla so the project has no second carousel dependency. It handles responsive item counts, keyboard arrows, swipe, focus/hover pause, reduced motion, and optional autoplay.
-- Rich text uses a local DOM allowlist sanitizer to keep the allowed editor markup and strip scripts, handlers, and unsafe protocols without adding a runtime package. If DOM is unavailable, a conservative strip-tags fallback is used.
-- Demo records are deliberately generic, have no images, and use the explicit `Sample Client` placeholder. All are replaceable from the admin panel.
-- Existing settings rows for the retired factory image keys are deleted with their files during upgrade. Other legacy/custom settings remain available under Advanced.
-- Removing the legacy production-equipment table is intentionally irreversible for its existing records; the down migration recreates an empty table. The old `menswear` and `womenswear` categories both map to `Garments`, so a rollback cannot reconstruct that distinction.
-- The prompt requests per-phase commits, but the workspace policy exposes `.git` as read-only. No commit can be created from this environment.
+One line per decision: what was decided and why. Newest work is the Juktora conversion (Nov 2026).
+
+## Product & content
+- **Address seeded as "Monoara Housing, Pallabi, Dhaka, Bangladesh"** (bn: মনোয়ারা হাউজিং, পল্লবী, ঢাকা, বাংলাদেশ) — provided by the owner after the brief (the brief said "no address"); it is translatable and editable in Settings → Contact.
+- **Business hours left empty** — no hours were provided; the UI hides the row until the admin sets them.
+- **All pricing plans show "Custom quote"** with a "quoted after a short discovery call" note — no prices or discounts were provided, so none are invented.
+- **No stats are seeded** — the About stats strip only appears once the admin adds real numbers.
+- **Bengali copy is AI-drafted** — every Bengali seed string needs native-speaker review before launch (listed in docs/CONTENT.md).
+- **Latin digits in both languages** (e.g. "৳50,000", "1–3 মাস") — consistent with prices/phone numbers and easier to scan; enforced by Pest and Vitest tests.
+
+## Architecture
+- **Kept the existing conventions** (FormRequest → thin controller → Action → spatie/laravel-data DTO → model → API resource; `ApiResponse` envelope; `MediaService`; `UniqueSlug`; `HtmlSanitizer`) and rebuilt the domain modules around them.
+- **Partial updates via `Optional` DTO properties** — `AdminRequest` makes every field `sometimes` on PUT, drops nested rules for fields not sent, and the DTO only contains sent fields. Inline toggles (`{is_active: false}`) therefore use the same endpoint.
+- **One generic `SaveRecord` + `ReorderRecords`** instead of near-identical per-module create/update bodies; per-module `Create…/Update…/Delete…` actions still exist as the public seam.
+- **One `PermissionPolicy` base** — each module policy only names its permission; `Gate::before` grants admins everything.
+- **Post categories removed** — the brief lists `post-categories.manage` among obsolete permissions; Insights is optional and off by default, so posts stay uncategorised.
+- **Stats kept** (optional About strip), managed under `pages.manage`.
+- **FAQ flag renamed `is_published` → `is_active`** so every module uses the same toggle/scope.
+- **Translatable list fields**: an empty Bengali list is stored as `''` so spatie/translatable treats it as missing and falls back to English (spatie treats `[]` as a real value).
+- **Settings translations are stored as JSON in `settings.value`**; `SiteSettings` is the single reader/writer and clears the cache on every write.
+- **Production admin account**: `UserSeeder` only creates the demo accounts in local/testing; elsewhere it creates the first admin from `ADMIN_EMAIL`/`ADMIN_PASSWORD` (≥ 12 chars) if set.
+- **Removed `spatie/laravel-medialibrary`** (unused) so uploads have one code path (`MediaService`).
+- **Media URLs use `Storage::disk('public')->url()`** as the brief requires (the old signed `/media/*` route was removed); `site:doctor` checks the symlink with a probe file so it also works with Windows junctions.
+
+## Media
+- **Images are re-encoded with GD** (Intervention Image v3): auto-orient, strip metadata, longest edge ≤ 2000 px, 800 px thumbnails for project images; originals are not kept.
+- **Extra pixel guard of 40 MP** in addition to 8000 px per side, and the processor raises `memory_limit` to 512M while decoding.
+- **SVG/ICO are stored as-is after sanitising** (SVG via enshrined/svg-sanitize with remote references removed, plus a defence-in-depth check); they are never rasterised.
+- **Emails don't embed SVG logos** (most mail clients block them) — the text wordmark is used instead.
+
+## Theme
+- **Default teal gets dark button text.** The brief's rule (white only when contrast ≥ 4.5:1) yields `#0B1220` on `#0D9488` (≈ 5:1) — AA-compliant; admins who prefer white text can pick a darker custom colour.
+- **`--brand-hover` variable** — hover goes darker (700) for white text and lighter (500) for dark text, so the hover state never drops below AA.
+- **`brand_text` fallback is shade 950** when none of 600–900 reaches 4.5:1 on the page background (only happens for near-white colours such as `#FFFFFF`).
+
+## Frontend
+- **Optional locale param** `/:locale(bn)?` with one set of named routes; `LocalizedLink`/`useLocalePath` everywhere; a Vitest "lint" test fails on raw `RouterLink`/internal `href` in public components.
+- **Stored Bengali preference only redirects `/` → `/bn`** (once per page load), never other URLs, and there is no browser-language sniffing — as the brief specifies.
+- **Bengali fonts are loaded only when Bengali is active** (server-side for `/bn/*`, injected client-side on switch).
+- **Header is a white floating bar** that gains one soft shadow on scroll (no blur/glass).
+- **Button component is `AppButton.vue`** (a component named `Button` collides with the native element name).
+- **Local development uses SQLite** because no MySQL server was running in the build environment; JSON-path queries are written to work on both (MySQL `utf8mb4_unicode_ci` remains the production target).
+
+## Process
+- The repository had no git history; it was initialised with a baseline commit of the existing project, then one commit per phase.

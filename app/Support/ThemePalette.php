@@ -74,6 +74,8 @@ class ThemePalette
             $vars[] = "--brand-{$shade}: ".self::channels($hex);
         }
         $vars[] = '--on-brand: '.self::channels($palette['on_brand']);
+        // Hover goes darker for white text and lighter for dark text, so contrast never drops.
+        $vars[] = '--brand-hover: '.self::channels($palette['on_brand'] === '#FFFFFF' ? $palette['scale'][700] : $palette['scale'][500]);
         $vars[] = '--brand-text: '.self::channels($palette['brand_text']);
 
         return implode('; ', $vars).';';

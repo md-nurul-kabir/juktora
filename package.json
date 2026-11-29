@@ -1,11 +1,16 @@
 {
-  "name": "bd-knitwears",
+  "name": "juktora",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "e2e:prepare": "node tests/e2e/prepare.cjs",
+    "e2e": "playwright test --grep-invert @screens",
+    "images:fixtures": "php tests/fixtures/images/make.php",
+    "e2e:screens": "playwright test design-qa"
   },
   "dependencies": {
     "@tailwindcss/forms": "^0.5.11",

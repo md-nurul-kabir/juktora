@@ -1,112 +1,130 @@
 <script setup>
-import { useRouter } from "vue-router";
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useHead } from '@vueuse/head'
 import {
-    LayoutDashboard,
-    FileText,
-    ShoppingBag,
-    FolderOpen,
-    Tags,
-    Building2,
-    HelpCircle,
-    Settings2,
-    Users,
-    ArrowLeft,
-    LogOut,
-    PanelsTopLeft, Images, BarChart3, Inbox, BookOpen,
-} from "lucide-vue-next";
-import { useAuthStore } from "../stores/auth";
-import { useSiteStore } from "../stores/site";
-import { useHead } from "@vueuse/head";
-import { toastSuccess } from "../lib/alert";
-import { ref, onMounted } from 'vue';
-import api from '../lib/api';
+    Briefcase, ExternalLink, FileText, FolderKanban, HelpCircle, Inbox, LayoutDashboard, LogOut, Menu, Newspaper,
+    Palette, Settings2, Tags, UserCog, Users, X, Building2, Layers,
+} from 'lucide-vue-next'
+import api from '../lib/api'
+import { useAuthStore } from '../stores/auth'
+import { useSiteStore } from '../stores/site'
+import { toastSuccess } from '../lib/alert'
+import BrandMark from '../components/ui/BrandMark.vue'
+import Avatar from '../components/ui/Avatar.vue'
 
-const auth = useAuthStore();
-const router = useRouter();
-const site = useSiteStore();
-const unreadMessages = ref(0);
-useHead({ meta: [{ name: 'robots', content: 'noindex,nofollow' }] });
-onMounted(async () => { if (auth.can('messages.manage')) { try { const {data}=await api.get('/api/v1/admin/dashboard'); unreadMessages.value=data.data.unread_messages || 0 } catch { unreadMessages.value=0 } } });
+const auth = useAuthStore()
+const site = useSiteStore()
+const route = useRoute()
+const router = useRouter()
+const drawer = ref(false)
+const newInquiries = ref(0)
 
-const links = [
-    { to: { name: "admin.dashboard" }, label: "Dashboard", icon: LayoutDashboard, permission: null },
-    { to: { name: "admin.homepage" }, label: "Homepage", icon: PanelsTopLeft, permission: "homepage.manage" },
-    { to: { name: "admin.carousel" }, label: "Carousel", icon: Images, permission: "carousel.manage" },
-    { to: { name: "admin.banners" }, label: "Banners", icon: Images, permission: "banners.manage" },
-    { to: { name: "admin.posts.index" }, label: "Posts", icon: FileText, permission: "posts.create" },
-    { to: { name: "admin.post-categories.index" }, label: "Post categories", icon: Tags, permission: "post-categories.manage" },
-    { to: { name: "admin.products.index" }, label: "Products", icon: ShoppingBag, permission: "products.manage" },
-    { to: { name: "admin.product-categories.index" }, label: "Product categories", icon: FolderOpen, permission: "product-categories.manage" },
-    { to: { name: "admin.clients.index" }, label: "Clients", icon: Building2, permission: "clients.manage" },
-    { to: { name: "admin.stats" }, label: "Stats", icon: BarChart3, permission: "stats.manage" },
-    { to: { name: "admin.pages.about" }, label: "Pages · About", icon: BookOpen, permission: "pages.manage" },
-    { to: { name: "admin.pages.quality" }, label: "Pages · Quality", icon: BookOpen, permission: "pages.manage" },
-    { to: { name: "admin.pages.clients" }, label: "Pages · Clients", icon: BookOpen, permission: "pages.manage" },
-    { to: { name: "admin.faqs.index" }, label: "FAQs", icon: HelpCircle, permission: "faqs.manage" },
-    { to: { name: "admin.messages" }, label: "Messages", icon: Inbox, permission: "messages.manage" },
-    { to: { name: "admin.settings.index" }, label: "Settings", icon: Settings2, permission: "settings.manage" },
-    { to: { name: "admin.users.index" }, label: "Users", icon: Users, permission: "users.manage" },
-];
+useHead(() => ({ title: `${route.meta.title || 'Admin'} · ${site.settings.site_name || 'Juktora'} admin`, meta: [{ name: 'robots', content: 'noindex,nofollow' }], htmlAttrs: { lang: 'en' } }))
 
-async function handleLogout() {
-    await auth.logout();
-    toastSuccess("Logged out.");
-    router.push({ name: "admin.login" });
+const groups = computed(() => [
+    { label: null, items: [{ to: { name: 'admin.dashboard' }, label: 'Dashboard', icon: LayoutDashboard, permission: null, exact: true }] },
+    {
+        label: 'Content',
+        items: [
+            { to: { name: 'admin.services' }, label: 'Services', icon: Briefcase, permission: 'services.manage' },
+            { to: { name: 'admin.projects' }, label: 'Projects', icon: FolderKanban, permission: 'projects.manage' },
+            { to: { name: 'admin.project-categories' }, label: 'Project categories', icon: Layers, permission: 'project-categories.manage' },
+            { to: { name: 'admin.team' }, label: 'Team', icon: Users, permission: 'team.manage' },
+            { to: { name: 'admin.pricing' }, label: 'Pricing', icon: Tags, permission: 'pricing.manage' },
+            { to: { name: 'admin.pages' }, label: 'Pages', icon: FileText, permission: 'pages.manage' },
+            { to: { name: 'admin.faqs' }, label: 'FAQs', icon: HelpCircle, permission: 'faqs.manage' },
+            { to: { name: 'admin.clients' }, label: 'Clients', icon: Building2, permission: 'clients.manage' },
+            // Insights is optional: listed when the feature is on, and always for admins (so they can prepare posts).
+            ...(site.features.insights || auth.isAdmin ? [{ to: { name: 'admin.posts' }, label: 'Insights', icon: Newspaper, permission: 'posts.create' }] : []),
+        ],
+    },
+    { label: 'Leads', items: [{ to: { name: 'admin.inquiries' }, label: 'Inquiries', icon: Inbox, permission: 'inquiries.manage', badge: newInquiries.value }] },
+    {
+        label: 'System',
+        items: [
+            { to: { name: 'admin.appearance' }, label: 'Appearance', icon: Palette, permission: 'settings.manage' },
+            { to: { name: 'admin.settings' }, label: 'Settings', icon: Settings2, permission: 'settings.manage' },
+            { to: { name: 'admin.users' }, label: 'Users', icon: UserCog, permission: 'users.manage' },
+        ],
+    },
+].map((g) => ({ ...g, items: g.items.filter((i) => !i.permission || auth.can(i.permission)) })).filter((g) => g.items.length))
+
+function isActive(item) {
+    const name = String(route.name || '')
+    const target = item.to.name
+    return item.exact ? name === target : name === target || name.startsWith(`${target}.`)
+}
+
+async function refreshBadge() {
+    if (!auth.can('inquiries.manage')) return
+    try {
+        const { data } = await api.get('/api/v1/admin/dashboard')
+        newInquiries.value = data.data.counts.new_inquiries || 0
+    } catch {
+        newInquiries.value = 0
+    }
+}
+
+onMounted(refreshBadge)
+watch(() => route.fullPath, () => {
+    drawer.value = false
+    if (String(route.name).startsWith('admin.inquiries')) refreshBadge()
+})
+
+async function logout() {
+    await auth.logout()
+    toastSuccess('Signed out.')
+    router.push({ name: 'login' })
 }
 </script>
 
 <template>
-    <div class="min-h-screen flex bg-gray-50 font-sans">
-        <aside class="w-64 shrink-0 bg-ink-900 text-gray-300 flex flex-col">
-            <div class="h-16 flex items-center gap-2.5 px-6 border-b border-white/10">
-                <img :src="site.settings.site_logo || '/images/bd-knitwears-logo.svg'" :alt="site.settings.site_name || 'BD Knitwears'" class="h-8 w-32 shrink-0 object-contain object-left" />
-                <span class="truncate font-display font-semibold text-white tracking-tight">{{ site.settings.site_name || 'Site' }} admin</span>
+    <div class="min-h-screen bg-bg font-sans">
+        <aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-line bg-surface transition-transform duration-150 lg:translate-x-0" :class="drawer ? 'translate-x-0 shadow-pop' : '-translate-x-full'" aria-label="Admin navigation">
+            <div class="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-line px-5">
+                <RouterLink :to="{ name: 'admin.dashboard' }" class="inline-flex items-center gap-2"><BrandMark label="Admin" /></RouterLink>
+                <button type="button" class="icon-btn lg:hidden" aria-label="Close menu" @click="drawer = false"><X class="h-5 w-5" :stroke-width="1.75" /></button>
             </div>
-
-            <nav class="flex-1 px-3 py-5 space-y-0.5 text-sm overflow-y-auto">
-                <router-link
-                    v-for="link in links"
-                    :key="link.label"
-                    v-show="!link.permission || auth.can(link.permission)"
-                    :to="link.to"
-                    class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-300 hover:bg-white/5 hover:text-white transition-colors"
-                    active-class="!bg-brand-600/15 !text-brand-400 font-medium"
-                >
-                    <component :is="link.icon" class="w-4 h-4 shrink-0" />
-                    {{ link.label }}<span v-if="link.label === 'Messages' && unreadMessages" class="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-semibold text-white">{{ unreadMessages }}</span>
-                </router-link>
-            </nav>
-
-            <div class="p-3 border-t border-white/10">
-                <div class="flex items-center gap-2.5 px-2 py-2 mb-1">
-                    <div class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center text-xs font-semibold shrink-0">
-                        {{ auth.user?.name?.charAt(0) ?? "?" }}
-                    </div>
-                    <div class="min-w-0">
-                        <p class="text-sm text-white truncate">{{ auth.user?.name }}</p>
-                        <p class="text-xs text-gray-500 truncate capitalize">{{ auth.roles.join(", ") }}</p>
-                    </div>
+            <nav class="flex-1 space-y-5 overflow-y-auto px-3 py-5">
+                <div v-for="group in groups" :key="group.label || 'main'">
+                    <p v-if="group.label" class="mb-1.5 px-3 text-xs font-semibold uppercase tracking-[0.08em] text-ink-400">{{ group.label }}</p>
+                    <RouterLink
+                        v-for="item in group.items"
+                        :key="item.label"
+                        :to="item.to"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium transition-colors duration-150"
+                        :class="isActive(item) ? 'bg-brand-50 text-brand-text' : 'text-ink-700 hover:bg-bg hover:text-ink-900'"
+                        :aria-current="isActive(item) ? 'page' : undefined"
+                    >
+                        <component :is="item.icon" class="h-[18px] w-[18px] shrink-0" :stroke-width="1.75" aria-hidden="true" />
+                        <span class="flex-1">{{ item.label }}</span>
+                        <span v-if="item.badge" class="rounded-full bg-brand-600 px-2 py-0.5 text-xs font-semibold tabular-nums text-on-brand" :aria-label="`${item.badge} new`">{{ item.badge }}</span>
+                    </RouterLink>
                 </div>
-                <button
-                    class="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition-colors"
-                    @click="handleLogout"
-                >
-                    <LogOut class="w-4 h-4" /> Log out
-                </button>
+            </nav>
+            <div class="border-t border-line p-3">
+                <div class="flex items-center gap-3 px-2 py-2">
+                    <Avatar :name="auth.user?.name || '?'" size="h-9 w-9 text-sm" />
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-medium text-ink-900">{{ auth.user?.name }}</p>
+                        <p class="truncate text-xs capitalize text-ink-500">{{ auth.roles.join(', ') }}</p>
+                    </div>
+                    <button type="button" class="icon-btn" aria-label="Sign out" title="Sign out" @click="logout"><LogOut class="h-4 w-4" :stroke-width="1.75" /></button>
+                </div>
             </div>
         </aside>
+        <div v-if="drawer" class="fixed inset-0 z-30 bg-ink-900/30 lg:hidden" aria-hidden="true" @click="drawer = false" />
 
-        <div class="flex-1 flex flex-col min-w-0">
-            <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 shrink-0 gap-4">
-                <router-link :to="{ name: 'home' }" class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-brand-700 transition-colors shrink-0">
-                    <ArrowLeft class="w-4 h-4" /> Back to site
-                </router-link>
-
-                <span class="text-sm text-ink-500">{{ auth.user?.name }}</span>
+        <div class="lg:pl-64">
+            <header class="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-line bg-surface px-4 sm:px-6">
+                <div class="flex items-center gap-2">
+                    <button type="button" class="icon-btn lg:hidden" aria-label="Open menu" :aria-expanded="drawer ? 'true' : 'false'" @click="drawer = true"><Menu class="h-5 w-5" :stroke-width="1.75" /></button>
+                    <p class="font-display text-base font-semibold text-ink-900">{{ route.meta.title || 'Admin' }}</p>
+                </div>
+                <RouterLink to="/" class="btn-secondary btn-sm" target="_blank"><ExternalLink class="h-4 w-4" :stroke-width="1.75" />View site</RouterLink>
             </header>
-            <main class="flex-1 p-6 md:p-8 overflow-y-auto">
-                <slot />
-            </main>
+            <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8"><slot /></main>
         </div>
     </div>
 </template>

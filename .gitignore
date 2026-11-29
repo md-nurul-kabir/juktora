@@ -37,3 +37,4 @@ prod.env
 /public/*.zip
 /tests/fixtures/images/*
 !/tests/fixtures/images/make.php
+/database/e2e.sqlite

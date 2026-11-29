@@ -1,25 +1,16 @@
 import { createApp } from 'vue'
+import { createHead } from '@vueuse/head'
 import App from './App.vue'
 import router from './router'
 import pinia from './stores'
-import { createHead } from '@vueuse/head'
-import { useAuthStore } from './stores/auth'
-import { useSiteStore } from './stores/site'
-// Importing the store dynamically to avoid possible ESM interop issues during
-// startup in the built bundle.
+import { i18n } from './i18n'
+import { reveal } from './composables/useReveal'
 
 const app = createApp(App)
-
 app.use(pinia)
+app.use(i18n)
 app.use(createHead())
 app.use(router)
+app.directive('reveal', reveal)
 
-const auth = useAuthStore()
-const site = useSiteStore()
-;(async () => {
-	await auth.restore()
-	await site.fetchLayout().catch(() => {})
-	await router.isReady()
-	app.mount('#app')
-})()
-
+router.isReady().then(() => app.mount('#app'))

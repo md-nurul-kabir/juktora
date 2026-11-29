@@ -1,5 +1,19 @@
-import { Baby, BadgeCheck, Factory, Globe2, HeartHandshake, Layers, MapPin, Mail, PackageCheck, Phone, Shirt, Sparkles, Trophy, Truck, ClipboardCheck } from 'lucide-vue-next'
+import {
+    BarChart3, Bot, Boxes, Briefcase, Building2, Cloud, Code2, Compass, Cpu, Database, Gauge, Globe, GraduationCap,
+    Handshake, Layers, LayoutDashboard, LayoutTemplate, LifeBuoy, Lightbulb, MessageSquare, Monitor, MonitorSmartphone,
+    Package, Palette, PenTool, Rocket, Search, Server, ShieldCheck, Shirt, ShoppingCart, Smartphone, Sparkles, Store,
+    Target, Truck, Users, UtensilsCrossed, Workflow, Wrench, Zap,
+} from 'lucide-vue-next'
 
-export const iconNames = ['Baby', 'BadgeCheck', 'ClipboardCheck', 'Factory', 'Globe2', 'HeartHandshake', 'Layers', 'Mail', 'MapPin', 'PackageCheck', 'Phone', 'Shirt', 'Sparkles', 'Trophy', 'Truck']
-export const icons = { Baby, BadgeCheck, ClipboardCheck, Factory, Globe2, HeartHandshake, Layers, Mail, MapPin, PackageCheck, Phone, Shirt, Sparkles, Trophy, Truck }
-export function iconFor(name) { return icons[name] || null }
+// Mirrors config('site.icons') — kept in sync by tests/fixtures/icons.json (Pest + Vitest).
+export const icons = {
+    BarChart3, Bot, Boxes, Briefcase, Building2, Cloud, Code2, Compass, Cpu, Database, Gauge, Globe, GraduationCap,
+    Handshake, Layers, LayoutDashboard, LayoutTemplate, LifeBuoy, Lightbulb, MessageSquare, Monitor, MonitorSmartphone,
+    Package, Palette, PenTool, Rocket, Search, Server, ShieldCheck, Shirt, ShoppingCart, Smartphone, Sparkles, Store,
+    Target, Truck, Users, UtensilsCrossed, Workflow, Wrench, Zap,
+}
+export const iconNames = Object.keys(icons)
+
+export function iconFor(name, fallback = Sparkles) {
+    return icons[name] || fallback
+}

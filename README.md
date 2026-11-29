@@ -1,71 +1,42 @@
-<div align="center">
+# Juktora Technologies — company & portfolio website
 
-# BD Knitwears
+**Built on Logic. Driven by Progress** · [juktora.com](https://juktora.com)
 
-### Garment sourcing and quality coordination website
+Bilingual (English / বাংলা) company website with an admin panel: services, portfolio ("Our Work") with image galleries, team, pricing, CMS pages, FAQs, inquiries with automatic emails, and a themeable design system.
 
-Built with **Laravel 13** & **Vue 3**
+## Stack
 
-</div>
+Laravel 13 · PHP 8.4+ · MySQL (utf8mb4) or SQLite · Sanctum SPA auth · spatie/laravel-permission, -data, -translatable · Intervention Image (GD) · Vue 3 + Vite + Vue Router + Pinia + vue-i18n · Tailwind CSS 3 · Pest, Vitest, Playwright.
 
----
+## Highlights
 
-## Tech Stack
+- **English default, Bengali at `/bn/…`** — UI strings in `resources/js/locales`, content in JSON translatable columns with English fallback, localized server-side SEO (`hreflang`, `og:locale`, sitemap alternates).
+- **Appearance** — 8 presets or any custom colour; the palette is generated identically in PHP and JS and applied to the public site, admin and emails.
+- **Robust uploads** — real-image validation, EXIF orientation fix and metadata stripping, downscaling, thumbnails, sanitised SVG logos, one file per request for galleries.
+- **Inquiries** — "Tell us what you want to build" brief, admin notification + visitor thank-you email in the visitor's language, CSV export.
 
-- Laravel 13
-- Vue 3
-- Tailwind CSS
-- Pinia
-- Vue Router
-- Axios
-- Sanctum
-- Spatie Permissions
-- MySQL
-
----
-
-## Features
-
-- Dashboard
-- Product Management
-- Client Management
-- Product categories and sourcing catalogue
-- Blog / CMS
-- FAQ Management
-- Dynamic Website Settings
-- User & Role Management
-- Image Uploads
-
----
-
-## Architecture
-
-- DTOs
-- Action Classes
-- Form Requests (Authorization + Validation)
-- API Resources
-- RBAC (Spatie Permissions)
-- Clean & Maintainable Architecture
-
----
-
-## Installation
-
-See [SETUP_GUIDE.md](SETUP_GUIDE.md) for requirements, setup, development, and test commands.
-
-**Security:** local/testing seeders create demo admin and editor accounts with the password `password`. Change their passwords and emails before production; never deploy the demo credentials.
-
-### Production
+## Quick start
 
 ```bash
-npm run build
-php artisan optimize
+composer install && npm install
+cp .env.example .env && php artisan key:generate
+touch database/database.sqlite            # or configure MySQL in .env
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan site:doctor
+npm run build && php artisan serve        # http://localhost:8000
 ```
 
----
+Admin: `http://localhost:8000/admin` (local demo accounts below).
 
-<div align="center">
+> **Security:** in `local`/`testing` the seeder creates `admin@juktora.com` and `editor@juktora.com` with the password **`password`**. These are never created in production — there, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (≥ 12 characters) before `php artisan db:seed`. Never deploy demo credentials.
 
-Made with using Laravel & Vue
+See **[SETUP_GUIDE.md](SETUP_GUIDE.md)** for production, mail, queue, PHP/nginx limits and testing; `docs/DECISIONS.md` for design decisions; `docs/CONTENT.md` for all seeded text (Bengali needs native review).
 
-</div>
+## Tests
+
+```bash
+php artisan test        # Pest (backend)
+npm test                # Vitest (frontend)
+npm run e2e:prepare && npm run e2e   # Playwright (end to end)
+```
