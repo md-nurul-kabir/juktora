@@ -61,7 +61,7 @@ class CatalogController extends Controller
             ->when($request->filled('search'), fn ($q) => $q->searchTranslated($request->input('search'), ['title', 'summary']))
             ->ordered();
 
-        return ApiResponse::paginated(ProjectResource::collection($query->paginate(9)), 'Projects retrieved successfully.');
+        return ApiResponse::paginated(ProjectResource::collection($query->paginate(12)), 'Projects retrieved successfully.');
     }
 
     public function project(Request $request, string $slug): JsonResponse

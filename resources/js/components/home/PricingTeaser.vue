@@ -9,7 +9,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-    <section v-if="plans.length" class="section">
+    <section v-if="plans.length" class="section section-alt">
         <div class="container-site">
             <SectionHeader :eyebrow="t('home.pricing_eyebrow')" :title="t('home.pricing_title')" :lead="t('home.pricing_lead')">
                 <AppButton :to="{ name: 'pricing' }" variant="secondary" arrow>{{ t('buttons.see_all_pricing') }}</AppButton>

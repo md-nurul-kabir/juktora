@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LSA Apparels — portfolio screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+<style>
+  /* LSA Apparels (client site built by Juktora Technologies).
+     ?screen=home    → rebuilt hero, 1600 × 1000
+     ?screen=factory → original factory-section screenshot with the polished logo, 1662 × 857 */
+  :root { --green: #204A23; --green2: #2E6B32; --ink: #111827; --muted: #6B7280; --line: #E5E7EB; --orange: #F26A21; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; color: var(--ink); background: #fff; }
+  .screen { display: none; }
+  body[data-screen="home"] .s-home, body[data-screen="factory"] .s-factory { display: block; }
+
+  /* polished logo: dark badge with an orange accent + wordmark */
+  .logo { display: inline-flex; align-items: center; gap: 12px; }
+  .logo .badge { position: relative; width: 44px; height: 44px; border-radius: 11px; background: linear-gradient(145deg, #1F2937, #0B1220); display: grid; place-items: center; overflow: hidden; }
+  .logo .badge b { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.06em; color: #fff; transform: translateY(-2px); }
+  .logo .badge i { position: absolute; left: 9px; right: 9px; bottom: 9px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--orange), #FDBA74); }
+  .logo .word { display: flex; flex-direction: column; line-height: 1; }
+  .logo .word strong { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -0.01em; color: var(--ink); }
+  .logo .word span { margin-top: 4px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- home ---------- */
+  .s-home { width: 1600px; height: 1000px; overflow: hidden; }
+  .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 120px; border-bottom: 1px solid var(--line); background: #fff; }
+  .nav ul { display: flex; gap: 34px; list-style: none; font-size: 15px; font-weight: 500; color: #374151; }
+  .nav ul li.on { color: var(--green2); font-weight: 600; }
+  .nav .cta { height: 40px; padding: 0 18px; border-radius: 10px; background: var(--green2); color: #fff; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; }
+  .hero { position: relative; height: 680px; overflow: hidden; background: #0A2012; }
+  .hero img { position: absolute; right: 0; top: 0; height: 100%; width: auto; object-fit: cover; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #08200F 0%, #0B2814 34%, rgba(11, 40, 20, 0.86) 48%, rgba(11, 40, 20, 0.25) 70%, rgba(11, 40, 20, 0) 85%); }
+  .hero .copy { position: absolute; z-index: 2; left: 120px; top: 50%; transform: translateY(-50%); width: 640px; color: #fff; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px; border-radius: 18px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #D1E7D3; }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
+  .hero h1 { margin-top: 26px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.08; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: normal; color: #86EFAC; }
+  .hero p { margin-top: 22px; font-size: 19px; line-height: 1.6; color: #D1E7D3; max-width: 540px; }
+  .btns { display: flex; gap: 14px; margin-top: 34px; }
+  .btn { height: 52px; padding: 0 24px; border-radius: 12px; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
+  .btn.p { background: var(--green2); color: #fff; } .btn.s { background: #fff; color: var(--ink); }
+  .stats { height: 244px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 120px; align-items: center; background: #fff; }
+  .stats div { text-align: center; border-left: 1px solid var(--line); padding: 26px 0; }
+  .stats div:first-child { border-left: 0; }
+  .stats b { display: block; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 44px; color: var(--green); letter-spacing: -0.01em; }
+  .stats span { display: block; margin-top: 6px; font-size: 16px; color: var(--muted); }
+
+  /* ---------- factory (original screenshot, logo replaced) ---------- */
+  .s-factory { position: relative; width: 1662px; height: 857px; overflow: hidden; }
+  .s-factory > img { display: block; }
+  .s-factory .patch { position: absolute; left: 236px; top: 2px; width: 270px; height: 54px; background: #fff; display: flex; align-items: center; padding-left: 10px; }
+  .s-factory .logo .badge { width: 38px; height: 38px; border-radius: 10px; }
+  .s-factory .logo .badge b { font-size: 13px; } .s-factory .logo .badge i { left: 8px; right: 8px; bottom: 8px; }
+  .s-factory .logo .word strong { font-size: 18px; } .s-factory .logo .word span { font-size: 8.5px; }
+</style>
+</head>
+<body>
+  <!-- ================= home ================= -->
+  <section class="screen s-home">
+    <header class="nav">
+      <span class="logo"><span class="badge"><b>LSA</b><i></i></span><span class="word"><strong>LSA Apparels</strong><span>Dhaka · Bangladesh</span></span></span>
+      <ul><li class="on">Home</li><li>About</li><li>Products</li><li>Quality</li><li>Machines</li><li>Clients</li><li>Posts</li></ul>
+      <span class="cta">Get a quote</span>
+    </header>
+    <div class="hero">
+      <img src="lsa-assets/hero-photo.jpg" alt="">
+      <div class="copy">
+        <span class="eyebrow"><i></i>MANUFACTURING FROM BANGLADESH</span>
+        <h1>Manufacturing High&#8209;Quality Apparel for <em>Global Brands</em></h1>
+        <p>A trusted apparel manufacturing and sourcing partner from Dhaka, Bangladesh.</p>
+        <div class="btns"><span class="btn p">Explore Our Products →</span><span class="btn s">Get In Touch →</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>2024</b><span>Established</span></div>
+      <div><b>200+</b><span>Machines</span></div>
+      <div><b>~2M</b><span>Pieces / year (in-house)</span></div>
+      <div><b>4–6</b><span>Sewing lines</span></div>
+    </div>
+  </section>
+
+  <!-- ================= factory ================= -->
+  <section class="screen s-factory">
+    <img id="factory-src" alt="">
+    <div class="patch"><span class="logo"><span class="badge"><b>LSA</b><i></i></span><span class="word"><strong>LSA Apparels</strong><span>Dhaka · Bangladesh</span></span></span></div>
+  </section>
+
+<script>
+  const q = new URLSearchParams(location.search)
+  document.body.dataset.screen = q.get('screen') === 'factory' ? 'factory' : 'home'
+  if (q.get('src')) document.getElementById('factory-src').src = q.get('src')
+</script>
+</body>
+</html>

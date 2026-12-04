@@ -36,7 +36,8 @@ class BuildHomePayload
                 'lead' => SiteSettings::get('hero_lead'),
                 'points' => array_slice($points, 0, 4),
             ],
-            'featured_services' => ServiceResource::collection(Service::active()->where('is_featured', true)->ordered()->get())->resolve($request),
+            'featured_services' => ServiceResource::collection(Service::active()->where('type', 'service')->where('is_featured', true)->ordered()->get())->resolve($request),
+            'sectors' => ServiceResource::collection(Service::active()->where('type', 'sector')->ordered()->get())->resolve($request),
             'featured_projects' => ProjectResource::collection(
                 Project::active()->where('is_featured', true)->with(['category', 'cover', 'images', 'services'])->ordered()->limit(6)->get()
             )->resolve($request),

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio showcase cover</title>
+<style>
+  /* 1600 × 1000 cover: two real screenshots in quiet browser frames on a soft, app-tinted background.
+     ?a=<primary screenshot url>&b=<secondary screenshot url>&accent=<hex without #> */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { position: relative; background: #F6F7F6; }
+  .tint { position: absolute; inset: 0; background:
+      radial-gradient(1100px 700px at 8% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+      radial-gradient(900px 600px at 100% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
+  .grid { position: absolute; inset: 0; opacity: .5;
+      background-image: linear-gradient(rgba(15, 23, 42, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, .035) 1px, transparent 1px);
+      background-size: 40px 40px; }
+  .win { position: absolute; background: #fff; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, .10);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 28px 60px -22px rgba(15, 23, 42, .38); }
+  .bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #F3F4F6; border-bottom: 1px solid #E5E7EB; }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #D1D5DB; }
+  .bar u { margin-left: 14px; flex: 1; max-width: 46%; height: 18px; border-radius: 9px; background: #fff; border: 1px solid #E5E7EB; }
+  .win img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .a { left: 72px; top: 78px; width: 1160px; }
+  .b { right: 64px; bottom: 70px; width: 640px; }
+  .b .bar { height: 26px; } .b .bar i { width: 8px; height: 8px; } .b .bar u { height: 14px; }
+  /* ?fit=natural → frames follow each screenshot's own proportions (capped), primary window centred vertically */
+  body.natural .win img { aspect-ratio: auto; height: auto; }
+  body.natural .a img { max-height: 760px; } body.natural .b img { max-height: 420px; }
+</style>
+</head>
+<body>
+  <div class="tint"></div><div class="grid"></div>
+  <div class="win a"><div class="bar"><i></i><i></i><i></i><u></u></div><img id="a" alt=""></div>
+  <div class="win b"><div class="bar"><i></i><i></i><i></i><u></u></div><img id="b" alt=""></div>
+<script>
+  const q = new URLSearchParams(location.search)
+  document.body.style.setProperty('--accent', '#' + (q.get('accent') || '086778'))
+  document.getElementById('a').src = q.get('a')
+  document.getElementById('b').src = q.get('b')
+  if (q.get('fit') === 'natural') {
+    document.body.classList.add('natural')
+    window.layout = () => {
+      const a = document.querySelector('.a'), b = document.querySelector('.b')
+      a.style.top = Math.max(48, Math.round((1000 - a.offsetHeight) / 2 - 40)) + 'px'
+      // keep the small window overlapping the lower part of the big one
+      b.style.bottom = Math.max(48, Math.round(1000 - (a.offsetTop + a.offsetHeight) - 70)) + 'px'
+    }
+  }
+</script>
+</body>
+</html>

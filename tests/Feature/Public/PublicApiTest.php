@@ -25,8 +25,8 @@ it('returns the layout payload', function () {
 
 it('returns empty arrays for the home payload on an empty database', function () {
     $data = $this->getJson('/api/v1/home')->assertOk()->json('data');
-    expect(array_keys($data))->toEqual(['page', 'hero', 'featured_services', 'featured_projects', 'industries', 'process_steps', 'pricing_teaser', 'team_teaser', 'faqs', 'clients']);
-    foreach (['featured_services', 'featured_projects', 'industries', 'process_steps', 'pricing_teaser', 'team_teaser', 'faqs', 'clients'] as $key) {
+    expect(array_keys($data))->toEqual(['page', 'hero', 'featured_services', 'sectors', 'featured_projects', 'industries', 'process_steps', 'pricing_teaser', 'team_teaser', 'faqs', 'clients']);
+    foreach (['featured_services', 'sectors', 'featured_projects', 'industries', 'process_steps', 'pricing_teaser', 'team_teaser', 'faqs', 'clients'] as $key) {
         expect($data[$key])->toBe([]);
     }
     expect($data['hero']['title'])->toBe('Built on Logic. Driven by Progress.')->and($data['hero']['highlight'])->toBe('Progress')->and($data['hero']['points'])->toHaveCount(4);

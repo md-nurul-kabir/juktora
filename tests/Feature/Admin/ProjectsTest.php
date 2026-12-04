@@ -116,9 +116,9 @@ it('filters public projects by category, service and search and hides inactive o
         ->and($this->getJson('/api/v1/projects')->json('data.meta.total'))->toBe(2);
 });
 
-it('paginates nine projects per page', function () {
-    Project::factory()->count(10)->create();
-    $this->getJson('/api/v1/projects')->assertJsonCount(9, 'data.data')->assertJsonPath('data.meta.last_page', 2);
+it('paginates twelve projects per page', function () {
+    Project::factory()->count(13)->create();
+    $this->getJson('/api/v1/projects')->assertJsonCount(12, 'data.data')->assertJsonPath('data.meta.last_page', 2);
     $this->getJson('/api/v1/projects?page=2')->assertJsonCount(1, 'data.data');
 });
 

@@ -94,7 +94,7 @@ async function logout() {
                         :key="item.label"
                         :to="item.to"
                         class="flex items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium transition-colors duration-150"
-                        :class="isActive(item) ? 'bg-brand-50 text-brand-text' : 'text-ink-700 hover:bg-bg hover:text-ink-900'"
+                        :class="isActive(item) ? 'bg-brand-200/60 font-semibold text-brand-text' : 'text-ink-700 hover:bg-bg hover:text-ink-900'"
                         :aria-current="isActive(item) ? 'page' : undefined"
                     >
                         <component :is="item.icon" class="h-[18px] w-[18px] shrink-0" :stroke-width="1.75" aria-hidden="true" />

@@ -128,7 +128,7 @@ test('admin adds a team member with photo and links', async ({ page, request }) 
     await expect(page.getByText('E2E Rana Kabir').first()).toBeVisible()
 
     await page.goto('/team', { waitUntil: 'networkidle' })
-    const photo = page.locator('img[alt="E2E Rana Kabir"]')
+    const photo = page.locator('img[alt="E2E Rana Kabir"]').first() // earlier runs may leave copies in the e2e database
     await expect(photo).toBeVisible()
     await expectImages(request, [await photo.evaluate((e) => e.src)])
 })

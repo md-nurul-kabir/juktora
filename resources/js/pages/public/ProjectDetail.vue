@@ -35,7 +35,7 @@ const facts = computed(() => [
 
 <template>
     <NotFound v-if="notFound" />
-    <div v-else-if="loading || !project" class="container-site space-y-5 py-16"><Skeleton class="h-5 w-56" /><Skeleton class="h-14 w-full max-w-2xl" /><Skeleton class="aspect-[16/9] w-full" /></div>
+    <div v-else-if="loading || !project" class="container-site space-y-5 py-16"><Skeleton class="h-5 w-56" /><Skeleton class="h-14 w-full max-w-2xl" /><Skeleton class="aspect-[16/10] w-full" /></div>
     <template v-else>
         <section class="border-b border-line">
             <div class="container-site pb-12 pt-10 sm:pt-14">
@@ -60,8 +60,9 @@ const facts = computed(() => [
             <div class="container-site">
                 <!-- gallery -->
                 <div v-if="images.length" :aria-label="t('work.gallery')" role="region">
-                    <button v-if="current" type="button" class="block w-full overflow-hidden rounded-2xl border border-line bg-surface-alt" :aria-label="t('a11y.open_image', { n: active + 1, total: images.length })" @click="open(active)">
-                        <img :src="current.url" :alt="current.alt || project.title" :width="current.width || 1600" :height="current.height || 1000" class="aspect-[16/9] w-full object-cover" />
+                    <!-- frame wraps the image exactly: full width for landscape shots, height-capped (and centred) for tall ones -->
+                    <button v-if="current" type="button" class="mx-auto block w-fit max-w-full overflow-hidden rounded-2xl border border-line bg-surface-alt" :aria-label="t('a11y.open_image', { n: active + 1, total: images.length })" @click="open(active)">
+                        <img :src="current.url" :alt="current.alt || project.title" :width="current.width || 1600" :height="current.height || 1000" class="block h-auto max-h-[85vh] w-auto max-w-full" />
                     </button>
                     <p v-if="current?.caption" class="mt-3 text-sm text-ink-500">{{ current.caption }}</p>
                     <ul v-if="images.length > 1" class="mt-4 flex gap-3 overflow-x-auto pb-1">

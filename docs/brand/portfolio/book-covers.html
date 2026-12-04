@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Boldt demo book covers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Fictional demo covers for the Boldt eBook store portfolio screenshots. ?i=<index> renders one 600 × 900 cover. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 600px; height: 900px; overflow: hidden; }
+  .cover { position: relative; width: 600px; height: 900px; overflow: hidden; font-family: 'Inter', sans-serif; }
+  /* print realism: spine crease, light falloff and paper grain */
+  .cover::before { content: ''; position: absolute; inset: 0; z-index: 9; pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,.28) 0, rgba(255,255,255,.16) 10px, rgba(0,0,0,.08) 18px, transparent 34px),
+                  radial-gradient(120% 90% at 60% 35%, transparent 55%, rgba(0,0,0,.18) 100%); }
+  .cover::after { content: ''; position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .imprint { position: absolute; bottom: 34px; font: 600 12px/1 'Inter', sans-serif; letter-spacing: .32em; text-transform: uppercase; }
+
+  /* A — bold band */
+  .A { background: var(--bg); color: #fff; }
+  .A .disc { position: absolute; width: 560px; height: 560px; border-radius: 50%; right: -230px; top: -160px; background: var(--ac); }
+  .A .disc2 { position: absolute; width: 260px; height: 260px; border-radius: 50%; right: 70px; top: 230px; border: 2px solid rgba(255,255,255,.55); }
+  .A h1 { position: absolute; left: 58px; right: 58px; top: 430px; font: 400 70px/0.96 'Archivo Black', sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+  .A .sub { position: absolute; left: 58px; top: 330px; width: 300px; font-size: 19px; line-height: 1.4; color: rgba(255,255,255,.86); padding-top: 18px; border-top: 3px solid var(--ac); }
+  .A .author { position: absolute; left: 58px; bottom: 76px; font: 600 20px/1 'Inter'; letter-spacing: .22em; text-transform: uppercase; }
+  .A .imprint { left: 58px; color: rgba(255,255,255,.6); }
+
+  /* B — classic serif */
+  .B { background: var(--bg); color: var(--ink); }
+  .B .frame { position: absolute; inset: 34px; border: 1.5px solid var(--ac); }
+  .B .frame::after { content: ''; position: absolute; inset: 8px; border: 1px solid var(--ac); opacity: .6; }
+  .B .kicker { position: absolute; top: 120px; width: 100%; text-align: center; font: 600 13px/1 'Inter'; letter-spacing: .38em; text-transform: uppercase; color: var(--ac); }
+  .B h1 { position: absolute; top: 220px; left: 80px; right: 80px; text-align: center; font: 400 72px/1.02 'DM Serif Display', serif; }
+  .B .orn { position: absolute; top: 520px; left: 50%; width: 180px; margin-left: -90px; height: 14px; }
+  .B .sub { position: absolute; top: 566px; left: 110px; right: 110px; text-align: center; font: italic 400 22px/1.4 'Fraunces', serif; color: var(--ink2); }
+  .B .author { position: absolute; bottom: 118px; width: 100%; text-align: center; font: 500 22px/1 'Fraunces', serif; letter-spacing: .12em; text-transform: uppercase; }
+  .B .imprint { width: 100%; text-align: center; bottom: 70px; color: var(--ac); }
+
+  /* C — Swiss grid with rising bars */
+  .C { background: #F4F1EA; color: #121212; }
+  .C .bars { position: absolute; left: 58px; right: 58px; top: 70px; height: 420px; display: flex; align-items: flex-end; gap: 14px; }
+  .C .bars i { flex: 1; background: var(--bg); }
+  .C .bars i:nth-child(odd) { background: var(--ac); }
+  .C .rule { position: absolute; left: 58px; right: 58px; top: 520px; height: 3px; background: #121212; }
+  .C .txt { position: absolute; left: 58px; right: 58px; top: 546px; }
+  .C h1 { font: 700 60px/1 'Space Grotesk', sans-serif; letter-spacing: -.03em; }
+  .C .sub { margin-top: 18px; max-width: 400px; font-size: 19px; line-height: 1.4; color: #3a3a3a; }
+  .C .author { position: absolute; right: 58px; bottom: 34px; font: 600 13px/1 'Inter'; letter-spacing: .24em; text-transform: uppercase; color: #121212; }
+  .C .imprint { left: 58px; color: #121212; }
+
+  /* D — dark gradient, gold */
+  .D { background: radial-gradient(90% 60% at 50% 30%, var(--ac) 0%, var(--bg) 70%); color: #F7EBD0; }
+  .D .ring { position: absolute; left: 50%; top: 150px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; border: 1.5px solid rgba(232,196,120,.7); }
+  .D .ring::after { content: ''; position: absolute; inset: 26px; border-radius: 50%; border: 1px solid rgba(232,196,120,.35); }
+  .D .kicker { position: absolute; top: 96px; width: 100%; text-align: center; font: 600 13px/1 'Inter'; letter-spacing: .4em; text-transform: uppercase; color: #E8C478; }
+  .D h1 { position: absolute; top: 470px; left: 60px; right: 60px; text-align: center; font: 400 70px/1 'DM Serif Display', serif; }
+  .D .gold { position: absolute; top: 650px; left: 50%; width: 70px; margin-left: -35px; height: 2px; background: #E8C478; }
+  .D .sub { position: absolute; top: 676px; left: 90px; right: 90px; text-align: center; font: italic 400 20px/1.4 'Fraunces', serif; color: rgba(247,235,208,.82); }
+  .D .author { position: absolute; bottom: 82px; width: 100%; text-align: center; font: 600 17px/1 'Inter'; letter-spacing: .34em; text-transform: uppercase; color: #E8C478; }
+  .D .imprint { display: none; }
+
+  /* E — flat illustration */
+  .E { background: var(--bg); color: var(--ink); }
+  .E h1 { position: absolute; left: 58px; right: 58px; top: 96px; font: 700 62px/1.02 'Space Grotesk', sans-serif; letter-spacing: -.025em; }
+  .E .sub { position: absolute; left: 58px; right: 140px; top: 256px; font-size: 19px; line-height: 1.4; opacity: .82; }
+  .E svg.art { position: absolute; left: 0; bottom: 0; width: 600px; height: 560px; }
+  .E .author { position: absolute; left: 58px; top: 52px; font: 600 18px/1 'Inter'; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+  .E .imprint { right: 58px; top: 54px; bottom: auto; color: var(--ink); opacity: .7; }
+
+  /* F — translucent circles */
+  .F { background: var(--bg); color: var(--ink); }
+  .F .c { position: absolute; border-radius: 50%; mix-blend-mode: multiply; }
+  .F h1 { position: absolute; left: 58px; right: 58px; bottom: 210px; font: 600 70px/1 'Fraunces', serif; letter-spacing: -.02em; }
+  .F .sub { position: absolute; left: 58px; right: 120px; bottom: 140px; font-size: 19px; line-height: 1.4; opacity: .85; }
+  .F .author { position: absolute; left: 58px; top: 60px; font: 600 16px/1 'Inter'; letter-spacing: .26em; text-transform: uppercase; }
+  .F .imprint { left: 58px; opacity: .7; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const books = [
+    { t: 'The Quiet Budget', a: 'Marion Ashcroft', s: 'A calm system for money you will actually keep', k: 'Personal Finance', st: 'B', bg: '#EEF2EC', ac: '#1F6F62', ink: '#123B36', ink2: '#3E5B56' },
+    { t: 'Compound Mornings', a: 'Daniel Okafor', s: 'Twenty-one small routines that add up to a better year', st: 'F', bg: '#FBEFE3', ink: '#3B1F3A', circles: [['#F59E6B', 420, 330, -40], ['#E3577A', 300, 120, 140], ['#F7C948', 240, 330, 260]] },
+    { t: 'Index & Patience', a: 'Clara Lindqvist', s: 'Plain-language investing for the long run', st: 'C', bg: '#1E3A5F', ac: '#7FA7D9', bars: [22, 30, 28, 41, 38, 52, 61, 58, 74, 88] },
+    { t: 'Debt-Free by Design', a: 'Rafael Moreno', s: 'A practical playbook for paying it off, faster', st: 'A', bg: '#3D0F12', ac: '#E5552F' },
+    { t: 'The Side-Income Blueprint', a: 'Priya Natarajan', s: 'Turn one skill into a reliable second income', st: 'C', bg: '#1F4D35', ac: '#9CCB6C', bars: [18, 26, 24, 36, 47, 44, 58, 70, 66, 90] },
+    { t: 'Leading Small Teams', a: 'Owen Hartley', s: 'Trust, focus and better one-on-ones for first-time managers', st: 'E', bg: '#F2C14E', ink: '#1C1C1C', art: 'team' },
+    { t: 'Rent, Own or Wait', a: 'Hannah Becker', s: 'A clear framework for the biggest money decision', st: 'E', bg: '#E9DCC6', ink: '#3A2A14', art: 'house' },
+    { t: 'The Calm Negotiator', a: 'Samuel Adeyemi', s: 'Ask for the raise, the rate or the role', k: 'Career', st: 'D', bg: '#07182B', ac: '#14506B' },
+    { t: 'Money Conversations at Home', a: 'Leila Haddad', s: 'Talking about money with the people you love', k: 'Family Finance', st: 'B', bg: '#F6ECEC', ac: '#A8455F', ink: '#4A1E2C', ink2: '#6E4652' },
+    { t: 'Focus Is a Muscle', a: 'Tobias Reinholt', s: 'Train deep attention in a distracted world', st: 'F', bg: '#E8E8F6', ink: '#1A1840', circles: [['#6D5BD0', 520, 40, -160], ['#9C8CF0', 340, 130, -70], ['#C9C0FA', 160, 220, 20]] },
+    { t: 'Cash Flow for Founders', a: 'Ingrid Solberg', s: 'Forecasting, pricing and runway with fewer surprises', st: 'C', bg: '#0F4C4C', ac: '#4FB3A9', bars: [60, 48, 66, 54, 72, 62, 80, 70, 86, 78] },
+    { t: 'Retire on Purpose', a: 'George Whitfield', s: 'Plan the next chapter with confidence', k: 'Investing', st: 'D', bg: '#1E140A', ac: '#5C4116' },
+    { t: "The Freelancer's Ledger", a: 'Aiko Tanaka', s: 'Bookkeeping, taxes and invoicing made simple', k: 'Career', st: 'B', bg: '#EDF0E6', ac: '#3F6B4A', ink: '#1F3526', ink2: '#4B5E50' },
+    { t: 'Wealth in Small Steps', a: 'Nadia Rahman', s: 'Why consistency beats intensity', st: 'E', bg: '#F3D9C8', ink: '#4A1F12', art: 'steps' },
+    { t: 'Mastering Your Finances', a: 'Evelyn Strand', s: 'The complete guide to financial freedom', k: 'Personal Finance', st: 'D', bg: '#050505', ac: '#2E2618' },
+    { t: 'Build the Emergency Fund', a: 'Elena Vasquez', s: 'Save your first three months, even on a tight income', st: 'A', bg: '#0F2747', ac: '#3E82D6' },
+  ]
+  const art = {
+    team: '<g fill="#1C1C1C"><circle cx="190" cy="250" r="44"/><circle cx="300" cy="215" r="52"/><circle cx="410" cy="250" r="44"/><path d="M110 560c0-80 36-200 80-200s80 120 80 200z"/><path d="M205 560c0-100 42-240 95-240s95 140 95 240z" fill="#fff"/><path d="M330 560c0-80 36-200 80-200s80 120 80 200z"/></g><circle cx="300" cy="215" r="52" fill="#fff"/>',
+    house: '<g><rect x="150" y="270" width="300" height="290" fill="#B5763A"/><path d="M120 290 300 140 480 290z" fill="#3A2A14"/><rect x="265" y="420" width="70" height="140" fill="#3A2A14"/><rect x="185" y="330" width="60" height="60" fill="#F4E9D6"/><rect x="355" y="330" width="60" height="60" fill="#F4E9D6"/><rect x="390" y="170" width="34" height="80" fill="#3A2A14"/></g><circle cx="470" cy="110" r="38" fill="#E1A74B"/>',
+    steps: '<g fill="#B4492E"><rect x="60" y="470" width="100" height="90"/><rect x="160" y="400" width="100" height="160"/><rect x="260" y="330" width="100" height="230"/><rect x="360" y="260" width="100" height="300"/><rect x="460" y="190" width="140" height="370"/></g><circle cx="510" cy="140" r="26" fill="#4A1F12"/><path d="M510 166v24" stroke="#4A1F12" stroke-width="6"/>',
+  }
+  const i = Number(new URLSearchParams(location.search).get('i') || 0)
+  const b = books[i]
+  const esc = (s) => s.replace(/&/g, '&amp;')
+  let inner = ''
+  if (b.st === 'A') inner = `<div class="disc"></div><div class="sub">${b.s}</div><h1>${esc(b.t)}</h1><div class="author">${b.a}</div><div class="imprint">Boldt</div>`
+  if (b.st === 'B') inner = `<div class="frame"></div><div class="kicker">${b.k}</div><h1>${esc(b.t)}</h1><svg class="orn" viewBox="0 0 180 14"><path d="M0 7h76M104 7h76" stroke="${b.ac}" stroke-width="1.5"/><path d="M90 0l7 7-7 7-7-7z" fill="${b.ac}"/></svg><div class="sub">${b.s}</div><div class="author">${b.a}</div><div class="imprint">Boldt</div>`
+  if (b.st === 'C') inner = `<div class="bars">${b.bars.map((h) => `<i style="height:${h}%"></i>`).join('')}</div><div class="author">${b.a}</div><div class="rule"></div><div class="txt"><h1>${esc(b.t)}</h1><div class="sub">${b.s}</div></div><div class="imprint">Boldt</div>`
+  if (b.st === 'D') inner = `<div class="kicker">${b.k}</div><div class="ring"></div><h1>${esc(b.t)}</h1><div class="gold"></div><div class="sub">${b.s}</div><div class="author">${b.a}</div>`
+  if (b.st === 'E') inner = `<h1>${esc(b.t)}</h1><div class="sub">${b.s}</div><svg class="art" viewBox="0 0 600 560">${art[b.art]}</svg><div class="author">${b.a}</div><div class="imprint">Boldt</div>`
+  if (b.st === 'F') inner = b.circles.map(([c, d, x, y]) => `<div class="c" style="background:${c};width:${d}px;height:${d}px;left:${x}px;top:${y + 120}px"></div>`).join('') + `<div class="author">${b.a}</div><h1>${esc(b.t)}</h1><div class="sub">${b.s}</div><div class="imprint">Boldt</div>`
+  const el = document.getElementById('root')
+  el.innerHTML = `<div class="cover ${b.st}" style="--bg:${b.bg};--ac:${b.ac || '#000'};--ink:${b.ink || '#111'};--ink2:${b.ink2 || '#444'}">${inner}</div>`
+  for (const h of document.querySelectorAll('h1')) { let px = parseFloat(getComputedStyle(h).fontSize); while (h.scrollWidth > h.clientWidth + 1 && px > 30) { px -= 2; h.style.fontSize = px + 'px' } }
+  window.slug = b.t.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+</script>
+</body>
+</html>

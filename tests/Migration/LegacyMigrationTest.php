@@ -10,7 +10,7 @@ uses(TestCase::class);
 
 it('upgrades a populated legacy database', function () {
     $legacy = collect(glob(database_path('migrations/*.php')))
-        ->reject(fn ($f) => str_contains($f, '2026_11_29_'))
+        ->reject(fn ($f) => str_contains($f, '2026_11_29_') || str_contains($f, '2026_12_02_'))
         ->map(fn ($f) => 'database/migrations/'.basename($f))->values()->all();
     Artisan::call('migrate:fresh', ['--path' => $legacy, '--force' => true]);
     expect(Schema::hasTable('products'))->toBeTrue()->and(Schema::hasTable('services'))->toBeFalse();

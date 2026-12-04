@@ -17,5 +17,10 @@ class ServiceData extends Data
         public bool|Optional $is_featured,
         public bool|Optional $is_active,
         public int|Optional $sort_order,
+        public string|Optional $type,
+        public array|Optional $audience,
+        public array|Optional $own_offer,
+        public array|Optional $rent_offer,
+        public string|null|Optional $subdomain,
     ) {}
 }

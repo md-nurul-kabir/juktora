@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Kashful Resort &amp; Dining">
+  <rect width="64" height="64" rx="16" fill="#1B2230"/>
+  <g fill="none" stroke="#E7C98A" stroke-width="1.8" stroke-linecap="round">
+    <path d="M32 54 C 31 44, 27 34, 20.5 24"/><path d="M32 54 C 32.5 42, 33 30, 33 18"/><path d="M32 54 C 34 45, 39 36, 45.5 28"/>
+  </g>
+  <g fill="#F7F8FB">
+    <path d="M33 6 C 37.5 11, 37.5 18, 33 22 C 28.5 18, 28.5 11, 33 6 Z"/>
+    <path d="M17 13 C 22.5 16, 24.5 22, 21.5 27 C 16 25, 13.8 19, 17 13 Z"/>
+    <path d="M50 17 C 52 23, 50 29, 44.6 31 C 42.4 26, 44.4 20, 50 17 Z"/>
+  </g>
+  <path d="M22 56 H42" stroke="#C8963E" stroke-width="2" stroke-linecap="round"/>
+</svg>

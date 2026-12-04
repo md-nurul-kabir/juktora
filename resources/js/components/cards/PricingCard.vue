@@ -18,7 +18,7 @@ const whatsapp = computed(() => {
     <article class="flex h-full flex-col rounded-2xl border p-6 sm:p-7" :class="plan.is_highlighted ? 'border-brand-200 bg-brand-50' : 'border-line bg-surface'">
         <div class="flex flex-wrap items-center gap-2">
             <span v-if="plan.badge" class="chip-outline">{{ plan.badge }}</span>
-            <span v-if="plan.is_highlighted && plan.badge !== t('pricing.most_popular')" class="chip">{{ t('pricing.most_popular') }}</span>
+            <span v-if="plan.is_highlighted && !plan.badge" class="chip">{{ t('pricing.most_popular') }}</span>
         </div>
         <h3 class="h3 mt-4 text-[1.375rem]">{{ plan.name }}</h3>
         <p v-if="plan.audience" class="mt-2 text-[15px] text-ink-500">{{ plan.audience }}</p>

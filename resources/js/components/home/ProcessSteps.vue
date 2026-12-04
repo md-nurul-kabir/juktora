@@ -8,7 +8,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-    <section v-if="steps.length" class="section section-alt">
+    <section v-if="steps.length" class="section">
         <div class="container-site">
             <SectionHeader :eyebrow="t('home.process_eyebrow')" :title="t('home.process_title')" :lead="t('home.process_lead')" />
             <ol class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">

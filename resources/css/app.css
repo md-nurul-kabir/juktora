@@ -42,6 +42,9 @@ html[lang='bn'] {
     .h1 { @apply font-display font-bold text-ink-900; font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.08; letter-spacing: -0.02em; }
     .h2 { @apply font-display font-semibold text-ink-900; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -0.01em; }
     .h3 { @apply font-display font-semibold text-ink-900; font-size: 1.25rem; line-height: 1.35; }
+    .hero-title { font-size: clamp(2.5rem, 4.6vw, 3.4rem); }
+    @media (min-width: 1024px) { .hero-title > span { white-space: nowrap; } }
+    html[lang='bn'] .hero-title > span { white-space: normal; }
     .lead { @apply text-ink-500; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; max-width: 65ch; }
     .eyebrow { @apply text-xs font-semibold uppercase text-brand-text; letter-spacing: 0.08em; }
     .muted { @apply text-ink-500; }
@@ -52,9 +55,9 @@ html[lang='bn'] {
     html[lang='bn'] .lead { line-height: 1.8; }
 
     /* Buttons — identical in public and admin */
-    .btn { @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-[15px] font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50; }
-    .btn-lg { @apply h-13 px-6 text-base; }
-    .btn-sm { @apply h-9 rounded-lg px-3.5 text-sm; }
+    .btn { @apply inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 text-sm font-medium tracking-[0.01em] transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50; }
+    .btn-lg { @apply h-12 px-5 text-[15px]; }
+    .btn-sm { @apply h-8 rounded-lg px-3 text-[13px]; }
     .btn-primary { @apply btn bg-brand-600 text-on-brand hover:bg-brand-hover; }
     .btn-secondary { @apply btn border border-line bg-surface text-ink-900 hover:border-ink-400/50 hover:bg-bg; }
     .btn-ghost { @apply btn text-ink-700 hover:bg-surface-alt; }

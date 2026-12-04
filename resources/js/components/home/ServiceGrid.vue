@@ -14,8 +14,8 @@ const { t } = useI18n()
             <SectionHeader :eyebrow="t('home.services_eyebrow')" :title="t('home.services_title')" :lead="t('home.services_lead')">
                 <AppButton :to="{ name: 'services' }" variant="secondary" arrow>{{ t('buttons.view_all_services') }}</AppButton>
             </SectionHeader>
-            <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                <ServiceCard v-for="service in services" :key="service.id" v-reveal :service="service" />
+            <div class="mt-10 grid gap-5 sm:grid-cols-2" :class="services.length === 2 ? '' : 'lg:grid-cols-3'">
+                <ServiceCard v-for="service in services" :key="service.id" v-reveal :service="service" :detailed="services.length <= 2" />
             </div>
         </div>
     </section>

@@ -46,6 +46,13 @@ One line per decision: what was decided and why. Newest work is the Juktora conv
 ## Process
 - The repository had no git history; it was initialised with a baseline commit of the existing project, then one commit per phase.
 
+## Visual refinements (after launch review)
+- **Buttons are 40 px (md) / 48 px (lg) / 32 px (sm), radius 10 px, 14 px text** — slimmer than the brief's 44/52 px at the owner's request; still well above the WCAG 2.2 minimum target size (24 px).
+- **Active nav links use `brand-100`** (one step stronger than `brand-50`) for a clearer but still subtle state.
+- **Header logo is 40 px tall** so the TECHNOLOGIES line of the uploaded logo stays legible.
+- **Body text size unchanged** — most text is already 15 px; going smaller mainly hurt Bengali readability.
+- **Button text stays pure white** — off-white is visually indistinguishable on the dark teal and slightly lowers contrast.
+
 ## Admin panel
 - **Admin routes use `import.meta.glob`** — Vite dynamic-import variables only match one folder level.
 - **Simple modules share one schema-driven `CrudPage`** (services, categories, pricing, FAQs, clients, stats, team) with a modal form, instead of seven hand-written list/form pairs; projects, pages, inquiries, posts, settings and appearance have dedicated screens.

@@ -17,7 +17,7 @@ it('is idempotent', function () {
     $counts = fn () => [Service::count(), ProjectCategory::count(), PricingPlan::count(), Faq::count(), SitePage::count(), Setting::count(), Project::count(), TeamMember::count(), User::count()];
     $before = $counts();
     $this->seed();
-    expect($counts())->toBe($before)->and($before)->toBe([14, 8, 6, 6, 7, count(SiteSettings::definitions()) - count(SiteSettings::imageKeys()), 3, 4, 2]);
+    expect($counts())->toBe($before)->and($before)->toBe([16, 8, 6, 6, 7, count(SiteSettings::definitions()) - count(SiteSettings::imageKeys()), 3, 4, 2]);
 });
 
 it('seeds the brand and contact data exactly', function () {

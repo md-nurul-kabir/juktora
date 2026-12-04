@@ -80,9 +80,9 @@ useSeo({ title, description: computed(() => page.value?.meta_description || page
 
             <p v-if="meta && !loading" class="mt-6 text-sm text-ink-500" aria-live="polite">{{ t('work.results', meta.total) }}</p>
 
-            <div v-if="loading" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><Skeleton v-for="n in 6" :key="n" class="h-80" /></div>
+            <div v-if="loading" class="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-4"><Skeleton v-for="n in 6" :key="n" class="h-72" /></div>
             <EmptyState v-else-if="!projects.length" class="mt-6" :title="filters.category || filters.search ? t('work.empty_title') : t('work.none_yet')" :text="filters.category || filters.search ? t('work.empty_text') : ''" />
-            <div v-else class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div v-else class="mt-6 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
                 <ProjectCard v-for="project in projects" :key="project.id" :project="project" heading-level="h2" />
             </div>
 

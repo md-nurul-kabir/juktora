@@ -35,7 +35,7 @@ return [
 
     // Lucide icon allow-list for services, industries, steps (mirrored by tests/fixtures/icons.json).
     'icons' => [
-        'BarChart3', 'Bot', 'Boxes', 'Briefcase', 'Building2', 'Cloud', 'Code2', 'Compass', 'Cpu', 'Database',
+        'BarChart3', 'Bot', 'Boxes', 'Briefcase', 'Building2', 'Cloud', 'Code2', 'Compass', 'Cpu', 'Database', 'Dumbbell', 'Factory', 'Hotel',
         'Gauge', 'Globe', 'GraduationCap', 'Handshake', 'Layers', 'LayoutDashboard', 'LayoutTemplate', 'LifeBuoy',
         'Lightbulb', 'MessageSquare', 'Monitor', 'MonitorSmartphone', 'Package', 'Palette', 'PenTool', 'Rocket',
         'Search', 'Server', 'ShieldCheck', 'Shirt', 'ShoppingCart', 'Smartphone', 'Sparkles', 'Store', 'Target',
@@ -63,7 +63,7 @@ return [
         'statuses' => ['new', 'contacted', 'closed'],
     ],
 
-    'team_link_types' => ['website', 'linkedin', 'github', 'x', 'facebook', 'email'],
+    'team_link_types' => ['website', 'linkedin', 'github', 'x', 'facebook', 'email', 'fiverr'],
 
     // CMS pages and the repeatable sections each page supports.
     'pages' => [

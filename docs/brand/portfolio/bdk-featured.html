@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BD Knitwears — featured cards (text fixes)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap">
+<style>
+  /* Original screenshot (1548 × 857) with two text defects patched in the site's own font:
+     1) "&amp;" shown as raw HTML entity  2) placeholder product description. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1548px; height: 857px; overflow: hidden; }
+  .wrap { position: relative; width: 1548px; height: 857px; }
+  .wrap img { display: block; }
+  .patch { position: absolute; background: #FFFFFF; font-family: 'Inter', sans-serif; font-size: 14px; line-height: 24px; color: #374151; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="bdk-assets/bdk-featured-raw.png" alt="">
+  <!-- T-shirt card, 3rd description line (ink rows 654–667) -->
+  <div class="patch" id="amp" style="left: 596px; top: 648px; width: 318px; height: 24px; padding-left: 1px;">Knitwears Manufacturer &amp; Exporter offers</div>
+  <!-- Polo card placeholder (ink rows 607–644) -->
+  <div class="patch" id="polo" style="left: 971px; top: 600px; width: 318px; height: 48px; padding-left: 1px;">Classic piqué polo shirts in breathable<br>cotton, offered in a wide colour range.</div>
+</div>
+</body>
+</html>

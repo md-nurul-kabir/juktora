@@ -15,6 +15,7 @@
     "primary": "Main navigation"
   },
   "buttons": {
+    "view_project": "View project",
     "start_project": "Start a project",
     "view_work": "View our work",
     "learn_more": "Learn more",
@@ -58,8 +59,8 @@
   "home": {
     "clients_title": "Trusted by",
     "services_eyebrow": "What we build",
-    "services_title": "Software that fits how your business works",
-    "services_lead": "From a first website to ERP, SaaS and AI — we plan, design, build and support it end to end.",
+    "services_title": "Built around your business",
+    "services_lead": "Need something of your own? We design, build and support it end to end.",
     "work_eyebrow": "Featured work",
     "work_title": "Recent projects",
     "work_lead": "A selection of websites, apps and systems we have designed and built.",
@@ -81,7 +82,7 @@
     "faq_more": "More questions?",
     "cta_title": "Have a project in mind?",
     "cta_text": "Tell us what you want to build and we will reply with clear next steps.",
-    "hero_visual_label": "Illustration of a web application dashboard",
+    "hero_visual_label": "Dashboard of the Tujitume platform",
     "brief_title": "Tell us what you want to build.",
     "brief_lead": "Share a short brief and we'll reply with next steps."
   },
@@ -223,5 +224,18 @@
   },
   "common": {
     "loading": "Loading…"
+  },
+  "sectors": {
+    "eyebrow": "Platforms by sector",
+    "title": "Software made for your sector",
+    "lead": "Pick your business. Have us build a system you own, or rent our platform with your own brand and subdomain.",
+    "own": "Own it: one-time fee",
+    "rent": "Rent it: pay as you go",
+    "cta": "Talk to us about this",
+    "subdomain_note": "Example address. We create your subdomain after you choose a plan; the subdomain fee is separate.",
+    "how": "How it works",
+    "step1": "Contact us",
+    "step2": "Agree a plan and price",
+    "step3": "We set up your system"
   }
 }

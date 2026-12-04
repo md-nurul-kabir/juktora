@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kashful Resort & Dining — portfolio screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600&display=swap">
+<style>
+  /* Kashful Resort & Dining — hotel & restaurant website + management dashboard (Juktora portfolio screens).
+     ?screen=home|dashboard|orders|reservations|payments|customers|logo   → 1600 × 1000 (logo: 1200 × 600)
+     All names, numbers and bookings are demo data. Photos: kashful-assets/CREDITS.md (Unsplash License). */
+  :root { --green: #1B2230; --green2: #4361D8; --green3: #E9EEFB; --gold: #C8963E; --gold2: #F4EEDF; --cream: #F7F8FB; --terra: #B85C38;
+          --ink: #14201B; --muted: #66736D; --line: #E6E9E7; --bg: #F5F6F4; --red: #C2410C; --blue: #2563EB; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .screen { display: none; width: 1600px; height: 1000px; overflow: hidden; position: relative; }
+  .num { font-variant-numeric: tabular-nums; }
+  .serif { font-family: 'Fraunces', serif; }
+
+  /* ---------- logo ---------- */
+  .brand { display: inline-flex; align-items: center; gap: 12px; }
+  .brand svg { width: 42px; height: 42px; flex: none; }
+  .brand .wm { line-height: 1; }
+  .brand .wm b { display: block; font: 600 23px/1 'Fraunces', serif; letter-spacing: -.01em; color: var(--green); }
+  .brand .wm span { display: block; margin-top: 5px; font: 600 8.5px/1 'Inter'; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .brand.light .wm b { color: #fff; } .brand.light .wm span { color: #E7C98A; }
+
+  /* ---------- website home ---------- */
+  .s-home { background: var(--cream); }
+  .site-nav { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 96px; }
+  .site-nav ul { display: flex; gap: 38px; list-style: none; font-size: 15px; font-weight: 500; color: rgba(255,255,255,.92); }
+  .site-nav ul li.on { color: #fff; font-weight: 600; box-shadow: inset 0 -2px 0 #E7C98A; padding-bottom: 6px; }
+  .site-nav .actions { display: flex; gap: 12px; align-items: center; }
+  .site-nav .lang { font-size: 13px; color: rgba(255,255,255,.85); padding: 0 12px; height: 34px; display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 17px; gap: 6px; }
+  .site-nav .lang em { font-style: normal; font-family: 'Hind Siliguri'; }
+  .btn-gold { height: 44px; padding: 0 20px; border-radius: 10px; background: var(--gold); color: #1E1505; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .hero { position: absolute; left: 0; right: 0; top: 0; height: 600px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,20,34,.86) 0%, rgba(15,20,34,.62) 38%, rgba(15,20,34,.08) 72%), linear-gradient(180deg, rgba(15,20,34,.55) 0%, transparent 22%); }
+  .hero .copy { position: absolute; z-index: 2; left: 96px; top: 168px; width: 640px; color: #fff; }
+  .hero .bn { font: 600 18px/1 'Hind Siliguri'; color: #E7C98A; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; }
+  .hero .bn i { width: 28px; height: 1.5px; background: #E7C98A; }
+  .hero h1 { margin-top: 20px; font: 500 60px/1.06 'Fraunces', serif; letter-spacing: -.015em; }
+  .hero h1 em { font-style: italic; color: #F3DDB0; }
+  .hero p { margin-top: 20px; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.86); max-width: 520px; }
+  .booking { position: absolute; z-index: 6; left: 96px; right: 96px; top: 548px; height: 104px; background: #fff; border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(27,34,48,.45); display: grid; grid-template-columns: 1fr 1fr 1fr 1.25fr auto; align-items: center; padding: 0 18px 0 8px; }
+  .booking .f { padding: 0 26px; border-right: 1px solid var(--line); }
+  .booking .f small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .booking .f b { display: block; margin-top: 8px; font-size: 17px; font-weight: 600; }
+  .booking .f:nth-child(4) { border-right: 0; }
+  .booking .go { height: 60px; padding: 0 28px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; gap: 10px; }
+  .kitchen { position: absolute; left: 96px; right: 96px; top: 700px; }
+  .kitchen .head { display: flex; align-items: end; justify-content: space-between; }
+  .kitchen h2 { font: 500 32px/1 'Fraunces', serif; color: var(--green); }
+  .kitchen .head p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+  .kitchen .head a { font-size: 14px; font-weight: 600; color: var(--green2); }
+  .dishes { margin-top: 22px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .dish { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #EEE7DA; }
+  .dish img { display: block; width: 100%; height: 132px; object-fit: cover; }
+  .dish div { padding: 12px 14px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .dish b { font-size: 14.5px; font-weight: 600; } .dish span { font-size: 14px; font-weight: 600; color: var(--terra); white-space: nowrap; }
+
+  /* ---------- admin shell ---------- */
+  .admin { background: var(--bg); grid-template-columns: 248px 1fr; }
+  .side { background: var(--green); color: rgba(255,255,255,.78); padding: 26px 18px; position: relative; }
+  .side .brand svg { width: 38px; height: 38px; } .side .brand .wm b { font-size: 21px; }
+  .side nav { margin-top: 34px; }
+  .side nav p { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.42); margin: 22px 12px 10px; }
+  .side nav a { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 12px; border-radius: 10px; font-size: 14.5px; font-weight: 500; }
+  .side nav a svg { width: 18px; height: 18px; flex: none; opacity: .85; }
+  .side nav a.on { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 #E7C98A; }
+  .side nav a em { margin-left: auto; font-style: normal; font-size: 11.5px; font-weight: 600; background: var(--gold); color: #1E1505; padding: 2px 8px; border-radius: 10px; }
+  .side .prop { position: absolute; left: 18px; right: 18px; bottom: 24px; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.07); font-size: 12.5px; line-height: 1.5; }
+  .side .prop b { display: block; color: #fff; font-size: 13.5px; }
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .top { height: 72px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 32px; gap: 18px; }
+  .search { width: 380px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: #FAFBFA; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: #9AA5A0; font-size: 14px; }
+  .search kbd { margin-left: auto; font: 500 11px 'Inter'; color: #9AA5A0; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+  .top .sp { flex: 1; }
+  .top .date { font-size: 13.5px; color: var(--muted); }
+  .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; position: relative; }
+  .icon-btn i { position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--terra); border: 1.5px solid #fff; }
+  .me { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+  .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #fff; flex: none; }
+  .me b { display: block; font-size: 13.5px; } .me small { color: var(--muted); font-size: 12px; }
+  .content { padding: 26px 32px; flex: 1; min-height: 0; }
+  .ph { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+  .ph h1 { font-size: 24px; font-weight: 700; letter-spacing: -.015em; }
+  .ph p { margin-top: 5px; font-size: 14px; color: var(--muted); }
+  .ph .acts { display: flex; gap: 10px; }
+  .b1 { height: 40px; padding: 0 16px; border-radius: 10px; background: var(--green); color: #fff; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .b2 { height: 40px; padding: 0 14px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 0; }
+  .card-h h3 { font-size: 15px; font-weight: 600; } .card-h a { font-size: 13px; font-weight: 600; color: var(--green2); }
+  .card-h small { font-size: 12.5px; color: var(--muted); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .kpi { padding: 18px 20px; }
+  .kpi .l { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .kpi .l span { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; }
+  .kpi b { display: block; margin-top: 8px; font-size: 27px; font-weight: 700; letter-spacing: -.02em; }
+  .kpi small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .up { color: #15803D; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8A958F; padding: 11px 20px; border-bottom: 1px solid var(--line); background: #FAFBFA; }
+  td { padding: 12px 20px; border-bottom: 1px solid #F0F2F1; vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  td .sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .p-green { background: #E7F4EC; color: #15803D; } .p-amber { background: #FEF3DB; color: #B45309; } .p-blue { background: #E8F0FE; color: #1D4ED8; }
+  .p-gray { background: #F1F3F2; color: #55615B; } .p-red { background: #FDECEC; color: #B91C1C; } .p-violet { background: #F1ECFE; color: #6D28D9; }
+  .method { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+  .method i { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; color: #fff; }
+  .m-bk { background: #D6246E; } .m-ng { background: #EC6A1E; } .m-cd { background: #1F3B8A; } .m-cs { background: #2F7D4E; } .m-rm { background: #8A6A2E; }
+
+  /* dashboard */
+  .dash-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; margin-top: 16px; }
+  .chart { padding: 6px 20px 16px; }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .donut-wrap { display: flex; align-items: center; gap: 26px; padding: 12px 20px 14px; }
+  .mix div { display: flex; align-items: center; gap: 10px; font-size: 13.5px; margin-bottom: 12px; }
+  .mix div b { margin-left: auto; padding-left: 18px; }
+  .mix i { width: 10px; height: 10px; border-radius: 3px; }
+  .dash-grid td { padding: 12px 14px; } .dash-grid td:first-child, .dash-grid th:first-child { padding-left: 20px; }
+  .dash-grid td:nth-child(1), .dash-grid td:nth-child(2), .dash-grid td:nth-child(4), .dash-grid td:nth-child(5) { white-space: nowrap; }
+  .dash-grid th { padding: 11px 14px; }
+  .pm-foot { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin: 0 20px; padding: 14px 0 16px; font-size: 12px; color: var(--muted); }
+  .pm-foot b { display: block; margin-top: 4px; font-size: 15px; color: var(--ink); }
+  .top-d { padding: 4px 20px 18px; } .top-d h4 { font-size: 13px; font-weight: 600; margin: 4px 0 10px; color: var(--muted); }
+  .top-d div { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 13.5px; }
+  .top-d img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+  .top-d b { margin-left: auto; } .top-d .bar { flex: 0 0 90px; height: 6px; border-radius: 3px; background: #EEF1EF; overflow: hidden; } .top-d .bar i { display: block; height: 100%; background: var(--gold); }
+  .arr li { list-style: none; display: flex; align-items: center; gap: 12px; padding: 11px 20px; border-top: 1px solid #F0F2F1; font-size: 13.5px; }
+  .arr li:first-child { border-top: 0; }
+  .arr li .who { flex: 1; } .arr li .who small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  /* orders board */
+  .tabs { display: flex; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+  .tabs span { height: 34px; padding: 0 14px; border-radius: 9px; display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .tabs span.on { background: var(--green3); color: var(--green); font-weight: 600; }
+  .tabs em { font-style: normal; font-size: 11.5px; background: #EEF1EF; padding: 1px 7px; border-radius: 9px; color: var(--ink); }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
+  .col { background: #EEF1EF; border-radius: 14px; padding: 12px; min-height: 700px; }
+  .col h4 { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; padding: 4px 6px 12px; }
+  .col h4 i { width: 8px; height: 8px; border-radius: 50%; }
+  .col h4 em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); font-weight: 500; }
+  .oc { background: #fff; border-radius: 12px; border: 1px solid var(--line); padding: 14px; margin-bottom: 12px; }
+  .oc .t { display: flex; justify-content: space-between; align-items: center; }
+  .oc .t b { font-size: 14px; } .oc .t small { font-size: 12px; color: var(--muted); }
+  .oc .where { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #F1F3F2; color: #3D4843; }
+  .tag.g { background: var(--gold2); color: #7A5418; } .tag.gr { background: var(--green3); color: var(--green2); } .tag.b { background: #E8F0FE; color: #1D4ED8; }
+  .oc ul { margin-top: 10px; list-style: none; font-size: 13px; color: #3D4843; }
+  .oc ul li { display: flex; justify-content: space-between; padding: 3px 0; }
+  .oc .f { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #E2E6E4; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .oc .f b { font-size: 14px; }
+  .timer { font-size: 12px; font-weight: 600; color: var(--muted); display: inline-flex; gap: 5px; align-items: center; }
+  .timer.late { color: var(--red); }
+  .more { text-align: center; font-size: 13px; color: var(--muted); padding: 10px; }
+
+  /* reservations timeline */
+  .tl { margin-top: 16px; overflow: hidden; }
+  .tl-grid { display: grid; grid-template-columns: 210px repeat(10, 1fr); }
+  .tl-grid > div { height: 50px; border-bottom: 1px solid #F0F2F1; border-left: 1px solid #F0F2F1; position: relative; }
+  .tl-grid .rh { border-left: 0; padding: 0 18px; display: flex; flex-direction: column; justify-content: center; font-size: 13.5px; font-weight: 600; }
+  .tl-grid .rh small { font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .tl-grid .dh { height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); background: #FAFBFA; }
+  .tl-grid .dh b { font-size: 15px; color: var(--ink); margin-top: 2px; }
+  .tl-grid .dh.today { background: var(--green3); color: var(--green2); } .tl-grid .dh.today b { color: var(--green); }
+  .bars { position: absolute; left: 210px; right: 0; top: 54px; }
+  .bk { z-index: 1; position: absolute; height: 36px; border-radius: 9px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+  .bk small { font-weight: 500; opacity: .8; }
+  .bk-in { background: #33405A; color: #fff; } .bk-ok { background: #DFE6FB; color: #2C46AE; border: 1px solid #BECBF4; }
+  .bk-pend { background: #FDF0D5; color: #8A5A0B; border: 1px solid #F2D9A4; } .bk-out { background: #EEF1EF; color: #55615B; border: 1px solid #DDE3E0; }
+  .now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--terra); }
+  .now::before { content: ''; position: absolute; top: -4px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--terra); }
+  .chips { display: flex; gap: 12px; }
+  .chip2 { padding: 10px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .chip2 b { display: block; font-size: 20px; color: var(--ink); margin-top: 2px; }
+
+  /* payments */
+  .pay-grid { display: grid; grid-template-columns: 1fr 430px; gap: 16px; margin-top: 16px; }
+  .inv { padding: 22px 24px; }
+  .inv .ih { display: flex; justify-content: space-between; align-items: start; }
+  .inv .ih b { font-size: 17px; } .inv .ih small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .inv .bill { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 13px; }
+  .inv .bill small { display: block; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; margin-bottom: 4px; }
+  .inv table td { padding: 10px 0; font-size: 13.5px; } .inv table th { padding: 9px 0; background: none; }
+  .inv table td:last-child, .inv table th:last-child { text-align: right; }
+  .tot { margin-top: 6px; font-size: 13.5px; }
+  .tot div { display: flex; justify-content: space-between; padding: 6px 0; color: #3D4843; }
+  .tot .g { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 700; color: var(--ink); }
+  .tot .due { background: var(--gold2); border-radius: 10px; padding: 10px 12px; margin-top: 10px; color: #7A5418; font-weight: 600; }
+
+  /* customers */
+  .cust-grid td, .cust-grid th { padding-left: 14px; padding-right: 14px; white-space: nowrap; } .cust-grid td:first-child, .cust-grid th:first-child { padding-left: 20px; }
+  .cust-grid { display: grid; grid-template-columns: 1fr 400px; gap: 16px; margin-top: 16px; }
+  .tier { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 7px; letter-spacing: .02em; }
+  .t-gold { background: #FBEFD5; color: #8A5A0B; } .t-silver { background: #EEF1F4; color: #4B5563; } .t-new { background: var(--green3); color: var(--green2); }
+  .prof { padding: 22px; }
+  .prof .pt { display: flex; gap: 14px; align-items: center; }
+  .prof .pt .av { width: 56px; height: 56px; font-size: 18px; }
+  .prof .pt b { font-size: 18px; display: block; } .prof .pt small { font-size: 13px; color: var(--muted); }
+  .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .stats3 div { background: #FAFBFA; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--muted); }
+  .stats3 b { display: block; white-space: nowrap; font-size: 16px; color: var(--ink); margin-top: 3px; }
+  .prefs { margin-top: 18px; } .prefs h5, .hist h5 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #8A958F; margin-bottom: 10px; }
+  .prefs span { display: inline-block; margin: 0 6px 8px 0; font-size: 12.5px; padding: 5px 10px; border-radius: 8px; background: var(--green3); color: var(--green2); font-weight: 500; }
+  .hist { margin-top: 14px; }
+  .hist li { list-style: none; position: relative; padding: 0 0 14px 22px; font-size: 13px; }
+  .hist li::before { content: ''; position: absolute; left: 4px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .hist li::after { content: ''; position: absolute; left: 7.5px; top: 16px; bottom: 0; width: 1px; background: var(--line); }
+  .hist li:last-child::after { display: none; }
+  .hist li small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  /* logo sheet */
+  .s-logo { width: 1200px; height: 600px; display: none; grid-template-columns: 1fr 1fr; }
+  .s-logo > div { display: grid; place-items: center; }
+  .s-logo .brand svg { width: 96px; height: 96px; } .s-logo .brand { gap: 22px; }
+  .s-logo .brand .wm b { font-size: 54px; } .s-logo .brand .wm span { font-size: 13px; margin-top: 10px; }
+  .s-logo .bn { margin-top: 12px; font: 600 20px/1 'Hind Siliguri'; color: var(--gold); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Kashful mark: three kash-flower plumes rising from one stem, on a deep green tile -->
+    <symbol id="mark" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="#1B2230"/>
+      <g fill="none" stroke="#E7C98A" stroke-width="1.8" stroke-linecap="round">
+        <path d="M32 54 C 31 44, 27 34, 20.5 24"/><path d="M32 54 C 32.5 42, 33 30, 33 18"/><path d="M32 54 C 34 45, 39 36, 45.5 28"/>
+      </g>
+      <g fill="#F7F8FB">
+        <path d="M33 6 C 37.5 11, 37.5 18, 33 22 C 28.5 18, 28.5 11, 33 6 Z"/>
+        <path d="M17 13 C 22.5 16, 24.5 22, 21.5 27 C 16 25, 13.8 19, 17 13 Z"/>
+        <path d="M50 17 C 52 23, 50 29, 44.6 31 C 42.4 26, 44.4 20, 50 17 Z"/>
+      </g>
+      <path d="M22 56 H42" stroke="#C8963E" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></g></symbol>
+    <symbol id="i-order" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-9M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 21V3c-2 1.5-3 4-3 7v4h3"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.8 2.6 3 5.2"/></g></symbol>
+    <symbol id="i-pay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></g></symbol>
+    <symbol id="i-staff" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.7-4 3.5-6.5 7-6.5s6.3 2.5 7 6.5"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></g></symbol>
+    <symbol id="i-set" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ================= website home ================= -->
+<section class="screen s-home" id="home">
+  <div class="hero"><img src="kashful-assets/beach.jpg" alt="">
+    <div class="copy">
+      <div class="bn"><i></i>কাশফুল · Marine Drive, Cox's Bazar</div>
+      <h1>Sea breeze, quiet rooms and the <em>taste of Bengal</em></h1>
+      <p>A boutique resort and restaurant by the longest sea beach — book a sea-view room or a table, and order from our kitchen online.</p>
+    </div>
+  </div>
+  <header class="site-nav">
+    <span class="brand light"><svg><use href="#mark"/></svg><span class="wm"><b>Kashful</b><span>Resort &amp; Dining</span></span></span>
+    <ul><li class="on">Stay</li><li>Dine</li><li>Menu</li><li>Events</li><li>Gallery</li><li>Contact</li></ul>
+    <div class="actions"><span class="lang">EN · <em>বাং</em></span><span class="btn-gold">Book your stay →</span></div>
+  </header>
+  <div class="booking">
+    <div class="f"><small>Check-in</small><b>Tue, 1 Dec 2026</b></div>
+    <div class="f"><small>Check-out</small><b>Fri, 4 Dec 2026</b></div>
+    <div class="f"><small>Guests</small><b>2 adults · 1 room</b></div>
+    <div class="f"><small>Room</small><b>Deluxe Sea View</b></div>
+    <span class="go">Check availability →</span>
+  </div>
+  <div class="kitchen">
+    <div class="head"><div><h2>From our kitchen</h2><p>Order for delivery around Kolatoli, take it away, or reserve a table.</p></div><a>View full menu →</a></div>
+    <div class="dishes">
+      <div class="dish"><img src="kashful-assets/kacchi.jpg" alt=""><div><b>Mutton Kacchi Biryani</b><span>৳ 520</span></div></div>
+      <div class="dish"><img src="kashful-assets/ilish.jpg" alt=""><div><b>Fried Ilish Thali</b><span>৳ 680</span></div></div>
+      <div class="dish"><img src="kashful-assets/kebab.jpg" alt=""><div><b>Kashful Kebab Platter</b><span>৳ 850</span></div></div>
+      <div class="dish"><img src="kashful-assets/roshogolla.jpg" alt="" style="object-position:center 40%"><div><b>Roshogolla (4 pcs)</b><span>৳ 160</span></div></div>
+      <div class="dish"><img src="kashful-assets/cha.jpg" alt=""><div><b>Malai Cha in Clay Cup</b><span>৳ 60</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- admin sidebar, cloned per screen by the script -->
+<template id="sidebar">
+  <aside class="side">
+    <span class="brand light"><svg><use href="#mark"/></svg><span class="wm"><b>Kashful</b><span>Admin</span></span></span>
+    <nav>
+      <a data-k="dashboard"><svg><use href="#i-dash"/></svg>Dashboard</a>
+      <a data-k="orders"><svg><use href="#i-order"/></svg>Orders<em>8</em></a>
+      <a data-k="reservations"><svg><use href="#i-cal"/></svg>Reservations</a>
+      <a data-k="rooms"><svg><use href="#i-bed"/></svg>Rooms</a>
+      <a data-k="menu"><svg><use href="#i-menu"/></svg>Menu &amp; Kitchen</a>
+      <p>Business</p>
+      <a data-k="customers"><svg><use href="#i-users"/></svg>Customers</a>
+      <a data-k="payments"><svg><use href="#i-pay"/></svg>Payments</a>
+      <a data-k="staff"><svg><use href="#i-staff"/></svg>Staff &amp; Shifts</a>
+      <a data-k="reports"><svg><use href="#i-chart"/></svg>Reports</a>
+      <a data-k="settings"><svg><use href="#i-set"/></svg>Settings</a>
+    </nav>
+    <div class="prop"><b>Kashful Resort &amp; Dining</b>Marine Drive, Cox's Bazar<br>50 rooms · 120 covers</div>
+  </aside>
+</template>
+<template id="topbar">
+  <header class="top">
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5A0" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search guests, orders, rooms…<kbd>Ctrl K</kbd></div>
+    <span class="sp"></span>
+    <span class="date">Tuesday, 1 December 2026</span>
+    <span class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D4843" stroke-width="1.8" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><i></i></span>
+    <span class="me"><span class="av" style="background:#4361D8">RS</span><span><b>Rehana Sultana</b><small>General Manager</small></span></span>
+  </header>
+</template>
+
+<!-- ================= dashboard ================= -->
+<section class="screen admin" id="dashboard" data-nav="dashboard"><div class="main"><div class="content">
+  <div class="ph"><div><h1>Good evening, Rehana</h1><p>Here is how the resort and restaurant are doing today.</p></div><div class="acts"><span class="b2">Today ▾</span><span class="b1">+ New booking</span></div></div>
+  <div class="kpis">
+    <div class="card kpi"><div class="l">Revenue today<span style="background:#E7F4EC"><svg width="18" height="18"><use href="#i-pay" style="color:#15803D"/></svg></span></div><b class="num">৳ 4,62,510</b><small><span class="up">↑ 8.4%</span> vs last Tuesday</small></div>
+    <div class="card kpi"><div class="l">Restaurant orders<span style="background:#FEF3DB"><svg width="18" height="18"><use href="#i-order" style="color:#B45309"/></svg></span></div><b class="num">126</b><small>8 in progress right now</small></div>
+    <div class="card kpi"><div class="l">Room occupancy<span style="background:#E8F0FE"><svg width="18" height="18"><use href="#i-bed" style="color:#1D4ED8"/></svg></span></div><b class="num">82%</b><small>41 of 50 rooms occupied</small></div>
+    <div class="card kpi"><div class="l">Arrivals today<span style="background:#F1ECFE"><svg width="18" height="18"><use href="#i-users" style="color:#6D28D9"/></svg></span></div><b class="num">14</b><small>9 checked in · 5 expected</small></div>
+  </div>
+  <div class="dash-grid">
+    <div class="card"><div class="card-h"><h3>Revenue · last 14 days</h3><div class="legend"><span><i style="background:#4361D8"></i>Rooms</span><span><i style="background:#C8963E"></i>Restaurant</span></div></div>
+      <div class="chart"><svg id="rev" width="100%" height="236" viewBox="0 0 860 250"></svg></div></div>
+    <div class="card"><div class="card-h"><h3>Payment methods</h3><small>This week</small></div>
+      <div class="donut-wrap"><svg width="136" height="136" viewBox="0 0 42 42" id="donut"></svg>
+        <div class="mix"><div><i style="background:#D6246E"></i>bKash<b>38%</b></div><div><i style="background:#2F7D4E"></i>Cash<b>27%</b></div><div><i style="background:#1F3B8A"></i>Card<b>22%</b></div><div><i style="background:#EC6A1E"></i>Nagad<b>13%</b></div></div></div>
+      <div class="pm-foot"><div>Avg. order<b class="num">৳ 1,035</b></div><div>Avg. room rate<b class="num">৳ 8,100</b></div><div>Top dish<b>Kacchi · 64</b></div></div></div>
+  </div>
+  <div class="dash-grid">
+    <div class="card"><div class="card-h" style="padding-bottom:12px"><h3>Recent orders</h3><a>View all orders →</a></div>
+      <table><thead><tr><th>Order</th><th>Type</th><th>Items</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead><tbody>
+        <tr><td><b>#KF-2481</b><span class="sub">8:42 PM</span></td><td>Dine-in · T7</td><td>Kacchi Biryani ×2, Borhani ×2</td><td class="num"><b>৳ 1,420</b></td><td><span class="method"><i class="m-bk">bK</i>bKash</span></td><td><span class="pill p-green">Served</span></td></tr>
+        <tr><td><b>#KF-2480</b><span class="sub">8:38 PM</span></td><td>Room · 304</td><td>Paratha set, Malai Cha ×2</td><td class="num"><b>৳ 860</b></td><td><span class="method"><i class="m-rm">RM</i>Room bill</span></td><td><span class="pill p-amber">Preparing</span></td></tr>
+        <tr><td><b>#KF-2479</b><span class="sub">8:31 PM</span></td><td>Delivery</td><td>Kebab Platter, Naan ×3</td><td class="num"><b>৳ 1,150</b></td><td><span class="method"><i class="m-cs">৳</i>COD</span></td><td><span class="pill p-blue">On the way</span></td></tr>
+      </tbody></table></div>
+    <div class="card"><div class="card-h" style="padding-bottom:6px"><h3>Today's arrivals</h3><a>All 14 →</a></div>
+      <ul class="arr">
+        <li><span class="av" style="background:#B85C38">TA</span><span class="who"><b>Tahsin Ahmed</b><small>Deluxe Sea View · 3 nights</small></span><span class="pill p-amber">9:30 PM</span></li>
+        <li><span class="av" style="background:#1F3B8A">FH</span><span class="who"><b>Farzana Haque</b><small>Family Suite · 2 nights</small></span><span class="pill p-green">Checked in</span></li>
+        <li><span class="av" style="background:#6D28D9">NK</span><span class="who"><b>Nabila &amp; Imran Karim</b><small>Premier King · 4 nights</small></span><span class="pill p-green">Checked in</span></li>
+      </ul></div>
+  </div>
+</div></div></section>
+
+<!-- ================= orders ================= -->
+<section class="screen admin" id="orders" data-nav="orders"><div class="main"><div class="content">
+  <div class="ph"><div><h1>Orders</h1><p>Live kitchen board for dine-in, room service, takeaway and delivery.</p></div>
+    <div class="acts"><div class="tabs"><span class="on">All <em>126</em></span><span>Dine-in <em>71</em></span><span>Room service <em>18</em></span><span>Delivery <em>29</em></span><span>Takeaway <em>8</em></span></div><span class="b1">+ New order</span></div></div>
+  <div class="board">
+    <div class="col"><h4><i style="background:#2563EB"></i>New<em>3</em></h4>
+      <div class="oc"><div class="t"><b>#KF-2486</b><span class="timer">● 1 min</span></div><div class="where"><span class="tag">Dine-in</span><span class="tag gr">Table 3</span></div>
+        <ul><li><span>Fried Ilish Thali</span><span>×2</span></li><li><span>Plain Polao</span><span>×2</span></li><li><span>Mango Lassi</span><span>×2</span></li></ul>
+        <div class="f"><span class="pill p-gray">Unpaid</span><b class="num">৳ 1,900</b></div></div>
+      <div class="oc"><div class="t"><b>#KF-2485</b><span class="timer">● 3 min</span></div><div class="where"><span class="tag b">Delivery</span><span class="tag">Sugandha Point</span></div>
+        <ul><li><span>Mutton Kacchi Biryani</span><span>×3</span></li><li><span>Borhani</span><span>×3</span></li><li><span>Firni</span><span>×3</span></li></ul>
+        <div class="f"><span class="pill p-green">Paid · bKash</span><b class="num">৳ 2,190</b></div></div>
+      <div class="oc"><div class="t"><b>#KF-2484</b><span class="timer">● 4 min</span></div><div class="where"><span class="tag g">Room service</span><span class="tag">Room 212</span></div>
+        <ul><li><span>Chicken Club Sandwich</span><span>×1</span></li><li><span>Fresh Lime Soda</span><span>×2</span></li></ul>
+        <div class="f"><span class="pill p-violet">Charge to room</span><b class="num">৳ 640</b></div></div>
+    </div>
+    <div class="col"><h4><i style="background:#D97706"></i>In the kitchen<em>3</em></h4>
+      <div class="oc"><div class="t"><b>#KF-2483</b><span class="timer late">● 18 min</span></div><div class="where"><span class="tag">Dine-in</span><span class="tag gr">Table 12</span><span class="tag">6 guests</span></div>
+        <ul><li><span>Kashful Kebab Platter</span><span>×2</span></li><li><span>Butter Naan</span><span>×6</span></li><li><span>Beef Bhuna</span><span>×1</span></li></ul>
+        <div class="f"><span class="pill p-gray">Unpaid</span><b class="num">৳ 3,240</b></div></div>
+      <div class="oc"><div class="t"><b>#KF-2482</b><span class="timer">● 9 min</span></div><div class="where"><span class="tag b">Delivery</span><span class="tag">Kolatoli Road</span></div>
+        <ul><li><span>Chicken Tehari</span><span>×2</span></li><li><span>Fuchka (12 pcs)</span><span>×1</span></li></ul>
+        <div class="f"><span class="pill p-green">Paid · Nagad</span><b class="num">৳ 760</b></div></div>
+      <div class="oc"><div class="t"><b>#KF-2480</b><span class="timer">● 7 min</span></div><div class="where"><span class="tag g">Room service</span><span class="tag">Room 304</span></div>
+        <ul><li><span>Paratha &amp; Egg Set</span><span>×2</span></li><li><span>Malai Cha</span><span>×2</span></li></ul>
+        <div class="f"><span class="pill p-violet">Charge to room</span><b class="num">৳ 860</b></div></div>
+    </div>
+    <div class="col"><h4><i style="background:#16A34A"></i>Ready<em>2</em></h4>
+      <div class="oc"><div class="t"><b>#KF-2477</b><span class="timer">● Ready 2 min</span></div><div class="where"><span class="tag">Takeaway</span><span class="tag">Counter</span></div>
+        <ul><li><span>Chicken Biryani</span><span>×2</span></li><li><span>Roshogolla (4 pcs)</span><span>×1</span></li></ul>
+        <div class="f"><span class="pill p-green">Paid · Card</span><b class="num">৳ 1,020</b></div></div>
+      <div class="oc"><div class="t"><b>#KF-2476</b><span class="timer">● Ready 5 min</span></div><div class="where"><span class="tag">Dine-in</span><span class="tag gr">Table 9</span></div>
+        <ul><li><span>Shorshe Chingri</span><span>×1</span></li><li><span>Steamed Rice</span><span>×2</span></li><li><span>Falooda</span><span>×2</span></li></ul>
+        <div class="f"><span class="pill p-gray">Unpaid</span><b class="num">৳ 1,580</b></div></div>
+    </div>
+    <div class="col"><h4><i style="background:#64748B"></i>Served &amp; delivered<em>118 today</em></h4>
+      <div class="oc"><div class="t"><b>#KF-2481</b><span class="timer">8:58 PM</span></div><div class="where"><span class="tag">Dine-in</span><span class="tag gr">Table 7</span></div>
+        <ul><li><span>Mutton Kacchi Biryani</span><span>×2</span></li><li><span>Borhani</span><span>×2</span></li></ul>
+        <div class="f"><span class="pill p-green">Paid · bKash</span><b class="num">৳ 1,420</b></div></div>
+      <div class="oc"><div class="t"><b>#KF-2479</b><span class="timer">8:55 PM</span></div><div class="where"><span class="tag b">Delivery</span><span class="tag">Kolatoli</span><span class="tag">Rider: Jamal</span></div>
+        <ul><li><span>Kashful Kebab Platter</span><span>×1</span></li><li><span>Butter Naan</span><span>×3</span></li></ul>
+        <div class="f"><span class="pill p-amber">Cash on delivery</span><b class="num">৳ 1,150</b></div></div>
+      <div class="more">+ 116 more today</div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ================= reservations ================= -->
+<section class="screen admin" id="reservations" data-nav="reservations"><div class="main"><div class="content">
+  <div class="ph"><div><h1>Reservations</h1><p>Room bookings for 30 Nov – 9 Dec 2026.</p></div>
+    <div class="chips"><div class="chip2">In-house<b>41</b></div><div class="chip2">Arrivals<b>14</b></div><div class="chip2">Departures<b>11</b></div><div class="chip2">Available<b>9</b></div><span class="b1" style="align-self:center">+ New booking</span></div></div>
+  <div class="card tl" style="position:relative">
+    <div class="tl-grid" id="tlgrid"></div>
+    <div class="bars" id="tlbars"></div>
+  </div>
+  <div class="legend" style="margin-top:14px"><span><i style="background:#33405A"></i>Checked in</span><span><i style="background:#DFE6FB;border:1px solid #BECBF4"></i>Confirmed</span><span><i style="background:#FDF0D5;border:1px solid #F2D9A4"></i>Advance pending</span><span><i style="background:#EEF1EF;border:1px solid #DDE3E0"></i>Checked out</span></div>
+</div></div></section>
+
+<!-- ================= payments ================= -->
+<section class="screen admin" id="payments" data-nav="payments"><div class="main"><div class="content">
+  <div class="ph"><div><h1>Payments</h1><p>Every room bill, restaurant order and advance in one ledger.</p></div><div class="acts"><span class="b2">Export</span><span class="b1">+ Record payment</span></div></div>
+  <div class="kpis">
+    <div class="card kpi"><div class="l">Collected today</div><b class="num">৳ 3,94,260</b><small>214 transactions</small></div>
+    <div class="card kpi"><div class="l">Pending</div><b class="num">৳ 21,450</b><small>6 open invoices</small></div>
+    <div class="card kpi"><div class="l">Advance deposits</div><b class="num">৳ 74,000</b><small>For 12 upcoming stays</small></div>
+    <div class="card kpi"><div class="l">Refunds</div><b class="num">৳ 2,100</b><small>1 cancelled booking</small></div>
+  </div>
+  <div class="pay-grid">
+    <div class="card"><div class="card-h" style="padding-bottom:12px"><h3>Transactions</h3><small>Today</small></div>
+      <table><thead><tr><th>Time</th><th>Guest / order</th><th>Method</th><th>Reference</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+        <tr><td>9:06 PM</td><td><b>Farzana Haque</b><span class="sub">Room 418 · advance</span></td><td><span class="method"><i class="m-cd">VI</i>Card</span></td><td class="num">•••• 4021</td><td class="num"><b>৳ 10,000</b></td><td><span class="pill p-green">Paid</span></td></tr>
+        <tr><td>8:58 PM</td><td><b>Order #KF-2481</b><span class="sub">Table 7</span></td><td><span class="method"><i class="m-bk">bK</i>bKash</span></td><td class="num">BKA9L4K2M8</td><td class="num"><b>৳ 1,420</b></td><td><span class="pill p-green">Paid</span></td></tr>
+        <tr><td>8:49 PM</td><td><b>Order #KF-2482</b><span class="sub">Delivery · Kolatoli</span></td><td><span class="method"><i class="m-ng">N</i>Nagad</span></td><td class="num">NG7Q2D5X1R</td><td class="num"><b>৳ 760</b></td><td><span class="pill p-green">Paid</span></td></tr>
+        <tr><td>8:41 PM</td><td><b>Tahsin Ahmed</b><span class="sub">Room 106 · 3 nights</span></td><td><span class="method"><i class="m-bk">bK</i>bKash</span></td><td class="num">—</td><td class="num"><b>৳ 8,500</b></td><td><span class="pill p-amber">Pending</span></td></tr>
+        <tr><td>8:20 PM</td><td><b>Order #KF-2477</b><span class="sub">Takeaway</span></td><td><span class="method"><i class="m-cd">MC</i>Card</span></td><td class="num">•••• 7719</td><td class="num"><b>৳ 1,020</b></td><td><span class="pill p-green">Paid</span></td></tr>
+        <tr><td>7:55 PM</td><td><b>Mahmud Hasan</b><span class="sub">Room 210 · check-out</span></td><td><span class="method"><i class="m-cs">৳</i>Cash</span></td><td class="num">RCPT-3304</td><td class="num"><b>৳ 19,740</b></td><td><span class="pill p-green">Paid</span></td></tr>
+        <tr><td>7:31 PM</td><td><b>Sadia Islam</b><span class="sub">Booking cancelled</span></td><td><span class="method"><i class="m-bk">bK</i>bKash</span></td><td class="num">BKA3T8P1W6</td><td class="num"><b>৳ 2,100</b></td><td><span class="pill p-red">Refunded</span></td></tr>
+        <tr><td>7:12 PM</td><td><b>Order #KF-2469</b><span class="sub">Room service · 304</span></td><td><span class="method"><i class="m-rm">RM</i>Room bill</span></td><td class="num">Room 304</td><td class="num"><b>৳ 540</b></td><td><span class="pill p-violet">On room bill</span></td></tr>
+      </tbody></table></div>
+    <div class="card inv">
+      <div class="ih"><div><b>Invoice INV-2026-1187</b><small>Issued 1 Dec 2026 · Due on check-out</small></div><span class="pill p-amber">Part paid</span></div>
+      <div class="bill"><div><small>Guest</small><b>Farzana Haque</b><br>+880 1711 ••• 482</div><div><small>Stay</small>Family Suite · Room 418<br>1 – 3 Dec 2026 · 2 nights</div></div>
+      <table style="margin-top:14px"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
+        <tr><td>Family Suite × 2 nights</td><td class="num">৳ 18,000</td></tr>
+        <tr><td>Restaurant (4 orders)</td><td class="num">৳ 2,460</td></tr>
+      </tbody></table>
+      <div class="tot"><div><span>Service charge 10%</span><span class="num">৳ 2,046</span></div><div><span>VAT 15%</span><span class="num">৳ 3,376</span></div>
+        <div class="g"><span>Total</span><span class="num">৳ 25,882</span></div><div><span>Advance paid (card)</span><span class="num">− ৳ 10,000</span></div>
+        <div class="due" style="display:flex;justify-content:space-between"><span>Balance due</span><span class="num">৳ 15,882</span></div></div>
+      <div style="display:flex;gap:10px;margin-top:16px"><span class="b1" style="flex:1;justify-content:center">Collect payment</span><span class="b2">Send to guest</span></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ================= customers ================= -->
+<section class="screen admin" id="customers" data-nav="customers"><div class="main"><div class="content">
+  <div class="ph"><div><h1>Customers</h1><p>2,846 guests and diners · repeat visitors are tagged automatically.</p></div><div class="acts"><span class="b2">All tiers ▾</span><span class="b2">Export</span><span class="b1">+ Add customer</span></div></div>
+  <div class="cust-grid">
+    <div class="card"><table><thead><tr><th>Customer</th><th>Phone</th><th>Stays</th><th>Orders</th><th>Spend</th><th>Last visit</th><th>Tier</th></tr></thead><tbody id="custrows"></tbody></table></div>
+    <div class="card prof">
+      <div class="pt"><span class="av" style="background:#6D28D9">NK</span><div><b>Nabila Karim</b><small>Guest since March 2024 · Dhaka</small></div><span class="tier t-gold" style="margin-left:auto">GOLD</span></div>
+      <div class="stats3"><div>Stays<b>7</b></div><div>Orders<b>23</b></div><div>Lifetime spend<b class="num">৳ 1,86,400</b></div></div>
+      <div class="prefs"><h5>Preferences</h5><span>Sea-view room</span><span>High floor</span><span>Extra pillows</span><span>Less spicy</span><span>Late check-out</span></div>
+      <div class="hist"><h5>Recent activity</h5><ul>
+        <li><b>Checked in · Premier King, Room 507</b><small>Today, 9:40 AM · 4 nights</small></li>
+        <li><b>Dinner for 4 · Table 12</b><small>18 Oct 2026 · ৳ 4,860 · bKash</small></li>
+        <li><b>Stay · Deluxe Sea View, 3 nights</b><small>14 – 17 Oct 2026 · ৳ 29,310</small></li>
+        <li><b>Birthday cake pre-order</b><small>16 Oct 2026 · ৳ 2,200</small></li>
+      </ul></div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ================= logo ================= -->
+<section class="s-logo" id="logo">
+  <div style="background:#F7F8FB"><div style="text-align:center"><span class="brand"><svg><use href="#mark"/></svg><span class="wm" style="text-align:left"><b>Kashful</b><span>Resort &amp; Dining</span></span></span><div class="bn">কাশফুল · কক্সবাজার</div></div></div>
+  <div style="background:#1B2230"><div style="text-align:center"><span class="brand light"><svg><use href="#mark"/></svg><span class="wm" style="text-align:left"><b>Kashful</b><span>Resort &amp; Dining</span></span></span><div class="bn" style="color:#E7C98A">কাশফুল · কক্সবাজার</div></div></div>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search)
+  const screen = q.get('screen') || 'home'
+  const el = document.getElementById(screen)
+  el.style.display = screen === 'logo' ? 'grid' : (el.classList.contains('admin') ? 'grid' : 'block')
+
+  // admin chrome
+  for (const s of document.querySelectorAll('.screen.admin')) {
+    const side = document.getElementById('sidebar').content.cloneNode(true)
+    side.querySelector(`[data-k="${s.dataset.nav}"]`).classList.add('on')
+    s.prepend(side)
+    s.querySelector('.main').prepend(document.getElementById('topbar').content.cloneNode(true))
+  }
+
+  // revenue chart (thousand ৳): rooms + restaurant, last 14 days
+  const rooms = [268, 341, 389, 372, 281, 259, 263, 284, 352, 401, 378, 296, 287, 332]
+  const food = [96, 128, 161, 149, 104, 92, 98, 101, 137, 172, 158, 109, 103, 130]
+  const days = ['18 Nov', '', '20', '', '22', '', '24', '', '26', '', '28', '', '30', '1 Dec']
+  const H = 190, max = 450, X = (i) => 56 + i * 60.5, Y = (v) => 10 + H - (v / max) * H
+  const path = (d) => d.map((v, i) => { if (!i) return 'M' + X(0) + ' ' + Y(v); const m = (X(i - 1) + X(i)) / 2; return 'C' + m + ' ' + Y(d[i - 1]) + ' ' + m + ' ' + Y(v) + ' ' + X(i) + ' ' + Y(v) }).join(' ')
+  let g = '<defs><linearGradient id="rg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4361D8" stop-opacity=".16"/><stop offset="1" stop-color="#4361D8" stop-opacity="0"/></linearGradient></defs>'
+  for (const v of [0, 100, 200, 300, 400]) g += '<line x1="56" x2="850" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#EEF1EF"/><text x="44" y="' + (Y(v) + 4) + '" font-size="11" fill="#8A958F" text-anchor="end">' + (v ? v + 'k' : '0') + '</text>'
+  g += '<path d="' + path(rooms) + ' L' + X(13) + ' ' + Y(0) + ' L' + X(0) + ' ' + Y(0) + 'Z" fill="url(#rg)"/><path d="' + path(rooms) + '" fill="none" stroke="#4361D8" stroke-width="2.2"/><path d="' + path(food) + '" fill="none" stroke="#C8963E" stroke-width="2.2"/>'
+  days.forEach((d, i) => { g += '<text x="' + X(i) + '" y="' + (Y(0) + 22) + '" font-size="11" fill="#8A958F" text-anchor="middle">' + d + '</text>' })
+  for (const [d, c] of [[rooms, '#4361D8'], [food, '#C8963E']]) g += '<circle cx="' + X(13) + '" cy="' + Y(d[13]) + '" r="4" fill="#fff" stroke="' + c + '" stroke-width="2"/>'
+  document.getElementById('rev').innerHTML = g
+
+  // donut
+  const parts = [[38, '#D6246E'], [27, '#2F7D4E'], [22, '#1F3B8A'], [13, '#EC6A1E']]; let off = 25, d = ''
+  for (const [p, c] of parts) { d += `<circle cx="21" cy="21" r="15.9" fill="none" stroke="${c}" stroke-width="5.2" stroke-dasharray="${p - 0.6} ${100 - p + 0.6}" stroke-dashoffset="${off}"/>`; off -= p }
+  document.getElementById('donut').innerHTML = d + '<text x="21" y="20" text-anchor="middle" font-size="6" font-weight="700" fill="#14201B">৳ 27.4L</text><text x="21" y="26" text-anchor="middle" font-size="3.2" fill="#66736D">this week</text>'
+
+  // reservations timeline: 10 days (30 Nov … 9 Dec), today = index 1
+  const dlabels = [['Mon', 30], ['Tue', 1], ['Wed', 2], ['Thu', 3], ['Fri', 4], ['Sat', 5], ['Sun', 6], ['Mon', 7], ['Tue', 8], ['Wed', 9]]
+  const roomsTl = [['101', 'Deluxe Sea View'], ['102', 'Deluxe Sea View'], ['106', 'Deluxe Sea View'], ['204', 'Deluxe Twin'], ['210', 'Deluxe Twin'], ['212', 'Deluxe Twin'],
+                   ['304', 'Premier King'], ['310', 'Premier King'], ['418', 'Family Suite'], ['420', 'Family Suite'], ['507', 'Premier King · Sea'], ['601', 'Kashful Suite']]
+  const grid = document.getElementById('tlgrid'); let gh = '<div class="rh dh" style="align-items:flex-start;background:#FAFBFA">Room</div>'
+  dlabels.forEach(([w, n], i) => gh += `<div class="dh${i === 1 ? ' today' : ''}">${w}<b>${n}</b></div>`)
+  for (const [n, t] of roomsTl) { gh += `<div class="rh">${n}<small>${t}</small></div>` + '<div></div>'.repeat(10) }
+  grid.innerHTML = gh
+  // [row, startDay, nights, guest, info, class]
+  const bks = [
+    [0, -1, 3, 'Shakil Rahman', '2 adults', 'bk-in'], [0, 3, 4, 'Ayesha Siddiqua', '2 adults · 1 child', 'bk-ok'],
+    [1, 0, 1, 'Rubel Hossain', 'checked out', 'bk-out'], [1, 1, 5, 'Mitu & Shuvo', 'honeymoon', 'bk-in'],
+    [2, 1, 3, 'Tahsin Ahmed', 'arrives 9:30 PM', 'bk-pend'], [2, 6, 3, 'Rakib Hasan', '2 adults', 'bk-ok'],
+    [3, -1, 4, 'Team offsite', 'corporate · 2 guests', 'bk-in'], [3, 5, 2, 'Tania Akter', '2 adults', 'bk-ok'],
+    [4, 0, 1, 'M. Hasan', 'out', 'bk-out'], [4, 2, 3, 'Sabbir Ahmed', '1 adult', 'bk-ok'],
+    [5, 1, 2, 'Kamrul Islam', '2 adults', 'bk-in'], [5, 4, 5, 'Nusrat Jahan', 'advance due', 'bk-pend'],
+    [6, -2, 4, 'Arif Chowdhury', 'room service', 'bk-in'], [6, 4, 3, 'Fahim Murshed', '2 adults', 'bk-ok'],
+    [7, 2, 4, 'Lamia Rahman', '2 adults', 'bk-ok'], [7, 7, 3, 'Hasan family', '3 guests', 'bk-pend'],
+    [8, 1, 2, 'Farzana Haque', 'family', 'bk-in'], [8, 4, 4, 'Zubair Alam', '4 guests', 'bk-ok'],
+    [9, 0, 3, 'Rafiq family', '5 guests', 'bk-in'], [9, 5, 3, 'Sumaiya Khan', '3 guests', 'bk-ok'],
+    [10, 1, 4, 'Nabila & Imran Karim', 'Gold guest', 'bk-in'], [10, 6, 4, 'Jannatul Ferdous', '2 adults', 'bk-pend'],
+    [11, 2, 3, 'Anwar Hossain', 'anniversary', 'bk-ok'], [11, 6, 4, 'Delegation · 2 guests', 'corporate', 'bk-ok'],
+  ]
+  const W = (1600 - 248 - 64 - 210) / 10
+  document.getElementById('tlbars').innerHTML = bks.map(([r, s, n, g2, info, c]) => {
+    const start = Math.max(s, 0), end = Math.min(s + n, 10)
+    const left = start * W + (s >= 0 ? W * 0.5 : 0) + 3, width = (end - start) * W - (s >= 0 ? 0 : -W * 0.5) - 6
+    return `<div class="bk ${c}" style="top:${r * 50 + 7}px;left:${left}px;width:${Math.min(width, 10 * W - left - 3)}px">${g2}<small>${info}</small></div>`
+  }).join('')
+  document.getElementById('tlbars').insertAdjacentHTML('afterbegin', `<div class="now" style="left:${1 * W + W * 0.42}px;top:0;height:${12 * 50}px;z-index:0"></div>`)
+
+  // customers table
+  const cust = [
+    ['Nabila Karim', '1712', 7, 23, '1,86,400', 'Today', 'gold', '#6D28D9'], ['Farzana Haque', '1711', 4, 11, '96,250', 'Today', 'gold', '#1F3B8A'],
+    ['Tahsin Ahmed', '1819', 2, 5, '41,800', 'Arriving today', 'silver', '#B85C38'], ['Shakil Rahman', '1915', 3, 9, '58,900', 'In-house', 'silver', '#0F766E'],
+    ['Ayesha Siddiqua', '1556', 1, 2, '18,450', '12 Nov 2026', 'new', '#BE185D'], ['Mahmud Hasan', '1678', 5, 14, '1,12,700', 'Today', 'gold', '#4338CA'],
+    ['Lamia Rahman', '1789', 2, 6, '35,620', '28 Sep 2026', 'silver', '#A16207'], ['Rakib Hasan', '1342', 1, 3, '12,980', '30 Aug 2026', 'new', '#0E7490'],
+    ['Sumaiya Khan', '1633', 3, 8, '47,300', '19 Oct 2026', 'silver', '#9333EA'], ['Arif Chowdhury', '1866', 6, 17, '1,24,150', 'In-house', 'gold', '#15803D'],
+    ['Jannatul Ferdous', '1977', 1, 1, '9,200', '2 Nov 2026', 'new', '#C2410C'], ['Kamrul Islam', '1521', 2, 4, '27,640', 'In-house', 'silver', '#1D4ED8'],
+    ['Nusrat Jahan', '1405', 1, 2, '11,350', '24 Oct 2026', 'new', '#BE123C'],
+  ]
+  const tierCls = { gold: ['t-gold', 'GOLD'], silver: ['t-silver', 'SILVER'], new: ['t-new', 'NEW'] }
+  document.getElementById('custrows').innerHTML = cust.map(([n, ph, st, or, sp, lv, t, c], i) => {
+    const ini = n.split(' ').map((w) => w[0]).join('').slice(0, 2)
+    return `<tr style="${i === 0 ? 'background:#F5F7FE' : ''}"><td><span style="display:flex;align-items:center;gap:10px"><span class="av" style="background:${c};width:32px;height:32px;font-size:12px">${ini}</span><b>${n}</b></span></td><td class="num">0${ph} •••${String(100 + i * 37).slice(-3)}</td><td class="num">${st}</td><td class="num">${or}</td><td class="num"><b>৳ ${sp}</b></td><td>${lv}</td><td><span class="tier ${tierCls[t][0]}">${tierCls[t][1]}</span></td></tr>`
+  }).join('')
+</script>
+</body>
+</html>

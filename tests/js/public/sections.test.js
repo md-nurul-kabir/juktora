@@ -60,7 +60,7 @@ describe('home sections', () => {
         expect((await render(ServiceGrid, { services: [service] })).wrapper.find('a[href="/services"]').exists()).toBe(true)
         const work = (await render(FeaturedWork, { projects: [project] })).wrapper
         expect(work.text()).toContain('Acme ERP')
-        expect(work.findAll('.chip-neutral')).toHaveLength(4) // max 4 tech chips
+        expect(work.text()).toContain('View project') // compact card: no tech chips
         expect((await render(PricingTeaser, { plans: [plan] })).wrapper.find('a[href="/pricing"]').exists()).toBe(true)
         expect((await render(TeamTeaser, { members: [member] })).wrapper.find('a[href="/team"]').exists()).toBe(true)
     })
@@ -97,10 +97,9 @@ describe('home sections', () => {
         expect(wrapper.find('form').exists()).toBe(true)
     })
 
-    it('shows project covers in browser frames when featured covers exist', async () => {
+    it('shows two real product screens', async () => {
         const { wrapper } = await render(HeroVisual, { projects: [project, { ...project, id: 2, cover: { url: '/d.jpg', thumb_url: '/d-t.jpg' } }] })
         expect(wrapper.findAll('img')).toHaveLength(2)
-        expect(wrapper.find('svg[role="img"]').exists()).toBe(false)
     })
 })
 

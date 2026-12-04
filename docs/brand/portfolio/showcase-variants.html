@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Portfolio cover variants</title>
+<style>
+/* 1600 × 1000. ?style=laptop|tilt|fan|stack|monitor&a=&b=&c= (screenshot urls) */
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1600px;height:1000px;overflow:hidden}body{position:relative}
+.s{position:absolute;overflow:hidden;background:#fff;border-radius:12px;box-shadow:0 34px 70px -22px rgba(0,0,0,.55)}.s img,.scr img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+/* laptop on deep blue */
+.laptop{background:linear-gradient(135deg,#0B2A6B,#1D5FD1 75%,#4C8DF0)}
+.laptop .dev{position:absolute;left:170px;top:90px;width:1260px}.laptop .scr{background:#0B0F19;padding:20px 20px 26px;border-radius:26px 26px 0 0;box-shadow:0 60px 90px -30px rgba(0,0,0,.55)}.laptop .scr img{border-radius:6px}
+.laptop .base{height:30px;margin:0 -90px;border-radius:4px 4px 26px 26px;background:linear-gradient(#E3E8EE,#9AA5B2)}.laptop .base i{display:block;width:220px;height:12px;margin:0 auto;background:#8391A0;border-radius:0 0 12px 12px}
+/* angled screens on forest green */
+.tilt{background:radial-gradient(900px 700px at 75% 25%,#13805A,#064B34 60%,#03301F)}
+.tilt .w{position:absolute;inset:0;transform:translateX(-70px) perspective(2200px) rotateX(16deg) rotateY(-20deg) rotateZ(5deg);transform-origin:50% 50%}.tilt .a{left:110px;top:60px;width:1040px}.tilt .b{left:780px;top:430px;width:760px}
+/* three screens fanned on warm sand */
+.fan{background:linear-gradient(160deg,#F3DCC0,#DE9A62 60%,#B9683A)}
+.fan .b{left:-150px;top:250px;width:800px;filter:brightness(.93)}.fan .c{right:-150px;top:250px;width:800px;filter:brightness(.93)}.fan .a{left:300px;top:130px;width:1000px;border-radius:16px;border:8px solid #fff}
+/* overlapping cards on dark indigo */
+.stack{background:radial-gradient(800px 600px at 25% 30%,#4B3FB5,#231C63 55%,#120E38)}
+.stack .a{left:90px;top:200px;width:900px}.stack .b{right:80px;top:80px;width:660px}.stack .c{right:140px;bottom:70px;width:660px}
+/* two screens on slate grey */
+.slate{background:radial-gradient(1000px 700px at 80% 10%,#93A0B8,#5A6780 55%,#2E384B)}
+.slate .a{right:80px;top:80px;width:1130px}.slate .b{left:80px;bottom:80px;width:660px;border:6px solid #fff}
+/* desktop monitor on coral */
+.monitor{background:linear-gradient(145deg,#FFD9CC,#FF9E86 60%,#F2745F)}
+.monitor .dev{position:absolute;left:330px;top:60px;width:1080px}.monitor .scr{background:#17181C;padding:18px;border-radius:22px;box-shadow:0 50px 80px -26px rgba(80,20,10,.55)}.monitor .scr img{border-radius:6px}
+.monitor .neck{width:190px;height:112px;margin:0 auto;background:linear-gradient(#B9BEC6,#E4E7EB);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}.monitor .foot{width:430px;height:18px;margin:0 auto;border-radius:10px;background:#D9DDE2}
+.monitor .b{left:90px;bottom:110px;width:560px;border:6px solid #fff}
+</style></head><body><script>
+const q=new URLSearchParams(location.search),st=q.get('style'),im=k=>`<img src="${q.get(k)}">`,s=k=>`<div class="s ${k}">${im(k)}</div>`
+document.body.className=st
+document.body.innerHTML={laptop:()=>`<div class="dev"><div class="scr">${im('a')}</div><div class="base"><i></i></div></div>`,tilt:()=>`<div class="w">${s('a')}${s('b')}</div>`,fan:()=>s('b')+s('c')+s('a'),slate:()=>s('a')+s('b'),stack:()=>s('b')+s('c')+s('a'),monitor:()=>`<div class="dev"><div class="scr">${im('a')}</div><div class="neck"></div><div class="foot"></div></div>${s('b')}`}[st]()
+</script></body></html>

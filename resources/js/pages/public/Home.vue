@@ -7,6 +7,7 @@ import Hero from '../../components/home/Hero.vue'
 import ClientsStrip from '../../components/home/ClientsStrip.vue'
 import ServiceGrid from '../../components/home/ServiceGrid.vue'
 import FeaturedWork from '../../components/home/FeaturedWork.vue'
+import SectorShowcase from '../../components/home/SectorShowcase.vue'
 import IndustriesGrid from '../../components/home/IndustriesGrid.vue'
 import ProcessSteps from '../../components/home/ProcessSteps.vue'
 import PricingTeaser from '../../components/home/PricingTeaser.vue'
@@ -30,12 +31,13 @@ useSeo({ description: computed(() => home.value.hero?.lead) })
     <template v-else>
         <Hero :hero="home.hero || {}" :projects="home.featured_projects || []" />
         <ClientsStrip :clients="home.clients || []" />
+        <SectorShowcase :sectors="home.sectors || []" />
         <ServiceGrid :services="home.featured_services || []" />
         <FeaturedWork :projects="home.featured_projects || []" />
-        <IndustriesGrid :industries="home.industries || []" />
+        <IndustriesGrid v-if="!home.sectors?.length" :industries="home.industries || []" />
         <ProcessSteps :steps="home.process_steps || []" />
         <PricingTeaser :plans="home.pricing_teaser || []" />
-        <TeamTeaser :members="home.team_teaser || []" />
+        <TeamTeaser :alt="false" :members="home.team_teaser || []" />
         <BriefSection :title="t('home.brief_title')" :lead="t('home.brief_lead')" />
         <FaqSection :faqs="home.faqs || []" />
         <CtaBand />

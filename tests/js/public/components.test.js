@@ -256,7 +256,7 @@ describe('Footer, hero and pricing card', () => {
         expect(wrapper.find('h1 .text-brand-text').text()).toBe('Progress')
         expect(wrapper.find('h1').text()).toBe('Built on Logic. Driven by Progress.')
         expect(wrapper.findAll('ul li')).toHaveLength(4)
-        expect(wrapper.find('svg[role="img"]').exists()).toBe(true) // wireframe without featured covers
+        expect(wrapper.findAll('img')).toHaveLength(2) // two product screens
     })
 
     it('renders a highlighted plan with quote and WhatsApp actions', async () => {

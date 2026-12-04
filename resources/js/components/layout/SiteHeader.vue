@@ -53,7 +53,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
                     :key="link.label"
                     :to="link.to"
                     class="inline-flex h-10 items-center rounded-xl px-3 text-[15px] font-medium transition-colors duration-150"
-                    :class="link.names.includes(route.name) ? 'bg-brand-50 text-brand-text' : 'text-ink-700 hover:text-ink-900'"
+                    :class="link.names.includes(route.name) ? 'bg-brand-200/60 font-semibold text-brand-text' : 'text-ink-700 hover:text-ink-900'"
                     :aria-current="link.names.includes(route.name) ? 'page' : undefined"
                 >
                     {{ link.label }}

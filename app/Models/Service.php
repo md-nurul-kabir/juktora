@@ -12,9 +12,9 @@ class Service extends Model
 {
     use HasFactory, Sortable, Translatable;
 
-    protected $fillable = ['title', 'slug', 'short_description', 'description', 'icon', 'features', 'is_featured', 'is_active', 'sort_order'];
+    protected $fillable = ['title', 'slug', 'short_description', 'description', 'icon', 'features', 'is_featured', 'is_active', 'sort_order', 'type', 'audience', 'own_offer', 'rent_offer', 'subdomain'];
 
-    public array $translatable = ['title', 'short_description', 'description', 'features'];
+    public array $translatable = ['title', 'short_description', 'description', 'features', 'audience', 'own_offer', 'rent_offer'];
 
     protected function casts(): array
     {

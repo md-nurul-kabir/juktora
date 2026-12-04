@@ -76,7 +76,7 @@ defineExpose({ open, close })
             ref="trigger"
             type="button"
             class="inline-flex h-10 items-center gap-1 rounded-xl px-3 text-[15px] font-medium transition-colors duration-150"
-            :class="open || props.active ? 'bg-brand-50 text-brand-text' : 'text-ink-700 hover:text-ink-900'"
+            :class="open || props.active ? 'bg-brand-200/60 font-semibold text-brand-text' : 'text-ink-700 hover:text-ink-900'"
             :aria-expanded="open ? 'true' : 'false'"
             aria-controls="services-menu"
             aria-haspopup="true"

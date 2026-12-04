@@ -21,7 +21,7 @@ it('wraps every paginated admin list in data.data + data.meta', function (string
 
 it('paginates the public project list', function () {
     $this->getJson('/api/v1/projects')->assertOk()->assertJsonStructure(['message', 'data' => ['data', 'meta' => ['current_page', 'last_page', 'per_page', 'total']]])
-        ->assertJsonPath('data.meta.per_page', 9);
+        ->assertJsonPath('data.meta.per_page', 12);
 });
 
 it('paginates the public posts list when Insights is enabled', function () {
@@ -36,7 +36,7 @@ it('returns 422 with errors keyed by field', function () {
 
 it('returns a stable key set for public resources', function () {
     $service = $this->getJson('/api/v1/services')->json('data.0');
-    expect(array_keys($service))->toEqual(['id', 'title', 'slug', 'short_description', 'description', 'icon', 'features', 'is_featured']);
+    expect(array_keys($service))->toEqual(['id', 'title', 'slug', 'short_description', 'description', 'icon', 'features', 'type', 'audience', 'own_offer', 'rent_offer', 'subdomain', 'is_featured']);
 
     $project = $this->getJson('/api/v1/projects')->json('data.data.0');
     expect(array_keys($project))->toEqual(['id', 'title', 'slug', 'category', 'client_name', 'summary', 'description', 'link_url', 'tech_stack', 'year', 'cover', 'images', 'services', 'is_featured']);

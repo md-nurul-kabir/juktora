@@ -7,6 +7,7 @@ import { useApi } from '../../composables/useApi'
 import { useSeo } from '../../composables/useSeo'
 import { useSiteStore } from '../../stores/site'
 import { iconFor } from '../../lib/icons'
+import SectorOffers from '../../components/home/SectorOffers.vue'
 import Breadcrumbs from '../../components/ui/Breadcrumbs.vue'
 import AppButton from '../../components/ui/AppButton.vue'
 import ProjectCard from '../../components/cards/ProjectCard.vue'
@@ -42,6 +43,7 @@ const others = computed(() => site.navServices.filter((s) => s.slug !== route.pa
             <div class="container-site grid gap-12 lg:grid-cols-[1.6fr_1fr]">
                 <div>
                     <div v-if="service.description" class="rich" v-html="service.description" />
+                    <SectorOffers v-if="service.type === 'sector'" class="mt-8" :sector="service" />
                     <div v-if="service.features.length" class="mt-10">
                         <h2 class="h3">{{ t('services.features') }}</h2>
                         <ul class="mt-5 grid gap-3 sm:grid-cols-2">

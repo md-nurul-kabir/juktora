@@ -31,6 +31,11 @@ class ServiceRequest extends AdminRequest
             'is_featured' => ['boolean'],
             'is_active' => ['boolean'],
             'sort_order' => ['integer', 'min:0'],
+            'type' => [Rule::in(['service', 'sector'])],
+            ...Localized::text('audience', max: 200),
+            ...Localized::text('own_offer', max: 400),
+            ...Localized::text('rent_offer', max: 400),
+            'subdomain' => ['nullable', 'string', 'max:40', 'alpha_dash:ascii'],
         ];
     }
 
@@ -46,6 +51,11 @@ class ServiceRequest extends AdminRequest
             'is_featured' => fn () => $this->boolean('is_featured'),
             'is_active' => fn () => $this->has('is_active') ? $this->boolean('is_active') : true,
             'sort_order' => fn () => (int) $this->input('sort_order', 0),
+            'type' => fn () => $this->input('type') ?: 'service',
+            'audience' => fn () => $this->text('audience'),
+            'own_offer' => fn () => $this->text('own_offer'),
+            'rent_offer' => fn () => $this->text('rent_offer'),
+            'subdomain' => fn () => $this->nullableString('subdomain'),
         ];
     }
 }

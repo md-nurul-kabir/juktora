@@ -2,7 +2,7 @@
 import CrudPage from '../../../components/admin/CrudPage.vue'
 import Avatar from '../../../components/ui/Avatar.vue'
 
-const linkTypes = ['website', 'linkedin', 'github', 'x', 'facebook', 'email'].map((value) => ({ value, label: { website: 'Website', linkedin: 'LinkedIn', github: 'GitHub', x: 'X', facebook: 'Facebook', email: 'Email' }[value] }))
+const linkTypes = ['website', 'linkedin', 'github', 'x', 'facebook', 'email', 'fiverr'].map((value) => ({ value, label: { website: 'Website', linkedin: 'LinkedIn', github: 'GitHub', x: 'X', facebook: 'Facebook', email: 'Email', fiverr: 'Fiverr' }[value] }))
 const fields = [
     { key: 'name', type: 'ltext', label: 'Name', required: true, maxlength: 100 },
     { key: 'position', type: 'ltext', label: 'Position', required: true, maxlength: 100, help: 'e.g. CEO, Software Engineer, Frontend, Backend, QA.' },

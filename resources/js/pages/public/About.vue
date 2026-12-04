@@ -24,13 +24,16 @@ useSeo({ title, description: computed(() => page.value?.meta_description || page
     <PageHero :eyebrow="t('about.eyebrow')" :title="title" :lead="page?.subtitle || ''" />
 
     <section class="section">
-        <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-            <div>
-                <p class="eyebrow mb-3">{{ t('about.story') }}</p>
-                <img v-if="page?.hero_image" :src="page.hero_image" :alt="title" class="mt-6 aspect-[4/3] w-full rounded-2xl border border-line object-cover" loading="lazy" />
+        <!-- split panel: the image fills the left half top to bottom, the story sits on a matching light panel -->
+        <div class="container-site grid gap-4 lg:grid-cols-2 lg:gap-5">
+            <div v-if="page?.hero_image" class="overflow-hidden rounded-3xl border border-line bg-surface-alt">
+                <img :src="page.hero_image" :alt="title" width="1600" height="1200" class="h-full min-h-[280px] w-full object-cover" loading="lazy" />
             </div>
-            <div v-if="loading" class="space-y-3"><Skeleton class="h-5 w-full" /><Skeleton class="h-5 w-11/12" /><Skeleton class="h-5 w-4/5" /></div>
-            <div v-else-if="page?.body" class="rich text-[1.0625rem]" v-html="page.body" />
+            <div class="flex flex-col justify-center rounded-3xl border border-line bg-surface-alt p-8 sm:p-10 lg:p-14" :class="page?.hero_image ? '' : 'lg:col-span-2'">
+                <p class="eyebrow mb-4">{{ t('about.story') }}</p>
+                <div v-if="loading" class="space-y-3"><Skeleton class="h-5 w-full" /><Skeleton class="h-5 w-11/12" /><Skeleton class="h-5 w-4/5" /></div>
+                <div v-else-if="page?.body" class="rich max-w-none text-[1.0625rem] [&>p:first-child]:mt-0 [&>p:last-child]:mb-0" v-html="page.body" />
+            </div>
         </div>
     </section>
 
@@ -47,7 +50,7 @@ useSeo({ title, description: computed(() => page.value?.meta_description || page
         <div class="container-site">
             <SectionHeader :eyebrow="t('about.values_eyebrow')" :title="t('about.values_title')" />
             <div class="mt-12 grid gap-5 md:grid-cols-3">
-                <article v-for="(value, i) in values" :key="i" v-reveal class="card card-pad">
+                <article v-for="(value, i) in values" :key="i" v-reveal class="rounded-2xl border border-line bg-surface/60 p-6 sm:p-7">
                     <span class="icon-tile"><component :is="iconFor(value.icon)" class="h-5 w-5" :stroke-width="1.75" aria-hidden="true" /></span>
                     <h3 class="h3 mt-5">{{ value.title }}</h3>
                     <p class="mt-2 text-[15px] text-ink-500">{{ value.text }}</p>
