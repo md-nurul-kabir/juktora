@@ -25,11 +25,13 @@ php artisan serve                        # http://localhost:8000
 
 Demo accounts (local/testing only, password `password`): `admin@juktora.com` (everything) and `editor@juktora.com` (content + inquiries, no Settings/Appearance/Users).
 
-## Production checklist (juktora.com)
+## Production checklist (juktora.tech)
 
-1. **Back up the database and `storage/app/public` before migrating an existing installation.** The conversion migration drops the old garment/buying-house tables (products, product categories, carousel slides, banners, home sections, post categories, post↔client links) and their uploaded files, copies `contact_messages` into `inquiries`, and wraps existing text into `{"en": …}` JSON. It is not reversible.
-2. `.env`: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://juktora.com`, MySQL credentials, `SANCTUM_STATEFUL_DOMAINS=juktora.com,www.juktora.com`, `SESSION_DOMAIN=.juktora.com`, mail settings (below), and once: `ADMIN_EMAIL` / `ADMIN_PASSWORD` (≥ 12 characters).
-3. Deploy:
+1. **Domain and HTTPS.** Point `juktora.tech` and `www.juktora.tech` at the server (A records, or the host's nameservers) and turn on an SSL certificate for both. Before you share the link anywhere, check that https://juktora.tech opens on mobile data.
+2. **Back up the database and `storage/app/public` before migrating an existing installation.** The conversion migration drops the old garment/buying-house tables (products, product categories, carousel slides, banners, home sections, post categories, post↔client links) and their uploaded files, copies `contact_messages` into `inquiries`, and wraps existing text into `{"en": …}` JSON. It is not reversible.
+3. `.env` on the server: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://juktora.tech`, MySQL credentials, `SANCTUM_STATEFUL_DOMAINS=juktora.tech,www.juktora.tech`, `SESSION_DOMAIN=.juktora.tech`, mail settings (below), and once: `ADMIN_EMAIL` / `ADMIN_PASSWORD` (≥ 12 characters).
+4. **Upload without local files.** The document root must be `public/`. Never put `.env`, `prod.env` or `site.zip` in a folder the web can reach, and leave out `public/*.zip`, `bd_knitwears` and `database/*.sqlite`: anything inside `public/` can be downloaded by anyone.
+5. Deploy:
    ```bash
    composer install --no-dev --optimize-autoloader
    npm ci && npm run build
@@ -39,7 +41,35 @@ Demo accounts (local/testing only, password `password`): `admin@juktora.com` (ev
    php artisan optimize
    php artisan site:doctor
    ```
-4. Remove `ADMIN_PASSWORD` from `.env` after the first admin exists, sign in at `/admin`, review Settings → Contact/Email/SEO and upload the logo.
+6. Remove `ADMIN_PASSWORD` from `.env` after the first admin exists, sign in at `/admin`, review Settings → Contact/Email/SEO and upload the logo.
+
+`site:doctor` fails in production if `APP_URL` is not https, debug is on, or the sign-in (`SANCTUM_STATEFUL_DOMAINS`) or cookie (`SESSION_DOMAIN`) domain does not match `APP_URL`. A mismatch there does not show an error page: admin sign-in just stops working.
+
+## Moving to juktora.com later
+
+Everything that shows the domain follows `APP_URL`: page links, the sitemap, SEO tags, emails, image URLs and example addresses such as yourhotel.juktora.tech. Moving is a settings change, not a code change.
+
+1. Register `juktora.com`, point it and `www.juktora.com` at the same server, and add an SSL certificate for both.
+2. In `.env`: `APP_URL=https://juktora.com`, `SANCTUM_STATEFUL_DOMAINS=juktora.com,www.juktora.com`, `SESSION_DOMAIN=.juktora.com`, and a sender on the new domain (`MAIL_FROM_ADDRESS="hello@juktora.com"`, with SPF and DKIM records for juktora.com).
+3. Run `php artisan optimize:clear && php artisan optimize`, then `php artisan site:doctor`.
+4. Keep `juktora.tech` and redirect it permanently (301) to the same page on juktora.com, so old links, posts and search results keep working.
+
+   nginx (a separate server block for the old domain):
+   ```nginx
+   server {
+       listen 443 ssl;
+       server_name juktora.tech www.juktora.tech;
+       # ssl_certificate / ssl_certificate_key for juktora.tech
+       return 301 https://juktora.com$request_uri;
+   }
+   ```
+   Apache or cPanel (`public/.htaccess`, directly after `RewriteEngine On`):
+   ```apache
+   RewriteCond %{HTTP_HOST} ^(www\.)?juktora\.tech$ [NC]
+   RewriteRule ^ https://juktora.com%{REQUEST_URI} [R=301,L]
+   ```
+5. In Google Search Console, add juktora.com and use **Change of address** from juktora.tech. Update the address on the Facebook and LinkedIn pages, email signatures and printed material.
+6. Admins sign in again once; their old sign-in belonged to juktora.tech.
 
 ## Mail
 
@@ -51,11 +81,11 @@ MAIL_HOST=smtp.gmail.com        # or your mail host
 MAIL_PORT=587
 MAIL_USERNAME=…
 MAIL_PASSWORD=…                 # Gmail requires an App Password (Google account → Security → App passwords)
-MAIL_FROM_ADDRESS="hello@juktora.com"
+MAIL_FROM_ADDRESS="hello@juktora.tech"
 MAIL_FROM_NAME="Juktora Technologies"
 ```
 
-For better deliverability use a domain mailbox (e.g. `hello@juktora.com`) and publish SPF and DKIM DNS records for juktora.com. During development `MAIL_MAILER=log` writes emails to `storage/logs/laravel.log` (or `storage/logs/mail.log` with `MAIL_LOG_CHANNEL=mail`).
+For better deliverability use a domain mailbox (e.g. `hello@juktora.tech`) and publish SPF and DKIM DNS records for juktora.tech. With Gmail SMTP, send from the Gmail address itself: Gmail replaces a From address it cannot verify. During development `MAIL_MAILER=log` writes emails to `storage/logs/laravel.log` (or `storage/logs/mail.log` with `MAIL_LOG_CHANNEL=mail`).
 
 ## Queue
 

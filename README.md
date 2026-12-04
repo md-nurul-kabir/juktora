@@ -1,6 +1,6 @@
 # Juktora Technologies — company & portfolio website
 
-**Built on Logic. Driven by Progress** · [juktora.com](https://juktora.com)
+**Built on Logic. Driven by Progress** · [juktora.tech](https://juktora.tech)
 
 Bilingual (English / বাংলা) company website with an admin panel: services, portfolio ("Our Work") with image galleries, team, pricing, CMS pages, FAQs, inquiries with automatic emails, and a themeable design system.
 

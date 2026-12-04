@@ -55,11 +55,22 @@ class SiteDoctor extends Command
 
         $url = (string) config('app.url');
         $scheme = parse_url($url, PHP_URL_SCHEME);
-        $host = parse_url($url, PHP_URL_HOST);
-        $check(in_array($scheme, ['http', 'https'], true) && $host, "APP_URL = $url", 'Set APP_URL to the public URL, e.g. https://juktora.com');
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        $example = 'https://'.config('site.domain');
+        $check(in_array($scheme, ['http', 'https'], true) && $host, "APP_URL = $url", "Set APP_URL to the public URL, e.g. $example");
         if (app()->environment('production')) {
-            $check($scheme === 'https', 'APP_URL uses https in production', 'Use https://juktora.com');
+            $check($scheme === 'https', 'APP_URL uses https in production', "Use $example");
             $check(! config('app.debug'), 'APP_DEBUG is false in production', 'Set APP_DEBUG=false');
+            // Admin sign-in fails quietly when these do not match the site address, e.g. after moving domains.
+            $apex = (string) preg_replace('/^www\./', '', $host);
+            $stateful = array_map(fn ($d) => strtolower(trim((string) $d)), (array) config('sanctum.stateful'));
+            $check(in_array($host, $stateful, true), "SANCTUM_STATEFUL_DOMAINS includes $host (admin sign-in)", "Set SANCTUM_STATEFUL_DOMAINS=$apex,www.$apex");
+            $cookie = ltrim(strtolower((string) config('session.domain')), '.');
+            $check(
+                $cookie === '' || str_ends_with('.'.$host, '.'.$cookie),
+                $cookie === '' ? 'SESSION_DOMAIN is empty (cookies use the site address)' : "SESSION_DOMAIN .$cookie matches $host",
+                "Set SESSION_DOMAIN=.$apex, or leave it empty"
+            );
         }
         $check(rtrim((string) config('filesystems.disks.public.url'), '/') === rtrim($url, '/').'/storage', 'Public disk URL matches APP_URL/storage');
 

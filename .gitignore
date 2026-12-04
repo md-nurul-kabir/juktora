@@ -38,3 +38,4 @@ prod.env
 /tests/fixtures/images/*
 !/tests/fixtures/images/make.php
 /database/e2e.sqlite
+/bd_knitwears

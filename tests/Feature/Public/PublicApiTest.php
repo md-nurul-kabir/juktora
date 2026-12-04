@@ -14,8 +14,10 @@ use Database\Seeders\SitePageSeeder;
 it('returns the layout payload', function () {
     Service::factory()->count(8)->create();
     SiteSettings::put('linkedin_url', 'https://linkedin.com/company/juktora');
+    config(['site.domain' => 'juktora.tech']);
     $this->getJson('/api/v1/layout')->assertOk()
-        ->assertJsonStructure(['data' => ['locale', 'locales', 'settings', 'theme', 'nav_services', 'footer' => ['services'], 'social', 'features' => ['insights', 'whatsapp_button'], 'whatsapp_url', 'phone_href']])
+        ->assertJsonPath('data.domain', 'juktora.tech')
+        ->assertJsonStructure(['data' => ['locale', 'domain', 'locales', 'settings', 'theme', 'nav_services', 'footer' => ['services'], 'social', 'features' => ['insights', 'whatsapp_button'], 'whatsapp_url', 'phone_href']])
         ->assertJsonCount(8, 'data.nav_services')->assertJsonCount(6, 'data.footer.services')
         ->assertJsonPath('data.whatsapp_url', 'https://wa.me/8801933190565')
         ->assertJsonPath('data.phone_href', 'tel:+8801408512395')

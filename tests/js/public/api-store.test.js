@@ -22,9 +22,10 @@ describe('site store', () => {
 
     it('loads the layout payload and applies the theme to :root', async () => {
         const theme = { ...paletteFromHex('#7C3AED'), mode: 'preset', preset: 'violet' }
-        vi.spyOn(api, 'get').mockResolvedValue({ data: { data: { settings: { site_name: 'Juktora Technologies' }, theme, nav_services: [{ id: 1, title: 'ERP', slug: 'erp' }], footer: { services: [] }, social: [], features: { insights: false, whatsapp_button: true }, whatsapp_url: 'https://wa.me/8801933190565', phone_href: 'tel:+8801408512395' } } })
+        vi.spyOn(api, 'get').mockResolvedValue({ data: { data: { domain: 'juktora.tech', settings: { site_name: 'Juktora Technologies' }, theme, nav_services: [{ id: 1, title: 'ERP', slug: 'erp' }], footer: { services: [] }, social: [], features: { insights: false, whatsapp_button: true }, whatsapp_url: 'https://wa.me/8801933190565', phone_href: 'tel:+8801408512395' } } })
         const site = useSiteStore()
         await site.fetchLayout('en')
+        expect(site.domain).toBe('juktora.tech')
         expect(site.navServices).toHaveLength(1)
         expect(site.whatsappUrl).toBe('https://wa.me/8801933190565')
         expect(document.documentElement.style.getPropertyValue('--brand-600')).toBe('124 58 237')

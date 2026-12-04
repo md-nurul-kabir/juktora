@@ -26,6 +26,7 @@ class BuildLayoutPayload
 
         return [
             'locale' => $locale,
+            'domain' => config('site.domain'),
             'locales' => collect(config('site.locales'))->map(fn ($name, $code) => ['code' => $code, 'name' => $name])->values()->all(),
             'settings' => $settings,
             'theme' => $theme,

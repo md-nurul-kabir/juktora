@@ -6,6 +6,7 @@ import { applyTheme, paletteFromHex } from '../lib/theme'
 export const useSiteStore = defineStore('site', {
     state: () => ({
         locale: null,
+        domain: '',
         settings: {},
         theme: null,
         navServices: [],
@@ -31,6 +32,7 @@ export const useSiteStore = defineStore('site', {
             }
         },
         applyPayload(payload) {
+            this.domain = payload.domain || this.domain
             this.settings = payload.settings || {}
             this.navServices = payload.nav_services || []
             this.footer = payload.footer || { services: [] }

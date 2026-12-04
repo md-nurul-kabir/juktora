@@ -34,6 +34,7 @@ import BrandMark from '../../../resources/js/components/ui/BrandMark.vue'
 import WhatsAppFab from '../../../resources/js/components/layout/WhatsAppFab.vue'
 import BackToTop from '../../../resources/js/components/layout/BackToTop.vue'
 import PublicLayout from '../../../resources/js/layouts/PublicLayout.vue'
+import SectorOffers from '../../../resources/js/components/home/SectorOffers.vue'
 
 const service = { id: 1, title: 'ERP Systems', slug: 'erp-systems', short_description: 'Connected ERP', icon: 'Boxes', features: ['Accounts', 'Inventory', 'HR', 'Payroll', 'Extra'] }
 const project = { id: 1, title: 'Acme ERP', slug: 'acme-erp', summary: 'ERP rollout', category: { id: 1, name: 'ERP', slug: 'erp' }, tech_stack: ['Laravel', 'Vue', 'MySQL', 'Redis', 'Docker'], cover: { url: '/c.jpg', thumb_url: '/c-t.jpg' } }
@@ -156,6 +157,17 @@ describe('ui primitives', () => {
         useSiteStore(pinia).settings = { site_logo: '/logo.png', site_logo_dark: '/logo-dark.png' }
         await nextTick()
         expect(wrapper.find('img').attributes('src')).toBe('/logo-dark.png')
+    })
+
+    it('sector offers show the example address on the site domain', async () => {
+        const { wrapper, pinia } = await render(SectorOffers, { sector: { own_offer: 'Own it', rent_offer: 'Rent it', subdomain: 'yourhotel' } })
+        expect(wrapper.text()).not.toContain('yourhotel.') // no domain until the layout has loaded
+        useSiteStore(pinia).domain = 'juktora.tech'
+        await nextTick()
+        expect(wrapper.text()).toContain('yourhotel.juktora.tech')
+        useSiteStore(pinia).domain = 'juktora.com'
+        await nextTick()
+        expect(wrapper.text()).toContain('yourhotel.juktora.com')
     })
 
     it('floating buttons never overlap', async () => {

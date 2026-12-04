@@ -1,5 +1,7 @@
 <?php
 
+use App\Support\SiteDomain;
+
 /*
 |--------------------------------------------------------------------------
 | Juktora site registry — single source of truth
@@ -28,6 +30,9 @@ $s = fn (string $key, string $group, string $type, string $label, mixed $default
 return [
     'locales' => ['en' => 'English', 'bn' => 'বাংলা'],
     'default_locale' => 'en',
+
+    // Public domain for example addresses (yourhotel.juktora.tech). Follows APP_URL; SITE_DOMAIN overrides it.
+    'domain' => SiteDomain::resolve(env('APP_URL'), env('SITE_DOMAIN')),
 
     'brand' => [
         'description' => $description,
