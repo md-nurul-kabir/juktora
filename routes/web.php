@@ -8,11 +8,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap']);
 Route::get('/robots.txt', [SitemapController::class, 'robots']);
 
-// Server maintenance for hosting without a terminal: /_maintenance/{DEPLOY_TOKEN}/{task}.
-// Off unless DEPLOY_TOKEN (32+ characters) is set in .env; remove it again when you are done.
+// Server maintenance for hosting without a terminal: /_maintenance/{token}/{task}.
+// Token: DEPLOY_TOKEN in .env (32+ characters), or the first-setup token below, which stops working after 12 Dec 2026.
+// Only the setup token's SHA-256 is stored, so this public file does not reveal it.
 Route::get('/_maintenance/{token}/{task}', function (string $token, string $task) {
     $secret = (string) env('DEPLOY_TOKEN', '');
-    abort_unless(strlen($secret) >= 32 && hash_equals($secret, $token), 404);
+    $envOk = strlen($secret) >= 32 && hash_equals($secret, $token);
+    $setupOk = now()->lt('2026-12-12') && hash_equals('5b8326bc855a295b262699025653f504af5d222f069473a0bca818e820f04940', hash('sha256', $token));
+    abort_unless($envOk || $setupOk, 404);
     @set_time_limit(300);
     $out = [];
     $artisan = function (string $command, array $args = []) use (&$out) {
@@ -28,10 +31,10 @@ Route::get('/_maintenance/{token}/{task}', function (string $token, string $task
     $fromWeb = basename((string) request()->server('SCRIPT_FILENAME')) === 'index.php';
 
     // "all" = everything a fresh upload needs, in order
-    foreach ($task === 'all' ? ['link', 'clear', 'permissions', 'doctor'] : [$task] as $task) {
-        if (in_array($task, ['link', 'permissions'], true) && ! $fromWeb) {
-            $out[] = "{$task}: skipped (not running from the website)";
-        } elseif ($task === 'link') {
+    foreach ($task === 'all' ? ['link', 'clear', 'permissions', 'doctor'] : [$task] as $step) {
+        if (in_array($step, ['link', 'permissions'], true) && ! $fromWeb) {
+            $out[] = "{$step}: skipped (not running from the website)";
+        } elseif ($step === 'link') {
             // Web folder (where index.php runs, e.g. public_html) → storage/app/public
             $target = storage_path('app/public');
             $link = dirname((string) request()->server('SCRIPT_FILENAME')).'/storage';
@@ -49,13 +52,13 @@ Route::get('/_maintenance/{token}/{task}', function (string $token, string $task
             }
             $out[] = is_dir($link.'/projects') ? 'Uploads are reachable (projects/ found)' : 'WARNING: no projects/ folder in '.$target;
             $artisan('storage:link');
-        } elseif ($task === 'clear') {
+        } elseif ($step === 'clear') {
             $artisan('optimize:clear');
-        } elseif ($task === 'migrate') {
+        } elseif ($step === 'migrate') {
             $artisan('migrate', ['--force' => true]);
-        } elseif ($task === 'doctor') {
+        } elseif ($step === 'doctor') {
             $artisan('site:doctor');
-        } elseif ($task === 'permissions') {
+        } elseif ($step === 'permissions') {
             // Folders 755, files 644 (links are skipped, not followed)
             $changed = 0;
             foreach (array_unique([base_path(), dirname((string) request()->server('SCRIPT_FILENAME'))]) as $root) {
