@@ -239,12 +239,12 @@ describe('Footer, hero and pricing card', () => {
         await setLocale('bn')
         const { wrapper, pinia } = await mountWith(SiteFooter, {}, '/bn')
         const site = useSiteStore(pinia)
-        site.settings = { email: 'rana.nurul.kabir66@gmail.com', phone: '+880 1408512395', whatsapp: '01933190565', address: 'Monoara Housing, Pallabi, Dhaka, Bangladesh', footer_copyright: 'যুক্তরা টেকনোলজিস।' }
+        site.settings = { email: 'hello@juktora.tech', phone: '+880 1408512395', whatsapp: '01933190565', address: 'Monoara Housing, Pallabi, Dhaka, Bangladesh', footer_copyright: 'যুক্তরা টেকনোলজিস।' }
         site.whatsappUrl = 'https://wa.me/8801933190565'
         site.phoneHref = 'tel:+8801408512395'
         site.footer = { services: services }
         await nextTick()
-        expect(wrapper.text()).toContain('rana.nurul.kabir66@gmail.com')
+        expect(wrapper.text()).toContain('hello@juktora.tech')
         expect(wrapper.text()).toContain('Monoara Housing')
         expect(wrapper.find('a[href="https://wa.me/8801933190565"]').exists()).toBe(true)
         expect(wrapper.find('a[href="/bn/about"]').exists()).toBe(true)

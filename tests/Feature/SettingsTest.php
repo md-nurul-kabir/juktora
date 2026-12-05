@@ -21,7 +21,7 @@ it('returns only public, localized settings with defaults applied', function () 
         ->and($en['site_tagline'])->toBe('Built on Logic. Driven by Progress')
         ->and($bn['site_tagline'])->toBe('যুক্তিতে গড়া, অগ্রগতিতে চালিত।')
         ->and($en['site_logo'])->toBeNull()
-        ->and($en['email'])->toBe('rana.nurul.kabir66@gmail.com')
+        ->and($en['email'])->toBe('hello@juktora.tech')
         ->and($en['phone'])->toBe('+880 1408512395')
         ->and($en['whatsapp'])->toBe('01933190565')
         ->and($en['address'])->toBe('Monoara Housing, Pallabi, Dhaka, Bangladesh');

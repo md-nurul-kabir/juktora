@@ -24,10 +24,10 @@ it('seeds the brand and contact data exactly', function () {
     expect(SiteSettings::get('site_name'))->toBe('Juktora Technologies')
         ->and(SiteSettings::get('site_tagline', 'en'))->toBe('Built on Logic. Driven by Progress')
         ->and(SiteSettings::get('seo_default_description', 'en'))->toStartWith('Juktora Technologies is a software development and technology solutions company')
-        ->and(SiteSettings::get('email'))->toBe('rana.nurul.kabir66@gmail.com')
+        ->and(SiteSettings::get('email'))->toBe('hello@juktora.tech')
         ->and(SiteSettings::get('phone'))->toBe('+880 1408512395')
         ->and(SiteSettings::get('whatsapp'))->toBe('01933190565')
-        ->and(SiteSettings::get('notification_email'))->toBe('rana.nurul.kabir66@gmail.com')
+        ->and(SiteSettings::get('notification_email'))->toBe('hello@juktora.tech')
         ->and(SiteSettings::get('address', 'en'))->toBe('Monoara Housing, Pallabi, Dhaka, Bangladesh')
         ->and(SiteSettings::get('site_logo'))->toBeNull()
         ->and(SiteSettings::get('theme_preset'))->toBe('teal');

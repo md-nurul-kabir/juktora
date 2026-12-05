@@ -31,10 +31,10 @@ No clients, testimonials, awards, statistics, prices, discounts or team members 
 |---|---|
 | `site_name` | Juktora Technologies |
 | `brand_short` | Juktora |
-| `email` | rana.nurul.kabir66@gmail.com |
+| `email` | hello@juktora.tech |
 | `phone` | +880 1408512395 |
 | `whatsapp` | 01933190565 |
-| `notification_email` | rana.nurul.kabir66@gmail.com |
+| `notification_email` | hello@juktora.tech |
 | `header_cta_link` | /contact |
 | `theme_preset` | teal |
 | `mail_from_name` | Juktora Technologies |

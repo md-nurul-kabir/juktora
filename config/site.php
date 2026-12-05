@@ -122,12 +122,12 @@ return [
         ], ['translatable' => true, 'help' => 'One point per line, up to four.']),
 
         // contact
-        $s('email', 'contact', 'email', 'Email', 'rana.nurul.kabir66@gmail.com'),
+        $s('email', 'contact', 'email', 'Email', 'hello@juktora.tech'),
         $s('phone', 'contact', 'text', 'Phone', '+880 1408512395'),
         $s('whatsapp', 'contact', 'text', 'WhatsApp number', '01933190565', ['help' => 'Bangladeshi or international number; the wa.me link is generated automatically.']),
         $s('address', 'contact', 'textarea', 'Address', ['en' => 'Monoara Housing, Pallabi, Dhaka, Bangladesh', 'bn' => 'মনোয়ারা হাউজিং, পল্লবী, ঢাকা, বাংলাদেশ'], ['translatable' => true]),
         $s('business_hours', 'contact', 'text', 'Business hours', ['en' => '', 'bn' => ''], ['translatable' => true, 'help' => 'Optional, e.g. "Sat–Thu, 10:00–19:00".']),
-        $s('notification_email', 'contact', 'email', 'Inquiry notification email', 'rana.nurul.kabir66@gmail.com', ['public' => false, 'help' => 'New inquiries are emailed here.']),
+        $s('notification_email', 'contact', 'email', 'Inquiry notification email', 'hello@juktora.tech', ['public' => false, 'help' => 'New inquiries are emailed here.']),
 
         // social
         $s('linkedin_url', 'social', 'url', 'LinkedIn'),

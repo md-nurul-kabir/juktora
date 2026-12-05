@@ -89,7 +89,7 @@ describe('home sections', () => {
         const { wrapper, pinia } = await render(BriefSection, { title: 'Tell us', lead: 'Lead' })
         const site = useSiteStore(pinia)
         site.whatsappUrl = 'https://wa.me/8801933190565'
-        site.settings = { phone: '+880 1408512395', email: 'rana.nurul.kabir66@gmail.com', business_hours: 'Sat–Thu' }
+        site.settings = { phone: '+880 1408512395', email: 'hello@juktora.tech', business_hours: 'Sat–Thu' }
         site.phoneHref = 'tel:+8801408512395'
         await nextTick()
         expect(wrapper.find('a[href="https://wa.me/8801933190565"]').exists()).toBe(true)

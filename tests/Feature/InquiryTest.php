@@ -123,7 +123,7 @@ it('notifies the admin in English with all fields and the visitor locale', funct
     Mail::assertQueued(InquiryReceived::class, function (InquiryReceived $mail) {
         $html = $mail->render();
 
-        return $mail->hasTo('rana.nurul.kabir66@gmail.com')
+        return $mail->hasTo('hello@juktora.tech')
             && $mail->envelope()->replyTo[0]->address === 'karim@example.com'
             && str_contains($html, 'Karim Traders') && str_contains($html, 'ERP Systems') && str_contains($html, 'বাংলা')
             && str_contains($html, 'Reply by email') && str_contains($html, 'https://wa.me/8801933190565') && str_contains($html, '/admin/inquiries/');
