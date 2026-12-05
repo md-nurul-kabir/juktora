@@ -23,3 +23,14 @@ it('runs a known task with the right token', function () {
         ->assertHeader('X-Robots-Tag', 'noindex')
         ->assertSee('php artisan site:doctor');
 });
+
+it('runs every setup task with "all"', function () {
+    putenv('DEPLOY_TOKEN='.str_repeat('a', 40));
+    $this->get('/_maintenance/'.str_repeat('a', 40).'/all')
+        ->assertOk()
+        ->assertSee('link: skipped (not running from the website)')
+        ->assertSee('php artisan optimize:clear')
+        ->assertSee('permissions: skipped (not running from the website)')
+        ->assertSee('php artisan site:doctor');
+    expect(is_dir(storage_path()))->toBeTrue();
+});
